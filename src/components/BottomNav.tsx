@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { Bookmark, Compass, Sparkles } from 'lucide-react'
+import { UI_COPY } from '../data/i18n/ui'
+import type { Locale } from '../types'
 
 export type NavTab = 'discover' | 'daily' | 'saved'
 
@@ -7,22 +9,30 @@ interface BottomNavProps {
   activeTab: NavTab
   onSelectTab: (tab: NavTab) => void
   savedCount: number
+  locale: Locale
 }
 
-const NAV_ITEMS: { id: NavTab; label: string; icon: typeof Compass }[] = [
-  { id: 'discover', label: 'Discover', icon: Compass },
-  { id: 'daily', label: 'Daily Draw', icon: Sparkles },
-  { id: 'saved', label: 'Saved', icon: Bookmark },
-]
+export function BottomNav({
+  activeTab,
+  onSelectTab,
+  savedCount,
+  locale,
+}: BottomNavProps) {
+  const navCopy = UI_COPY[locale].nav
 
-export function BottomNav({ activeTab, onSelectTab, savedCount }: BottomNavProps) {
+  const navItems: { id: NavTab; label: string; icon: typeof Compass }[] = [
+    { id: 'discover', label: navCopy.discover, icon: Compass },
+    { id: 'daily', label: navCopy.daily, icon: Sparkles },
+    { id: 'saved', label: navCopy.saved, icon: Bookmark },
+  ]
+
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-5">
       <nav
         aria-label="Primary navigation"
         className="pointer-events-auto flex w-full max-w-[390px] items-center justify-between rounded-full border border-white/10 bg-[#141418]/88 px-2 py-2 shadow-[0_14px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl"
       >
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const Icon = item.icon
           const isActive = activeTab === item.id
 
@@ -32,7 +42,7 @@ export function BottomNav({ activeTab, onSelectTab, savedCount }: BottomNavProps
               id={`nav-tab-${item.id}`}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`relative flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-xs font-semibold transition-colors ${
+              className={`relative flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-xs font-semibold transition-colors ${
                 isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
@@ -43,7 +53,7 @@ export function BottomNav({ activeTab, onSelectTab, savedCount }: BottomNavProps
                   className="absolute inset-0 rounded-full border border-[#8B5CF6]/45 bg-gradient-to-r from-[#8B5CF6]/25 via-[#8B5CF6]/18 to-[#E11D48]/20 shadow-[0_0_20px_-4px_rgba(139,92,246,0.65)]"
                 />
               )}
-              <span className="relative z-10 flex items-center gap-1.5">
+              <span className="relative z-10 flex items-center gap-1.5 whitespace-nowrap">
                 <Icon className={`h-4 w-4 ${isActive ? 'text-[#C4B5FD]' : ''}`} />
                 <span>{item.label}</span>
                 {item.id === 'saved' && savedCount > 0 && (

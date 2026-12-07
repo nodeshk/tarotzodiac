@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
-import type { ElementType, TarotCard, TarotSuit } from '../types'
+import { resolveTarotCard } from '../data'
+import { UI_COPY } from '../data/i18n/ui'
+import type { ElementType, Locale, TarotCard, TarotSuit } from '../types'
 
 interface TarotCardVisualProps {
   card?: TarotCard
@@ -8,6 +10,7 @@ interface TarotCardVisualProps {
   size?: 'xs' | 'sm' | 'md' | 'lg'
   onClick?: () => void
   highlightHex?: string
+  locale?: Locale
   className?: string
 }
 
@@ -218,10 +221,13 @@ export function TarotCardVisual({
   size = 'md',
   onClick,
   highlightHex,
+  locale = 'en',
   className = '',
 }: TarotCardVisualProps) {
-  const palette = card ? ELEMENT_PALETTE[card.element] : ELEMENT_PALETTE.Water
+  const displayCard = card ? resolveTarotCard(card, locale) : undefined
+  const palette = displayCard ? ELEMENT_PALETTE[displayCard.element] : ELEMENT_PALETTE.Water
   const compact = size === 'xs' || size === 'sm'
+  const copy = UI_COPY[locale]
 
   return (
     <div
@@ -242,7 +248,6 @@ export function TarotCardVisual({
         animate={{ rotateY: isFlipped ? 0 : 180 }}
         transition={{ type: 'spring', stiffness: 165, damping: 20, mass: 0.9 }}
       >
-        {/* FRONT FACE (revealed when rotateY = 0) */}
         <div
           className="backface-hidden absolute inset-0 overflow-hidden rounded-[inherit] bg-[#14141A]"
           style={{
@@ -250,45 +255,41 @@ export function TarotCardVisual({
             boxShadow: `0 12px 32px -8px rgba(0,0,0,0.85), 0 0 24px -6px ${palette.glow}`,
           }}
         >
-          {card && (
+          {displayCard && (
             <div className="relative flex h-full w-full flex-col justify-between p-2 text-center">
-              {/* Atmospheric card glow */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background: `radial-gradient(circle at 50% 42%, ${palette.glow}, transparent 72%)`,
                 }}
               />
-
-              {/* Inner gold hairline */}
               <div className="pointer-events-none absolute inset-1.5 rounded-[inherit] border border-[#D4AF37]/25" />
 
-              {/* Top numeral & reversed tag */}
               <div className="relative z-10 flex items-center justify-between px-1 pt-0.5">
                 <span className="font-[var(--font-display)] text-[9px] font-semibold tracking-[0.18em] text-[#D4AF37]/90">
-                  {card.roman}
+                  {displayCard.roman}
                 </span>
                 {reversed ? (
                   <span className="rounded-full bg-[#E11D48]/25 px-1.5 py-0.5 text-[7px] font-bold tracking-wider text-[#FDA4AF] uppercase">
-                    REV
+                    {locale === 'en' ? 'REV' : copy.story.reversedTag}
                   </span>
                 ) : (
                   <span className="text-[8px] font-medium tracking-wider text-zinc-400 uppercase">
-                    {card.element.slice(0, 3)}
+                    {locale === 'en'
+                      ? displayCard.element.slice(0, 3)
+                      : copy.elements[displayCard.element]}
                   </span>
                 )}
               </div>
 
-              {/* Central ornate sigil (rotates 180deg if reversed) */}
               <div
                 className={`relative z-10 mx-auto flex items-center justify-center transition-transform duration-500 ${
                   compact ? 'h-12 w-12' : size === 'lg' ? 'h-28 w-28' : 'h-20 w-20'
                 } ${reversed ? 'rotate-180' : ''}`}
               >
-                <SuitEmblemSvg suit={card.suit} color={palette.text} />
+                <SuitEmblemSvg suit={displayCard.suit} color={palette.text} />
               </div>
 
-              {/* Bottom title & suit */}
               <div className="relative z-10 space-y-0.5 px-1 pb-0.5">
                 <p
                   className={`font-[var(--font-display)] leading-tight font-semibold tracking-wide text-zinc-100 ${
@@ -301,11 +302,11 @@ export function TarotCardVisual({
                           : 'text-[11px]'
                   }`}
                 >
-                  {card.name}
+                  {displayCard.name}
                 </p>
                 {!compact && (
                   <p className="text-[9px] tracking-[0.16em] text-[#D4AF37]/75 uppercase">
-                    {card.suit}
+                    {copy.suits[displayCard.suit]}
                   </p>
                 )}
               </div>
@@ -313,7 +314,6 @@ export function TarotCardVisual({
           )}
         </div>
 
-        {/* BACK FACE (visible when rotateY = 180) */}
         <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-[inherit]">
           <CardBackArt compact={compact} />
         </div>

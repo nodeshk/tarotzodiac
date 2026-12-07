@@ -1,0 +1,17 @@
+{
+  "collectedAt": "2026-12-07T10:04:02.815Z",
+  "windowDays": 14,
+  "repository": "nodeshk/tarotzodiac",
+  "sources": {
+    "githubIssues": "skipped_no_token",
+    "telemetryWebhook": "not_configured"
+  },
+  "totalSignals": 0,
+  "localeBreakdown": {
+    "en": 0,
+    "ja": 0,
+    "zh-TW": 0
+  },
+  "scenarioStats": {},
+  "recentAnonymousNotes": []
+}

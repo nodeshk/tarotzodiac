@@ -1,8 +1,10 @@
-import type { DailyDrawRecord, ReadingSession } from '../types'
+import type { DailyDrawRecord, Locale, ReadingSession, TelemetryEvent } from '../types'
 
 const READINGS_KEY = 'tarotzodiac_saved_readings_v1'
 const USER_SIGN_KEY = 'tarotzodiac_user_sign_v1'
 const DAILY_DRAW_KEY = 'tarotzodiac_daily_draw_v1'
+const LOCALE_KEY = 'tarotzodiac_locale_v1'
+const TELEMETRY_KEY = 'tarotzodiac_anon_telemetry_v1'
 
 export function getTodayKey(): string {
   const now = new Date()
@@ -60,6 +62,29 @@ export function saveLastUserSign(signId: string): void {
   }
 }
 
+export function loadLocale(): Locale {
+  try {
+    const saved = window.localStorage.getItem(LOCALE_KEY)
+    if (saved === 'en' || saved === 'ja' || saved === 'zh-TW') {
+      return saved
+    }
+    const navLang = navigator.language.toLowerCase()
+    if (navLang.startsWith('ja')) return 'ja'
+    if (navLang.startsWith('zh')) return 'zh-TW'
+    return 'en'
+  } catch {
+    return 'en'
+  }
+}
+
+export function saveLocale(locale: Locale): void {
+  try {
+    window.localStorage.setItem(LOCALE_KEY, locale)
+  } catch {
+    // Ignore storage quota issues gracefully
+  }
+}
+
 export function loadTodayDailyDraw(): DailyDrawRecord | null {
   try {
     const raw = window.localStorage.getItem(DAILY_DRAW_KEY)
@@ -78,4 +103,26 @@ export function saveTodayDailyDraw(record: DailyDrawRecord): void {
   } catch {
     // Ignore storage quota issues gracefully
   }
+}
+
+export function loadLocalTelemetry(): TelemetryEvent[] {
+  try {
+    const raw = window.localStorage.getItem(TELEMETRY_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? (parsed as TelemetryEvent[]) : []
+  } catch {
+    return []
+  }
+}
+
+export function appendLocalTelemetry(event: TelemetryEvent): TelemetryEvent[] {
+  const existing = loadLocalTelemetry()
+  const updated = [...existing, event].slice(-120)
+  try {
+    window.localStorage.setItem(TELEMETRY_KEY, JSON.stringify(updated))
+  } catch {
+    // Ignore storage quota issues gracefully
+  }
+  return updated
 }

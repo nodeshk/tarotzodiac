@@ -17,6 +17,30 @@
       "you": "The lingering aura you still project into their memory",
       "their_hidden_emotion": "What hits them the second the room goes quiet",
       "outcome": "Whether silence breaks — and who blinks first"
+    },
+    "i18n": {
+      "ja": {
+        "title": "元恋人は今この瞬間、本当は何を考えている？",
+        "subtitle": "深夜2時の未練、プライド、そして今もあなたの名前を検索しているかを影から透視。",
+        "mood_tag": "音信不通",
+        "hook_question": "本当に前へ進んだのか、それとも送れない下書きを何度も書き直しているのか？",
+        "slot_prompts": {
+          "you": "相手の記憶の中に今も残っているあなたの残像",
+          "their_hidden_emotion": "部屋が静まり返った瞬間に押し寄せる本音",
+          "outcome": "沈黙は破られるのか——先に動くのはどちらか"
+        }
+      },
+      "zh-TW": {
+        "title": "前任現在心裡，到底在想什麼？",
+        "subtitle": "直擊凌晨兩點的回憶、放不下的自尊，以及對方是否還會偷偷點開你的名字。",
+        "mood_tag": "斷聯透視",
+        "hook_question": "對方真的徹底放下了，還是正在心裡反覆排練一封不敢傳出的訊息？",
+        "slot_prompts": {
+          "you": "你此刻留在對方記憶裡的餘溫與氣場",
+          "their_hidden_emotion": "夜深人靜時，瞬間擊中對方心口的情緒",
+          "outcome": "這場沉默會不會被打破——誰會先低頭"
+        }
+      }
     }
   },
   {
@@ -36,6 +60,30 @@
       "you": "The unspoken expectation shaping how you show up",
       "their_hidden_emotion": "What they truly want from you behind the casual act",
       "outcome": "Commitment breakthrough or the moment you walk"
+    },
+    "i18n": {
+      "ja": {
+        "title": "この曖昧な関係、本当に恋人になれる？",
+        "subtitle": "連絡の温度差と名前のない親密さの裏にある本気度と、関係が動く決定的な時期。",
+        "mood_tag": "グレーゾーン",
+        "hook_question": "少しずつ本気になっているのか、それとも都合のいい居場所として繋ぎ止めているのか？",
+        "slot_prompts": {
+          "you": "言えずに抱えているあなたの本音と期待",
+          "their_hidden_emotion": "軽い態度の裏で相手があなたに本当に求めているもの",
+          "outcome": "本命への進展か、それともあなたが手放す瞬間か"
+        }
+      },
+      "zh-TW": {
+        "title": "這段曖昧關係，真的有未來嗎？",
+        "subtitle": "拆解忽冷忽熱的訊息、沒說破的獨佔欲，以及對方究竟會不會給你名分。",
+        "mood_tag": "曖昧拉扯",
+        "hook_question": "對方是在慢慢愛上你，還是只想在寂寞時把你留在觸手可及的地方？",
+        "slot_prompts": {
+          "you": "正在悄悄影響你態度的未說出口期待",
+          "their_hidden_emotion": "裝作隨性的背後，對方真正想從你身上要的東西",
+          "outcome": "關係正式定局，還是你轉身離開的轉折點"
+        }
+      }
     }
   },
   {
@@ -55,6 +103,30 @@
       "you": "How your energy unintentionally triggers their walls",
       "their_hidden_emotion": "The exact fear flashing through them after intimacy",
       "outcome": "How the distance softens — or reveals its true face"
+    },
+    "i18n": {
+      "ja": {
+        "title": "距離が縮まると、なぜあの人は急に引くの？",
+        "subtitle": "心を通わせた直後に訪れる冷たさ——回避の引き金と、奥底に眠る過去の傷を読み解く。",
+        "mood_tag": "温度差",
+        "hook_question": "突然の距離は気持ちがないせい？それとも、本気になりすぎて怖くなったから？",
+        "slot_prompts": {
+          "you": "無意識のうちに相手の防壁を刺激しているあなたの波動",
+          "their_hidden_emotion": "親密になった直後、相手の胸をよぎる本当の恐れ",
+          "outcome": "この壁が溶ける瞬間——あるいは本性が見える時"
+        }
+      },
+      "zh-TW": {
+        "title": "為什麼一靠近，對方就突然退縮？",
+        "subtitle": "揭開甜蜜過後瞬間變冷的真正原因——是逃避型恐懼、舊傷，還是不願負責？",
+        "mood_tag": "忽冷忽熱",
+        "hook_question": "這份突然的疏離是因為不夠喜歡，還是因為太真實反而讓對方慌了？",
+        "slot_prompts": {
+          "you": "你無意間觸發對方防備心的相處能量",
+          "their_hidden_emotion": "親近之後那一秒，閃過對方腦海的真實恐懼",
+          "outcome": "距離會慢慢軟化，還是露出最真實的底色"
+        }
+      }
     }
   },
   {
@@ -74,6 +146,30 @@
       "you": "The magnetic signal you're giving off without realizing",
       "their_hidden_emotion": "What they feel when your name lights up their screen",
       "outcome": "The trigger that breaks the tension open"
+    },
+    "i18n": {
+      "ja": {
+        "title": "あの人はあなたへの恋心を必死に抑えている？",
+        "subtitle": "一瞬長く合う視線、小さな嫉妬——誰にも見せない胸の奥の揺れを鑑定。",
+        "mood_tag": "秘めた想い",
+        "hook_question": "この張り詰めた空気はあなたの気のせい？それとも、告白を堪えているから？",
+        "slot_prompts": {
+          "you": "気づかぬうちに相手を惹きつけているあなたの魅力",
+          "their_hidden_emotion": "通知にあなたの名前が光った瞬間の心の動き",
+          "outcome": "張り詰めた空気がほどけるきっかけ"
+        }
+      },
+      "zh-TW": {
+        "title": "對方是不是正在偷偷壓抑對你的心動？",
+        "subtitle": "讀懂停留太久的眼神、藏不住的小嫉妒，以及對方不敢向任何人說的秘密。",
+        "mood_tag": "暗戀心聲",
+        "hook_question": "這份曖昧張力只是你的錯覺，還是對方早就快藏不住一句告白？",
+        "slot_prompts": {
+          "you": "你沒察覺、卻讓對方移不開眼的吸引力訊號",
+          "their_hidden_emotion": "手機螢幕亮起你的名字時，對方心跳的真實反應",
+          "outcome": "徹底引爆這份張力的關鍵契機"
+        }
+      }
     }
   },
   {
@@ -93,6 +189,30 @@
       "you": "Your current karmic leverage in the silence",
       "their_hidden_emotion": "The battle between their ego and their regret",
       "outcome": "Next contact window and whether it brings real change"
+    },
+    "i18n": {
+      "ja": {
+        "title": "今月中に、あの人から連絡は来る？",
+        "subtitle": "プライドと恋しさの綱引き、そして沈黙が破られるとしたら届くメッセージの正体。",
+        "mood_tag": "連絡時期",
+        "hook_question": "再会の流れは本当に巡っているのか、それともただの懐かしさだけなのか？",
+        "slot_prompts": {
+          "you": "今の沈黙の中であなたが握っている主導権",
+          "their_hidden_emotion": "相手のプライドと後悔の激しいせめぎ合い",
+          "outcome": "次の連絡タイミングと、それが本物の変化をもたらすか"
+        }
+      },
+      "zh-TW": {
+        "title": "這個月結束前，對方會主動聯絡嗎？",
+        "subtitle": "預測自尊與想念的拉鋸戰，以及如果打破沉默，對方會帶著什麼樣的訊息回來。",
+        "mood_tag": "聯絡時機",
+        "hook_question": "這個週期裡真的寫著重逢，還是只是一時懷舊拉動了你的心？",
+        "slot_prompts": {
+          "you": "在這段靜默期裡，你手裡握著的真正籌碼",
+          "their_hidden_emotion": "對方心裡驕傲與懊悔互相拉扯的真實戰況",
+          "outcome": "下一次聯絡窗口，以及它是否伴隨真正改變"
+        }
+      }
     }
   },
   {
@@ -112,6 +232,30 @@
       "you": "Where your intuition is dead right — and where fear exaggerates",
       "their_hidden_emotion": "What truly occupies their divided attention",
       "outcome": "Who gets chosen when the fog clears"
+    },
+    "i18n": {
+      "ja": {
+        "title": "あの人の心には、別の誰かがいるの？",
+        "subtitle": "第三者の影、忘れられない過去、それとも単なる心の余白不足かを容赦なく映す真実の鏡。",
+        "mood_tag": "影の真実",
+        "hook_question": "あなたが戦っているのは別の誰か？それとも、相手自身の終わっていない過去？",
+        "slot_prompts": {
+          "you": "あなたの直感が的中している部分と、不安が膨らませた部分",
+          "their_hidden_emotion": "分散した相手の意識を本当に占めている存在",
+          "outcome": "霧が晴れたとき、最終的に選ばれるのは誰か"
+        }
+      },
+      "zh-TW": {
+        "title": "對方心裡，是不是有別人在分心？",
+        "subtitle": "毫不留情的暗影真話鏡：照見第三者訊號、未散的舊愛，或單純的情感封閉。",
+        "mood_tag": "暗影真相",
+        "hook_question": "你正在競爭的究竟是另一個人，還是對方自己放不下的過去？",
+        "slot_prompts": {
+          "you": "你的直覺精準命中的地方，以及恐懼放大的想像",
+          "their_hidden_emotion": "真正佔據對方注意力與情緒的對象或執念",
+          "outcome": "迷霧散去之後，最後被堅定選擇的是誰"
+        }
+      }
     }
   },
   {
@@ -131,6 +275,30 @@
       "you": "The soul lesson you signed up to learn through them",
       "their_hidden_emotion": "How deeply they recognize the tie between you",
       "outcome": "Whether this bond evolves or completes its lesson"
+    },
+    "i18n": {
+      "ja": {
+        "title": "ソウルメイト？それとも手放せないカルマ？",
+        "subtitle": "本物の星盤相性と、傷つくのに離れられない中毒的な引力を冷静に切り分ける。",
+        "mood_tag": "宿命鑑定",
+        "hook_question": "苦しい瞬間もあるのに、なぜこの縁だけは断ち切れないと感じるのか？",
+        "slot_prompts": {
+          "you": "この相手を通してあなたが学ぼうとしている魂の課題",
+          "their_hidden_emotion": "相手が二人の絆をどれほど特別に自覚しているか",
+          "outcome": "この縁が愛へ昇華するか、学びを終えて卒業するか"
+        }
+      },
+      "zh-TW": {
+        "title": "這是靈魂伴侶，還是戒不掉的業力拉扯？",
+        "subtitle": "區分真正的宇宙契合與讓人上癮的情緒雲霄飛車，看清為什麼總離不開彼此。",
+        "mood_tag": "宿命檢驗",
+        "hook_question": "明明有時候很痛，為什麼這段連結卻讓你怎麼都走不開？",
+        "slot_prompts": {
+          "you": "你透過這段關係正在面對的靈魂課題",
+          "their_hidden_emotion": "對方心底對這份羈絆有多深的感應與執著",
+          "outcome": "這份緣分會升級蛻變，還是修完課題後圓滿告別"
+        }
+      }
     }
   },
   {
@@ -150,6 +318,30 @@
       "you": "The boundary your future self is begging you to keep",
       "their_hidden_emotion": "Remorse for hurting you vs. fear of being alone",
       "outcome": "What chapter two really looks like if you open the door"
+    },
+    "i18n": {
+      "ja": {
+        "title": "やり直したら、また同じ傷を繰り返す？",
+        "subtitle": "深夜の「会いたい」に返事をする前に、離れていた時間で本当に成長したかを見極める。",
+        "mood_tag": "復縁の覚悟",
+        "hook_question": "あなたを失って目を覚ましたのか、それともあなたに愛された心地よさが恋しいだけ？",
+        "slot_prompts": {
+          "you": "未来のあなたが絶対に手放すなと告げている境界線",
+          "their_hidden_emotion": "あなたを傷つけた後悔か、ただの孤独への恐れか",
+          "outcome": "もう一度扉を開けた先にある第二章のリアル"
+        }
+      },
+      "zh-TW": {
+        "title": "如果回頭復合，對方會重蹈覆轍嗎？",
+        "subtitle": "在回覆那句深夜「我想你」之前，先看清分開這段時間對方是否真的長大了。",
+        "mood_tag": "復合評估",
+        "hook_question": "失去你真的讓對方醒悟了，還是他只懷念你曾經那樣無條件愛他？",
+        "slot_prompts": {
+          "you": "未來的你千叮萬囑不能退讓的底線",
+          "their_hidden_emotion": "是真心愧疚想修補，還是單純害怕孤單",
+          "outcome": "如果再次打開門，你們的第二章會長什麼樣子"
+        }
+      }
     }
   },
   {
@@ -169,6 +361,30 @@
       "you": "How your silence vs. chasing shifts the power dynamic",
       "their_hidden_emotion": "The honest reason behind the sudden drop in effort",
       "outcome": "Whether the spark reignites or quietly ends"
+    },
+    "i18n": {
+      "ja": {
+        "title": "フェードアウト中？それともただ忙しいだけ？",
+        "subtitle": "長文だった返信がそっけない一言に変わったとき、画面の向こうで何が起きたのか。",
+        "mood_tag": "返信激減",
+        "hook_question": "待ってあげるべき余裕なのか、それとも静かな撤退を見ているだけなのか？",
+        "slot_prompts": {
+          "you": "追うか引くかで変わる、今の力関係バランス",
+          "their_hidden_emotion": "急激に熱量が落ちたように見える本当の理由",
+          "outcome": "再び火が点くのか、静かに幕を閉じるのか"
+        }
+      },
+      "zh-TW": {
+        "title": "是在慢慢淡出，還是真的太忙太累？",
+        "subtitle": "當訊息從長文變成敷衍幾字，穿透螢幕看懂對方究竟發生了什麼轉變。",
+        "mood_tag": "冷淡敷衍",
+        "hook_question": "你該給對方一點喘息空間，還是你正在親眼看著一場慢動作退場？",
+        "slot_prompts": {
+          "you": "你選擇安靜還是追問，對關係權力的影響",
+          "their_hidden_emotion": "投入突然驟減背後最誠實的原因",
+          "outcome": "火花會重新點燃，還是安靜畫下句點"
+        }
+      }
     }
   },
   {
@@ -188,6 +404,30 @@
       "you": "What your heart is secretly hoping they notice",
       "their_hidden_emotion": "How they view you in the daylight, not just at midnight",
       "outcome": "Long-term alignment between your two signs"
+    },
+    "i18n": {
+      "ja": {
+        "title": "ただの相性抜群？それとも本物の愛になる？",
+        "subtitle": "真夜中の高揚が過ぎた朝にも残る安心感と、二つの星座の長期的な響き合いを測定。",
+        "mood_tag": "本気度診断",
+        "hook_question": "この電撃的な引力は帰る場所になれる？それとも一瞬の火花だけ？",
+        "slot_prompts": {
+          "you": "あなたの心が密かに気づいてほしいと願っていること",
+          "their_hidden_emotion": "夜だけでなく、昼の光の中で相手があなたをどう見ているか",
+          "outcome": "二つの星座が長く寄り添える可能性"
+        }
+      },
+      "zh-TW": {
+        "title": "這只是荷爾蒙吸引，還是能走到真愛？",
+        "subtitle": "檢驗午夜激情退去後留下的是安全感與默契，還是只剩短暫火花。",
+        "mood_tag": "真心潛力",
+        "hook_question": "這股觸電般的引力能成為彼此的歸屬，還是只為短暫燃燒而生？",
+        "slot_prompts": {
+          "you": "你心底最希望對方真正讀懂的溫柔渴望",
+          "their_hidden_emotion": "不只在深夜，在清醒的白晝裡對方如何看待你",
+          "outcome": "你們兩個星座長遠磨合的真實潛力"
+        }
+      }
     }
   },
   {
@@ -207,6 +447,30 @@
       "you": "The courage and clarity you bring to the table",
       "their_hidden_emotion": "Their split-second gut reaction to exclusivity",
       "outcome": "The honest shift right after the truth is spoken"
+    },
+    "i18n": {
+      "ja": {
+        "title": "「私たちって何？」と聞いたら、どう変わる？",
+        "subtitle": "繊細な魔法を壊すリスクを冒す前に、その一言への相手の反射的な本音を先読み。",
+        "mood_tag": "関係確認",
+        "hook_question": "はっきり聞くことで二人は近づく？それとも聞きたくなかった本音が露わになる？",
+        "slot_prompts": {
+          "you": "あなたがこの対話へ持ち込む勇気と誠実さ",
+          "their_hidden_emotion": "「特別な存在」と問われた瞬間の相手の直感反応",
+          "outcome": "本音を交わした直後に訪れる関係の変化"
+        }
+      },
+      "zh-TW": {
+        "title": "如果你問「我們算什麼關係？」，會發生什麼？",
+        "subtitle": "在冒險戳破這層微妙泡泡前，先預演對方聽到這句話第一秒的真實反應。",
+        "mood_tag": "攤牌預演",
+        "hook_question": "開口要一個明確答案會讓對方更靠近，還是照出你最害怕聽見的實話？",
+        "slot_prompts": {
+          "you": "你帶著勇氣與清醒走上談判桌的姿態",
+          "their_hidden_emotion": "面對專一承諾時，對方第一秒的本能反應",
+          "outcome": "把話說開之後，關係迎來的誠實轉折"
+        }
+      }
     }
   },
   {
@@ -226,6 +490,30 @@
       "you": "Your unconscious leverage — and where you give it away",
       "their_hidden_emotion": "What makes them secretly obsessed with your energy",
       "outcome": "How your two elements lock into lasting harmony"
+    },
+    "i18n": {
+      "ja": {
+        "title": "二人の星座相性、主導権を握っているのは誰？",
+        "subtitle": "無意識の追いかけっこと盲点を可視化し、駆け引きなしで愛の均衡を取り戻す。",
+        "mood_tag": "パワーバランス",
+        "hook_question": "なぜ片方が一歩引いた瞬間だけ、もう片方が急に惹きつけられるのか？",
+        "slot_prompts": {
+          "you": "あなたが無意識に持つ切り札と、手放してしまっている強み",
+          "their_hidden_emotion": "相手があなたのエネルギーに密かに執着してしまう理由",
+          "outcome": "二つのエレメントが安定した調和へ噛み合う道筋"
+        }
+      },
+      "zh-TW": {
+        "title": "在你們的星座配對裡，誰掌握主導權？",
+        "subtitle": "解析你們隱藏的追逃循環與情感盲點，不用耍心機也能奪回對等的愛。",
+        "mood_tag": "星盤權力",
+        "hook_question": "為什麼只要其中一方往後退一步，另一方就立刻忍不住靠近？",
+        "slot_prompts": {
+          "you": "你天生握有的魅力籌碼，以及你不小心交出去的主導權",
+          "their_hidden_emotion": "讓對方暗自對你著迷、念念不忘的能量特質",
+          "outcome": "你們的雙星座元素走向長久平衡的關鍵方式"
+        }
+      }
     }
   }
 ]

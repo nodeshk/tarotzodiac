@@ -1,8 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, RefreshCw, Sparkles, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { getCharacterById } from '../data'
-import type { DrawnCard, Scenario, TarotCard, ZodiacSign } from '../types'
+import {
+  getCharacterById,
+  resolveCharacter,
+  resolveScenario,
+  resolveTarotCard,
+  resolveZodiac,
+} from '../data'
+import { UI_COPY } from '../data/i18n/ui'
+import type { DrawnCard, Locale, Scenario, TarotCard, ZodiacSign } from '../types'
 import {
   SPREAD_SLOTS,
   pickCardOrientation,
@@ -15,6 +22,7 @@ interface TarotRitualStageProps {
   scenario: Scenario
   userSign: ZodiacSign
   partnerSign: ZodiacSign | null
+  locale: Locale
   onCancel: () => void
   onComplete: (drawnCards: DrawnCard[]) => void
 }
@@ -25,10 +33,15 @@ export function TarotRitualStage({
   scenario,
   userSign,
   partnerSign,
+  locale,
   onCancel,
   onComplete,
 }: TarotRitualStageProps) {
-  const character = getCharacterById(scenario.character_id)
+  const copy = UI_COPY[locale]
+  const character = resolveCharacter(getCharacterById(scenario.character_id), locale)
+  const resolvedScenario = resolveScenario(scenario, locale)
+  const resolvedUser = resolveZodiac(userSign, locale)
+  const resolvedPartner = partnerSign ? resolveZodiac(partnerSign, locale) : null
 
   const [phase, setPhase] = useState<'shuffling' | 'fan'>('shuffling')
   const [shuffleNonce, setShuffleNonce] = useState(0)
@@ -39,7 +52,6 @@ export function TarotRitualStage({
   const [drawnCards, setDrawnCards] = useState<DrawnCard[]>([])
   const [flippedSlots, setFlippedSlots] = useState<boolean[]>([false, false, false])
 
-  // Trigger brief mesmerizing shuffle animation then open the 3-card fan
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setPhase('fan')
@@ -51,10 +63,10 @@ export function TarotRitualStage({
   const isComplete = drawnCards.length === 3
 
   const activePrompt = useMemo(() => {
-    if (isComplete) return 'All three cards have spoken. Step into the reading.'
+    if (isComplete) return copy.ritual.allSpoken
     const slot = SPREAD_SLOTS[nextSlotIndex]
-    return `Select Card ${slot.numeral} of 3 — ${slot.label}`
-  }, [isComplete, nextSlotIndex])
+    return copy.ritual.selectSlotPrompt(slot.numeral, copy.slots[slot.key])
+  }, [isComplete, nextSlotIndex, copy])
 
   const handleReshuffle = () => {
     setPhase('shuffling')
@@ -75,7 +87,7 @@ export function TarotRitualStage({
 
     const newDrawn: DrawnCard = {
       slot: slotMeta.key,
-      slotLabel: slotMeta.label,
+      slotLabel: copy.slots[slotMeta.key],
       card,
       reversed,
     }
@@ -83,7 +95,6 @@ export function TarotRitualStage({
     setPickedIndices((prev) => [...prev, fanIdx])
     setDrawnCards((prev) => [...prev, newDrawn])
 
-    // Dramatic beat before 3D flip reveal
     window.setTimeout(() => {
       setFlippedSlots((prev) => {
         const next = [...prev]
@@ -113,7 +124,7 @@ export function TarotRitualStage({
       const slotMeta = SPREAD_SLOTS[baseLen + offset]
       return {
         slot: slotMeta.key,
-        slotLabel: slotMeta.label,
+        slotLabel: copy.slots[slotMeta.key],
         card: fanCards[fanIdx],
         reversed: pickCardOrientation(),
       }
@@ -137,7 +148,6 @@ export function TarotRitualStage({
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-[#09090B]">
       <div className="obsidian-grain relative flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden">
-        {/* Top Bar */}
         <header className="relative z-20 flex items-center justify-between px-4 pt-4 pb-2">
           <div className="flex items-center gap-2.5">
             <CharacterPortrait
@@ -146,12 +156,14 @@ export function TarotRitualStage({
               className="h-9 w-9 rounded-full border border-white/15"
             />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-[#D4AF37] uppercase">
-                {userSign.symbol} {userSign.name}
-                {partnerSign ? ` × ${partnerSign.symbol} ${partnerSign.name}` : ''}
+              <p className="text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
+                {resolvedUser.symbol} {resolvedUser.name}
+                {resolvedPartner
+                  ? ` × ${resolvedPartner.symbol} ${resolvedPartner.name}`
+                  : ''}
               </p>
-              <p className="truncate text-xs font-semibold text-zinc-200 max-w-[230px]">
-                {scenario.title}
+              <p className="max-w-[230px] truncate text-xs font-semibold text-zinc-200">
+                {resolvedScenario.title}
               </p>
             </div>
           </div>
@@ -167,13 +179,13 @@ export function TarotRitualStage({
           </button>
         </header>
 
-        {/* 3-Card Spread Tray */}
         <section className="relative z-10 px-4 pt-3">
           <div className="grid grid-cols-3 gap-2.5">
             {SPREAD_SLOTS.map((slot, idx) => {
               const drawn = drawnCards[idx]
               const isNext = !isComplete && idx === nextSlotIndex
               const isFlipped = flippedSlots[idx]
+              const displayCard = drawn ? resolveTarotCard(drawn.card, locale) : null
 
               return (
                 <div
@@ -201,6 +213,7 @@ export function TarotRitualStage({
                           reversed={drawn.reversed}
                           size="sm"
                           highlightHex={character.accent_hex}
+                          locale={locale}
                         />
                       </motion.div>
                     ) : (
@@ -209,7 +222,7 @@ export function TarotRitualStage({
                           {slot.numeral}
                         </span>
                         <span className="text-[9px] tracking-wider text-zinc-500 uppercase">
-                          {isNext ? 'Tap Fan' : 'Waiting'}
+                          {isNext ? copy.ritual.tapFanSlot : copy.ritual.waitingSlot}
                         </span>
                       </div>
                     )}
@@ -217,15 +230,15 @@ export function TarotRitualStage({
 
                   <div className="min-h-[30px]">
                     <p
-                      className={`text-[10px] font-bold tracking-[0.14em] uppercase ${
+                      className={`text-[10px] font-bold tracking-[0.12em] uppercase ${
                         drawn || isNext ? 'text-zinc-200' : 'text-zinc-500'
                       }`}
                     >
-                      {slot.label}
+                      {copy.slots[slot.key]}
                     </p>
-                    {drawn && isFlipped && (
+                    {displayCard && isFlipped && (
                       <p className="mt-0.5 line-clamp-1 text-[10px] text-[#C4B5FD]">
-                        {drawn.card.name}
+                        {displayCard.name}
                       </p>
                     )}
                   </div>
@@ -235,21 +248,22 @@ export function TarotRitualStage({
           </div>
         </section>
 
-        {/* Center Guidance Prompt */}
         <div className="relative z-10 px-6 pt-3 text-center">
           <p className="font-[var(--font-serif)] text-xl font-semibold text-white">
-            {phase === 'shuffling' ? 'Shuffling the 78-Card Arcana…' : activePrompt}
+            {phase === 'shuffling' ? copy.ritual.shufflingHeadline : activePrompt}
           </p>
           <p className="mt-1 text-xs text-zinc-400">
             {phase === 'shuffling'
-              ? `${character.name} is tuning the spread to your ${userSign.element} energy.`
+              ? copy.ritual.shufflingSub(
+                  character.name,
+                  copy.elements[userSign.element],
+                )
               : isComplete
-                ? `${character.name} is ready to reveal your personalized story slides.`
-                : 'Hold your question in mind and tap any gilded card from the fan below.'}
+                ? copy.ritual.readySub(character.name)
+                : copy.ritual.tapFanSub}
           </p>
         </div>
 
-        {/* Lower Interactive Deck Area */}
         <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-2">
           <AnimatePresence mode="wait">
             {phase === 'shuffling' ? (
@@ -277,7 +291,7 @@ export function TarotRitualStage({
                       ease: 'easeInOut',
                     }}
                   >
-                    <TarotCardVisual isFlipped={false} size="sm" />
+                    <TarotCardVisual isFlipped={false} size="sm" locale={locale} />
                   </motion.div>
                 ))}
               </motion.div>
@@ -324,7 +338,7 @@ export function TarotRitualStage({
                       style={{ zIndex: idx + 1 }}
                       className="absolute origin-bottom focus:outline-none"
                     >
-                      <TarotCardVisual isFlipped={false} size="xs" />
+                      <TarotCardVisual isFlipped={false} size="xs" locale={locale} />
                     </motion.button>
                   )
                 })}
@@ -344,7 +358,6 @@ export function TarotRitualStage({
           </AnimatePresence>
         </div>
 
-        {/* Bottom Action Footer */}
         <footer className="relative z-20 flex items-center gap-2.5 border-t border-white/8 bg-[#09090B]/92 px-4 pt-3 pb-6 backdrop-blur-xl">
           {!isComplete ? (
             <>
@@ -355,7 +368,7 @@ export function TarotRitualStage({
                 className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-[#141418] px-4 py-3.5 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
-                Reshuffle
+                {copy.ritual.reshuffle}
               </button>
               <button
                 id="quick-draw-btn"
@@ -365,7 +378,7 @@ export function TarotRitualStage({
                 className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/20 px-4 py-3.5 text-xs font-bold tracking-wider text-[#EDE9FE] uppercase transition-colors hover:bg-[#8B5CF6]/30 disabled:opacity-40"
               >
                 <Sparkles className="h-4 w-4 text-[#D4AF37]" />
-                Let Fate Draw ({3 - drawnCards.length} left)
+                {copy.ritual.letFateDraw(3 - drawnCards.length)}
               </button>
             </>
           ) : (
@@ -377,7 +390,7 @@ export function TarotRitualStage({
               onClick={() => onComplete(drawnCards)}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_12px_32px_-6px_rgba(139,92,246,0.8)] active:scale-[0.98]"
             >
-              <span>Enter Story Reading</span>
+              <span>{copy.ritual.enterStoryCta}</span>
               <ArrowRight className="h-4 w-4" />
             </motion.button>
           )}

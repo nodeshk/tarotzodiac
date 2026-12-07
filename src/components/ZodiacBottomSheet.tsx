@@ -1,14 +1,23 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { HeartHandshake, Sparkles, X } from 'lucide-react'
 import { useState } from 'react'
-import { ZODIAC_SIGNS, getCharacterById, getZodiacById } from '../data'
-import type { ElementType, Scenario } from '../types'
+import {
+  ZODIAC_SIGNS,
+  getCharacterById,
+  getZodiacById,
+  resolveCharacter,
+  resolveScenario,
+  resolveZodiac,
+} from '../data'
+import { UI_COPY } from '../data/i18n/ui'
+import type { ElementType, Locale, Scenario } from '../types'
 import { computePartnerChemistry } from '../utils/readingEngine'
 import { CharacterPortrait } from './CharacterPortrait'
 
 interface ZodiacBottomSheetProps {
   scenario: Scenario | null
   initialUserSignId: string
+  locale: Locale
   onClose: () => void
   onConfirm: (userSignId: string, partnerSignId: string | null) => void
 }
@@ -23,6 +32,7 @@ const ELEMENT_DOT: Record<ElementType, string> = {
 export function ZodiacBottomSheet({
   scenario,
   initialUserSignId,
+  locale,
   onClose,
   onConfirm,
 }: ZodiacBottomSheetProps) {
@@ -30,21 +40,27 @@ export function ZodiacBottomSheet({
   const [showPartnerPicker, setShowPartnerPicker] = useState<boolean>(false)
   const [partnerSignId, setPartnerSignId] = useState<string | null>(null)
 
-  const userSign = getZodiacById(userSignId) ?? ZODIAC_SIGNS[7]
-  const partnerSign = getZodiacById(partnerSignId) ?? null
-  const chemistry = computePartnerChemistry(userSign, partnerSign)
-  const character = scenario ? getCharacterById(scenario.character_id) : null
+  const copy = UI_COPY[locale]
+  const rawUserSign = getZodiacById(userSignId) ?? ZODIAC_SIGNS[7]
+  const rawPartnerSign = getZodiacById(partnerSignId) ?? null
+  const userSign = resolveZodiac(rawUserSign, locale)
+  const partnerSign = rawPartnerSign ? resolveZodiac(rawPartnerSign, locale) : null
+
+  const chemistry = computePartnerChemistry(rawUserSign, rawPartnerSign, locale)
+  const resolvedScenario = scenario ? resolveScenario(scenario, locale) : null
+  const character = scenario
+    ? resolveCharacter(getCharacterById(scenario.character_id), locale)
+    : null
 
   return (
     <AnimatePresence>
-      {scenario && character && (
+      {scenario && resolvedScenario && character && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center"
           role="dialog"
           aria-modal="true"
-          aria-label="Select your zodiac sign"
+          aria-label={copy.sheet.yourSign}
         >
-          {/* Blurred Obsidian Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -54,15 +70,13 @@ export function ZodiacBottomSheet({
             className="absolute inset-0 bg-black/75 backdrop-blur-sm"
           />
 
-          {/* Bottom Sheet Container */}
           <motion.div
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-t border-x border-white/12 bg-[#141418] shadow-[0_-18px_60px_rgba(0,0,0,0.9)]"
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-white/12 bg-[#141418] shadow-[0_-18px_60px_rgba(0,0,0,0.9)]"
           >
-            {/* Drag Handle & Close */}
             <div className="flex items-center justify-between px-5 pt-3 pb-2">
               <div className="w-8" />
               <div className="h-1 w-10 rounded-full bg-white/20" />
@@ -77,9 +91,7 @@ export function ZodiacBottomSheet({
               </button>
             </div>
 
-            {/* Scrollable Body */}
             <div className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-5 pb-6">
-              {/* Scenario & Guide Header */}
               <div className="flex items-center gap-3.5 rounded-2xl border border-white/8 bg-[#09090B]/70 p-3">
                 <CharacterPortrait
                   character={character}
@@ -88,7 +100,7 @@ export function ZodiacBottomSheet({
                 />
                 <div className="min-w-0 flex-1">
                   <span
-                    className="inline-block rounded-full px-2 py-0.5 text-[9px] font-bold tracking-[0.16em] uppercase"
+                    className="inline-block rounded-full px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] uppercase"
                     style={{
                       backgroundColor: character.badge_bg,
                       color: character.accent_hex,
@@ -97,24 +109,24 @@ export function ZodiacBottomSheet({
                     {character.full_title}
                   </span>
                   <h2 className="mt-1 font-[var(--font-serif)] text-lg leading-snug font-semibold text-white">
-                    {scenario.title}
+                    {resolvedScenario.title}
                   </h2>
                 </div>
               </div>
 
-              {/* Step 1: User Zodiac Sign Grid */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="font-[var(--font-display)] text-xs font-bold tracking-[0.16em] text-zinc-200 uppercase">
-                    Your Zodiac Sign
+                  <label className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] text-zinc-200 uppercase">
+                    {copy.sheet.yourSign}
                   </label>
                   <span className="text-[11px] font-medium text-[#D4AF37]">
-                    {userSign.symbol} {userSign.name} • {userSign.element}
+                    {userSign.symbol} {userSign.name} • {copy.elements[userSign.element]}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-4 gap-2">
-                  {ZODIAC_SIGNS.map((sign) => {
+                  {ZODIAC_SIGNS.map((rawSign) => {
+                    const sign = resolveZodiac(rawSign, locale)
                     const selected = sign.id === userSignId
                     return (
                       <button
@@ -137,17 +149,16 @@ export function ZodiacBottomSheet({
                             className="h-1.5 w-1.5 rounded-full"
                             style={{ backgroundColor: ELEMENT_DOT[sign.element] }}
                           />
-                          {sign.element}
+                          {copy.elements[sign.element]}
                         </span>
                       </button>
                     )
                   })}
                 </div>
 
-                {/* Live Blindspot Teaser */}
                 <div className="rounded-xl border border-white/8 bg-[#09090B]/55 px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold tracking-[0.16em] text-[#C4B5FD] uppercase">
-                    {userSign.name} Emotional Blindspot
+                  <p className="text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
+                    {copy.sheet.blindspotTitle(userSign.name)}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-300">
                     {userSign.emotional_blindspot}
@@ -155,7 +166,6 @@ export function ZodiacBottomSheet({
                 </div>
               </div>
 
-              {/* Step 2: Optional Partner Sign */}
               <div className="space-y-2.5">
                 <button
                   id="toggle-partner-sign"
@@ -177,11 +187,11 @@ export function ZodiacBottomSheet({
                   <span className="flex items-center gap-2 text-xs font-semibold">
                     <HeartHandshake className="h-4 w-4 text-[#FB7185]" />
                     {partnerSign
-                      ? `Their Sign: ${partnerSign.symbol} ${partnerSign.name}`
-                      : "Add Partner's / Their Sign (Optional)"}
+                      ? copy.sheet.theirSignLabel(partnerSign.symbol, partnerSign.name)
+                      : copy.sheet.addPartner}
                   </span>
                   <span className="text-[11px] font-semibold text-zinc-400">
-                    {showPartnerPicker ? 'Clear' : '+ Add'}
+                    {showPartnerPicker ? copy.sheet.clearBtn : copy.sheet.addBtn}
                   </span>
                 </button>
 
@@ -194,7 +204,8 @@ export function ZodiacBottomSheet({
                       className="overflow-hidden"
                     >
                       <div className="grid grid-cols-4 gap-2 pt-1">
-                        {ZODIAC_SIGNS.map((sign) => {
+                        {ZODIAC_SIGNS.map((rawSign) => {
+                          const sign = resolveZodiac(rawSign, locale)
                           const selected = sign.id === partnerSignId
                           return (
                             <button
@@ -223,7 +234,7 @@ export function ZodiacBottomSheet({
 
                       {chemistry && (
                         <div className="mt-2.5 rounded-xl border border-[#E11D48]/30 bg-[#E11D48]/10 px-3.5 py-2.5">
-                          <p className="text-[10px] font-bold tracking-[0.16em] text-[#FDA4AF] uppercase">
+                          <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
                             {chemistry.title}
                           </p>
                           <p className="mt-1 text-xs leading-relaxed text-zinc-200">
@@ -237,7 +248,6 @@ export function ZodiacBottomSheet({
               </div>
             </div>
 
-            {/* Sticky CTA Footer */}
             <div className="border-t border-white/8 bg-[#141418]/95 px-5 pt-3 pb-6">
               <button
                 id="confirm-zodiac-start-draw"
@@ -246,7 +256,7 @@ export function ZodiacBottomSheet({
                 className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-3.5 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-6px_rgba(139,92,246,0.75)] transition-transform active:scale-[0.98]"
               >
                 <Sparkles className="h-4 w-4" />
-                Shuffle &amp; Draw 3 Cards
+                {copy.sheet.startDrawCta}
               </button>
             </div>
           </motion.div>

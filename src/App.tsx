@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BottomNav, type NavTab } from './components/BottomNav'
 import { DailyDrawView } from './components/DailyDrawView'
 import { HomeView } from './components/HomeView'
@@ -7,10 +7,16 @@ import { SavedReadingsView } from './components/SavedReadingsView'
 import { StoryReader } from './components/StoryReader'
 import { TarotRitualStage } from './components/TarotRitualStage'
 import { ZodiacBottomSheet } from './components/ZodiacBottomSheet'
-import { ZODIAC_SIGNS, getCharacterById, getZodiacById } from './data'
+import {
+  ZODIAC_SIGNS,
+  getCharacterById,
+  getZodiacById,
+  resolveScenario,
+} from './data'
 import type {
   CategoryFilter,
   DrawnCard,
+  Locale,
   ReadingSession,
   Scenario,
 } from './types'
@@ -18,10 +24,13 @@ import { buildStorySlides } from './utils/readingEngine'
 import {
   deleteReadingSession,
   loadLastUserSign,
+  loadLocale,
   loadSavedReadings,
   saveLastUserSign,
+  saveLocale,
   saveReadingSession,
 } from './utils/storage'
+import { recordAnonymousEvent } from './utils/telemetry'
 
 interface ActiveRitualState {
   scenario: Scenario
@@ -32,12 +41,12 @@ interface ActiveRitualState {
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('discover')
   const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All')
+  const [locale, setLocale] = useState<Locale>(() => loadLocale())
   const [userSignId, setUserSignId] = useState<string>(() => loadLastUserSign())
   const [savedReadings, setSavedReadings] = useState<ReadingSession[]>(() =>
     loadSavedReadings(),
   )
 
-  // Funnel state: Bottom Sheet -> Tarot Shuffle & Fan Draw -> Visual Novel Story Reader
   const [sheetScenario, setSheetScenario] = useState<Scenario | null>(null)
   const [activeRitual, setActiveRitual] = useState<ActiveRitualState | null>(null)
   const [activeStorySession, setActiveStorySession] =
@@ -45,14 +54,32 @@ export default function App() {
 
   const userSign = getZodiacById(userSignId) ?? ZODIAC_SIGNS[7]
 
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
+
+  const handleChangeLocale = (nextLocale: Locale) => {
+    setLocale(nextLocale)
+    saveLocale(nextLocale)
+  }
+
   const handleChangeUserSign = (signId: string) => {
     setUserSignId(signId)
     saveLastUserSign(signId)
   }
 
-  const handleConfirmZodiac = (chosenUserSign: string, partnerSign: string | null) => {
+  const handleSelectScenario = (scenario: Scenario) => {
+    recordAnonymousEvent('scenario_click', scenario.id, locale)
+    setSheetScenario(scenario)
+  }
+
+  const handleConfirmZodiac = (
+    chosenUserSign: string,
+    partnerSign: string | null,
+  ) => {
     if (!sheetScenario) return
     handleChangeUserSign(chosenUserSign)
+    recordAnonymousEvent('ritual_start', sheetScenario.id, locale)
     setActiveRitual({
       scenario: sheetScenario,
       userSignId: chosenUserSign,
@@ -75,13 +102,14 @@ export default function App() {
       resolvedUserSign,
       resolvedPartnerSign,
       drawnCards,
+      locale,
     )
 
     const session: ReadingSession = {
       id: `reading-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       createdAt: new Date().toISOString(),
       scenarioId: scenario.id,
-      scenarioTitle: scenario.title,
+      scenarioTitle: resolveScenario(scenario, locale).title,
       category: scenario.category,
       characterId: scenario.character_id,
       userSignId: uId,
@@ -91,6 +119,7 @@ export default function App() {
       verdictSummary,
     }
 
+    recordAnonymousEvent('reading_complete', scenario.id, locale)
     const updatedArchive = saveReadingSession(session)
     setSavedReadings(updatedArchive)
     setActiveRitual(null)
@@ -103,20 +132,22 @@ export default function App() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-[#09090B] text-[#F4F4F6]">
-      {/* Mobile-First Obsidian App Shell */}
       <main className="obsidian-grain relative mx-auto min-h-[100dvh] w-full max-w-[440px] border-x border-white/[0.05] bg-[#09090B] shadow-[0_0_80px_rgba(0,0,0,0.95)]">
         {activeTab === 'discover' && (
           <HomeView
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
-            onSelectScenario={(scenario) => setSheetScenario(scenario)}
+            onSelectScenario={handleSelectScenario}
             userSign={userSign}
+            locale={locale}
+            onChangeLocale={handleChangeLocale}
           />
         )}
 
         {activeTab === 'daily' && (
           <DailyDrawView
             userSign={userSign}
+            locale={locale}
             onChangeUserSign={handleChangeUserSign}
           />
         )}
@@ -124,46 +155,47 @@ export default function App() {
         {activeTab === 'saved' && (
           <SavedReadingsView
             readings={savedReadings}
+            locale={locale}
             onOpenReading={(session) => setActiveStorySession(session)}
             onDeleteReading={handleDeleteSaved}
             onGoDiscover={() => setActiveTab('discover')}
           />
         )}
 
-        {/* Floating Bottom Navigation Bar */}
         <BottomNav
           activeTab={activeTab}
           onSelectTab={setActiveTab}
           savedCount={savedReadings.length}
+          locale={locale}
         />
       </main>
 
-      {/* Funnel Step 1: Zodiac Sign Bottom Sheet */}
       <ZodiacBottomSheet
         scenario={sheetScenario}
         initialUserSignId={userSignId}
+        locale={locale}
         onClose={() => setSheetScenario(null)}
         onConfirm={handleConfirmZodiac}
       />
 
-      {/* Funnel Step 2: Animated Tarot Shuffle & 3-Card Fan Draw */}
       <AnimatePresence>
         {activeRitual && (
           <TarotRitualStage
             scenario={activeRitual.scenario}
             userSign={getZodiacById(activeRitual.userSignId) ?? ZODIAC_SIGNS[7]}
             partnerSign={getZodiacById(activeRitual.partnerSignId) ?? null}
+            locale={locale}
             onCancel={() => setActiveRitual(null)}
             onComplete={handleCompleteRitual}
           />
         )}
       </AnimatePresence>
 
-      {/* Funnel Step 3 & 4: Full-Screen Visual Novel Story Reader */}
       <AnimatePresence>
         {activeStorySession && (
           <StoryReader
             session={activeStorySession}
+            locale={locale}
             onClose={() => setActiveStorySession(null)}
           />
         )}
