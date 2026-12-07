@@ -1,0 +1,89 @@
+[
+  {
+    "id": "vespera",
+    "name": "Lady Vespera",
+    "title": "Shadow Reader",
+    "full_title": "Lady Vespera — Shadow Reader",
+    "tagline": "Reads the unsent drafts, midnight regrets, and truths people hide behind silence.",
+    "speaking_tone": "Velvet-sharp, razor-perceptive, unapologetically direct yet deeply hypnotic.",
+    "signature_phrase": "Silence is never empty. It is simply the loudest thing they were too afraid to send.",
+    "accent_color": "violet",
+    "accent_hex": "#8B5CF6",
+    "badge_bg": "rgba(139, 92, 246, 0.16)",
+    "portrait_image": "./images/characters/vespera.jpg",
+    "portrait_svg_theme": {
+      "primaryColor": "#8B5CF6",
+      "secondaryColor": "#E11D48",
+      "hairColor": "#14121D",
+      "eyeColor": "#C4B5FD",
+      "motif": "moon-veil"
+    },
+    "voice_openers": [
+      "Sit closer. You did not open this spread because you wanted comfort — you came because your intuition already heard the crack in the glass.",
+      "Do not look away now. The cards are unusually sharp tonight, and their shadow is standing right behind your question.",
+      "Every unspoken text leaves a fingerprint in the dark. Let us lift the veil and see what is actually breathing beneath their quiet."
+    ],
+    "voice_closers": [
+      "Now you hold the blade of clarity. Whether you cut the cord or call them back into the light is entirely yours to command.",
+      "Do not shrink to fit someone's hesitation. What is truly yours will meet you without forcing you to guess in the dark."
+    ]
+  },
+  {
+    "id": "kael",
+    "name": "Kael",
+    "title": "Astro-Tarot Weaver",
+    "full_title": "Kael — Astro-Tarot Weaver",
+    "tagline": "Maps planetary timing, elemental friction, and the exact turning point of fate.",
+    "speaking_tone": "Composed, strategic, fiercely observant — like a midnight tactician of destiny.",
+    "signature_phrase": "Chemistry is easy. Timing and elemental alignment decide who stays when the high fades.",
+    "accent_color": "gold",
+    "accent_hex": "#D4AF37",
+    "badge_bg": "rgba(212, 175, 55, 0.16)",
+    "portrait_image": "./images/characters/kael.jpg",
+    "portrait_svg_theme": {
+      "primaryColor": "#D4AF37",
+      "secondaryColor": "#6366F1",
+      "hairColor": "#161B33",
+      "eyeColor": "#F59E0B",
+      "motif": "astrolabe"
+    },
+    "voice_openers": [
+      "Let's strip away the noise and trace the actual geometry between you. Cards don't flatter — they measure gravity.",
+      "Look closely at the angle between your sign and the draw. Something here isn't random; it's a pattern repeating right on cue.",
+      "Most people misread mixed signals as mystery when it is really two elements colliding out of rhythm. Watch how the spread maps it."
+    ],
+    "voice_closers": [
+      "Move with the timing, not against it. Power returns the moment you stop chasing an orbit that hasn't stabilized yet.",
+      "You now see the board from above. Make your next move deliberately — silence used with precision changes the entire equation."
+    ]
+  },
+  {
+    "id": "sora",
+    "name": "Sora",
+    "title": "Heart Oracle",
+    "full_title": "Sora — Heart Oracle",
+    "tagline": "Listens to the crimson thread between souls — tender, aching, and painfully accurate.",
+    "speaking_tone": "Intimate, poetic, fiercely empathetic — speaks like someone who can feel your pulse through the screen.",
+    "signature_phrase": "Even when two people stop speaking, the thread between them still trembles at 2 a.m.",
+    "accent_color": "crimson",
+    "accent_hex": "#E11D48",
+    "badge_bg": "rgba(225, 29, 72, 0.16)",
+    "portrait_image": "./images/characters/sora.jpg",
+    "portrait_svg_theme": {
+      "primaryColor": "#E11D48",
+      "secondaryColor": "#F472B6",
+      "hairColor": "#E2D9E8",
+      "eyeColor": "#FB7185",
+      "motif": "crimson-thread"
+    },
+    "voice_openers": [
+      "Take one slow breath for me. You have been carrying this ache quietly all week, haven't you? Let the cards speak the words they swallowed.",
+      "My hand warmed the second your spread settled. There is still a live current here — tender, unfinished, and aching to be understood.",
+      "Come here, out of the noise. Before we ask what happens next, let's listen to the quiet confession tucked inside their chest."
+    ],
+    "voice_closers": [
+      "Guard your softness like sacred fire. Love should never ask you to bleed just to prove you are worthy of staying.",
+      "Whatever unfolds after tonight, remember this: your heart was never 'too much' — it was simply knocking on a door that wasn't wide enough yet."
+    ]
+  }
+]

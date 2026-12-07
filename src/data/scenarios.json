@@ -1,0 +1,231 @@
+[
+  {
+    "id": "ex-midnight-thoughts",
+    "title": "What is your ex really thinking right now?",
+    "subtitle": "Unfiltered shadow scan of their 2 a.m. memories, pride, and whether they still check your name.",
+    "category": "Reunion / Ex",
+    "character_id": "vespera",
+    "readers_today": 18420,
+    "readers_display": "18.4k",
+    "mood_tag": "NO CONTACT",
+    "intensity": 5,
+    "is_featured": true,
+    "shelf_tag": "trending",
+    "hook_question": "Did they truly move on, or are they rehearsing a text they haven't dared to send?",
+    "poster_accent": "#8B5CF6",
+    "slot_prompts": {
+      "you": "The lingering aura you still project into their memory",
+      "their_hidden_emotion": "What hits them the second the room goes quiet",
+      "outcome": "Whether silence breaks — and who blinks first"
+    }
+  },
+  {
+    "id": "situationship-future",
+    "title": "Is this situationship going anywhere?",
+    "subtitle": "Decode the hot-and-cold texting, unspoken exclusivity, and whether a real label is coming.",
+    "category": "Situationship",
+    "character_id": "kael",
+    "readers_today": 15910,
+    "readers_display": "15.9k",
+    "mood_tag": "GRAY ZONE",
+    "intensity": 5,
+    "shelf_tag": "trending",
+    "hook_question": "Are they slowly falling for you, or just keeping you warm until it's convenient?",
+    "poster_accent": "#D4AF37",
+    "slot_prompts": {
+      "you": "The unspoken expectation shaping how you show up",
+      "their_hidden_emotion": "What they truly want from you behind the casual act",
+      "outcome": "Commitment breakthrough or the moment you walk"
+    }
+  },
+  {
+    "id": "pull-away-when-close",
+    "title": "Why do they pull away when things get close?",
+    "subtitle": "Uncover the fear, avoidant trigger, or past scar that makes them retreat right after magic.",
+    "category": "Secret Feelings",
+    "character_id": "sora",
+    "readers_today": 14380,
+    "readers_display": "14.4k",
+    "mood_tag": "MIXED SIGNALS",
+    "intensity": 4,
+    "shelf_tag": "trending",
+    "hook_question": "Is their sudden distance a lack of feelings — or panic because it felt too real?",
+    "poster_accent": "#E11D48",
+    "slot_prompts": {
+      "you": "How your energy unintentionally triggers their walls",
+      "their_hidden_emotion": "The exact fear flashing through them after intimacy",
+      "outcome": "How the distance softens — or reveals its true face"
+    }
+  },
+  {
+    "id": "secret-crush-confession",
+    "title": "Are they secretly fighting feelings for you?",
+    "subtitle": "Read the lingering eye contact, jealous micro-reactions, and what they hide from everyone else.",
+    "category": "Secret Feelings",
+    "character_id": "sora",
+    "readers_today": 12760,
+    "readers_display": "12.8k",
+    "mood_tag": "UNSPOKEN",
+    "intensity": 4,
+    "shelf_tag": "secret",
+    "hook_question": "Is the tension in your head, or are they holding back a confession?",
+    "poster_accent": "#E11D48",
+    "slot_prompts": {
+      "you": "The magnetic signal you're giving off without realizing",
+      "their_hidden_emotion": "What they feel when your name lights up their screen",
+      "outcome": "The trigger that breaks the tension open"
+    }
+  },
+  {
+    "id": "will-they-come-back",
+    "title": "Will they reach out before this month ends?",
+    "subtitle": "Timing forecast on pride vs. longing — and what kind of message arrives if they break silence.",
+    "category": "Reunion / Ex",
+    "character_id": "kael",
+    "readers_today": 13540,
+    "readers_display": "13.5k",
+    "mood_tag": "TIMING",
+    "intensity": 5,
+    "shelf_tag": "reunion",
+    "hook_question": "Is a reunion actually written in this cycle, or is nostalgia pulling the strings?",
+    "poster_accent": "#D4AF37",
+    "slot_prompts": {
+      "you": "Your current karmic leverage in the silence",
+      "their_hidden_emotion": "The battle between their ego and their regret",
+      "outcome": "Next contact window and whether it brings real change"
+    }
+  },
+  {
+    "id": "who-else-in-mind",
+    "title": "Is someone else distracting their heart?",
+    "subtitle": "A ruthless truth mirror on third-party energy, lingering exes, or pure emotional unavailability.",
+    "category": "Secret Feelings",
+    "character_id": "vespera",
+    "readers_today": 11290,
+    "readers_display": "11.3k",
+    "mood_tag": "SHADOW TRUTH",
+    "intensity": 5,
+    "shelf_tag": "secret",
+    "hook_question": "Are you competing with another person — or with their own unresolved ghost?",
+    "poster_accent": "#8B5CF6",
+    "slot_prompts": {
+      "you": "Where your intuition is dead right — and where fear exaggerates",
+      "their_hidden_emotion": "What truly occupies their divided attention",
+      "outcome": "Who gets chosen when the fog clears"
+    }
+  },
+  {
+    "id": "karmic-or-soulmate",
+    "title": "Soulmate bond or karmic addiction?",
+    "subtitle": "Separate real cosmic compatibility from the dopamine rollercoaster that keeps pulling you back.",
+    "category": "Compatibility",
+    "character_id": "kael",
+    "readers_today": 10840,
+    "readers_display": "10.8k",
+    "mood_tag": "DESTINY CHECK",
+    "intensity": 4,
+    "shelf_tag": "compatibility",
+    "hook_question": "Why does this connection feel impossible to walk away from even when it hurts?",
+    "poster_accent": "#D4AF37",
+    "slot_prompts": {
+      "you": "The soul lesson you signed up to learn through them",
+      "their_hidden_emotion": "How deeply they recognize the tie between you",
+      "outcome": "Whether this bond evolves or completes its lesson"
+    }
+  },
+  {
+    "id": "reunion-worth-it",
+    "title": "If you take them back, will they repeat it?",
+    "subtitle": "Before you answer that late-night 'I miss you', inspect whether real growth happened in the dark.",
+    "category": "Reunion / Ex",
+    "character_id": "vespera",
+    "readers_today": 9670,
+    "readers_display": "9.7k",
+    "mood_tag": "SECOND CHANCE",
+    "intensity": 4,
+    "shelf_tag": "reunion",
+    "hook_question": "Did losing you actually wake them up — or do they just miss how you loved them?",
+    "poster_accent": "#8B5CF6",
+    "slot_prompts": {
+      "you": "The boundary your future self is begging you to keep",
+      "their_hidden_emotion": "Remorse for hurting you vs. fear of being alone",
+      "outcome": "What chapter two really looks like if you open the door"
+    }
+  },
+  {
+    "id": "slow-fade-truth",
+    "title": "Slow fade or just overwhelmed?",
+    "subtitle": "When replies shrink from paragraphs to dry check-ins, read what shifted behind the screen.",
+    "category": "Situationship",
+    "character_id": "vespera",
+    "readers_today": 11920,
+    "readers_display": "11.9k",
+    "mood_tag": "DRY TEXTS",
+    "intensity": 4,
+    "shelf_tag": "situationship",
+    "hook_question": "Should you give them grace, or are you watching an exit in slow motion?",
+    "poster_accent": "#8B5CF6",
+    "slot_prompts": {
+      "you": "How your silence vs. chasing shifts the power dynamic",
+      "their_hidden_emotion": "The honest reason behind the sudden drop in effort",
+      "outcome": "Whether the spark reignites or quietly ends"
+    }
+  },
+  {
+    "id": "late-night-chemistry",
+    "title": "Pure chemistry or real love potential?",
+    "subtitle": "Measure what survives past midnight — emotional safety, long-term rhythm, and zodiac gravity.",
+    "category": "Compatibility",
+    "character_id": "sora",
+    "readers_today": 9140,
+    "readers_display": "9.1k",
+    "mood_tag": "CHEMISTRY",
+    "intensity": 4,
+    "shelf_tag": "compatibility",
+    "hook_question": "Can this electric pull become a home, or was it only built for the spark?",
+    "poster_accent": "#E11D48",
+    "slot_prompts": {
+      "you": "What your heart is secretly hoping they notice",
+      "their_hidden_emotion": "How they view you in the daylight, not just at midnight",
+      "outcome": "Long-term alignment between your two signs"
+    }
+  },
+  {
+    "id": "define-the-relationship",
+    "title": "What happens if you ask 'What are we?'",
+    "subtitle": "Preview their instinctive reaction before you risk breaking the delicate spell between you.",
+    "category": "Situationship",
+    "character_id": "sora",
+    "readers_today": 8850,
+    "readers_display": "8.9k",
+    "mood_tag": "THE TALK",
+    "intensity": 4,
+    "shelf_tag": "situationship",
+    "hook_question": "Will asking for clarity bring them closer — or expose what you were afraid to hear?",
+    "poster_accent": "#E11D48",
+    "slot_prompts": {
+      "you": "The courage and clarity you bring to the table",
+      "their_hidden_emotion": "Their split-second gut reaction to exclusivity",
+      "outcome": "The honest shift right after the truth is spoken"
+    }
+  },
+  {
+    "id": "power-dynamic-shift",
+    "title": "Who holds the power in your zodiac pairing?",
+    "subtitle": "Map your hidden attraction loop, blindspots, and how to rebalance devotion without playing games.",
+    "category": "Compatibility",
+    "character_id": "kael",
+    "readers_today": 7930,
+    "readers_display": "7.9k",
+    "mood_tag": "PAIRING SCAN",
+    "intensity": 3,
+    "shelf_tag": "compatibility",
+    "hook_question": "Why does one of you always lean in the moment the other steps back?",
+    "poster_accent": "#D4AF37",
+    "slot_prompts": {
+      "you": "Your unconscious leverage — and where you give it away",
+      "their_hidden_emotion": "What makes them secretly obsessed with your energy",
+      "outcome": "How your two elements lock into lasting harmony"
+    }
+  }
+]
