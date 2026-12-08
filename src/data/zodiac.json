@@ -1,0 +1,338 @@
+[
+  {
+    "id": "aries",
+    "name": "Aries",
+    "symbol": "♈",
+    "dates": "Mar 21 – Apr 19",
+    "element": "Fire",
+    "modality": "Cardinal",
+    "ruling_planet": "Mars",
+    "emotional_blindspot": "Confusing urgency with intimacy — mistaking a slow burn for rejection when the spark pauses.",
+    "love_shadow": "Pushing for an immediate answer before the other person has even named what they feel.",
+    "magnetic_trait": "Fierce, unmistakable devotion that makes someone feel chosen without hesitation.",
+    "i18n": {
+      "ja": {
+        "name": "牡羊座",
+        "dates": "3/21 – 4/19",
+        "emotional_blindspot": "スピード感を愛情の深さと混同し、相手のペースが落ちただけで拒絶されたと早合点しがち。",
+        "love_shadow": "相手が自分の気持ちを言葉にする前に、白黒の答えを急かしすぎてしまうこと。",
+        "magnetic_trait": "迷いのない真っ直ぐな情熱で、「自分は選ばれた」と相手に強く実感させる力。"
+      },
+      "zh-TW": {
+        "name": "牡羊座",
+        "dates": "3/21 – 4/19",
+        "emotional_blindspot": "容易把熱烈速度等同於親密感，對方一放慢步調就誤以為是不愛了。",
+        "love_shadow": "在對方還沒整理好心意前，就急著逼出一個非黑即白的答案。",
+        "magnetic_trait": "毫不掩飾的熾熱偏愛，讓對方強烈感受到自己是被果斷選擇的。"
+      }
+    }
+  },
+  {
+    "id": "taurus",
+    "name": "Taurus",
+    "symbol": "♉",
+    "dates": "Apr 20 – May 20",
+    "element": "Earth",
+    "modality": "Fixed",
+    "ruling_planet": "Venus",
+    "emotional_blindspot": "Holding onto the version of someone you fell for long after their actions have quietly changed.",
+    "love_shadow": "Mistaking stubborn silence for emotional safety while resentment builds beneath the surface.",
+    "magnetic_trait": "Sensual steadiness that turns chaotic romance into something grounded and unforgettable.",
+    "i18n": {
+      "ja": {
+        "name": "牡牛座",
+        "dates": "4/20 – 5/20",
+        "emotional_blindspot": "相手の行動が静かに変わったあとも、最初に恋に落ちた頃の面影をずっと信じ続けてしまう。",
+        "love_shadow": "意地っ張りな沈黙を安心感と取り違え、水面下で不満を溜め込んでしまうこと。",
+        "magnetic_trait": "揺るがない穏やかさと色気で、不安定な恋を忘れられない居場所へ変える力。"
+      },
+      "zh-TW": {
+        "name": "金牛座",
+        "dates": "4/20 – 5/20",
+        "emotional_blindspot": "即使對方行動早已悄悄改變，仍執著守著當初讓你心動的那個版本。",
+        "love_shadow": "把倔強的沉默誤當成安全感，卻在心底默默累積委屈。",
+        "magnetic_trait": "沉穩而溫熱的陪伴感，能把漂浮的心動變成難以取代的歸屬。"
+      }
+    }
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini",
+    "symbol": "♊",
+    "dates": "May 21 – Jun 20",
+    "element": "Air",
+    "modality": "Mutable",
+    "ruling_planet": "Mercury",
+    "emotional_blindspot": "Over-analyzing their texts to avoid admitting how deeply you actually care.",
+    "love_shadow": "Keeping one emotional exit open with humor so nobody can see where it really hurts.",
+    "magnetic_trait": "Electric mental chemistry that makes late-night conversations feel dangerously addictive.",
+    "i18n": {
+      "ja": {
+        "name": "双子座",
+        "dates": "5/21 – 6/20",
+        "emotional_blindspot": "本当は深く傷ついていることを認めたくなくて、LINEの文面ばかりを過剰に分析してしまう。",
+        "love_shadow": "冗談めかして逃げ道を残し、本当に痛い場所を誰にも見せないようにすること。",
+        "magnetic_trait": "深夜の会話が抜け出せなくなるほど中毒性の高い、知的な化学反応。"
+      },
+      "zh-TW": {
+        "name": "雙子座",
+        "dates": "5/21 – 6/20",
+        "emotional_blindspot": "過度拆解對方的每一句訊息，其實是不敢承認自己早就陷得很深。",
+        "love_shadow": "總用幽默留一條退路，不讓任何人看見你真正受傷的地方。",
+        "magnetic_trait": "讓人上癮的靈魂對頻，連深夜隨口聊天都帶著危險的電光。"
+      }
+    }
+  },
+  {
+    "id": "cancer",
+    "name": "Cancer",
+    "symbol": "♋",
+    "dates": "Jun 21 – Jul 22",
+    "element": "Water",
+    "modality": "Cardinal",
+    "ruling_planet": "Moon",
+    "emotional_blindspot": "Absorbing their unspoken moods as proof you did something wrong, then retreating into your shell.",
+    "love_shadow": "Testing whether they will chase you instead of directly asking for the reassurance you crave.",
+    "magnetic_trait": "Intuitive tenderness that makes guarded hearts feel seen for the very first time.",
+    "i18n": {
+      "ja": {
+        "name": "蟹座",
+        "dates": "6/21 – 7/22",
+        "emotional_blindspot": "相手のちょっとした機嫌の波を「自分のせい」と受け取り、殻に閉じこもってしまう。",
+        "love_shadow": "欲しい安心感を言葉にせず、追いかけてくれるかどうかで愛を試してしまうこと。",
+        "magnetic_trait": "頑なな心さえ「初めて理解された」と感じさせる、深い共感力と優しさ。"
+      },
+      "zh-TW": {
+        "name": "巨蟹座",
+        "dates": "6/21 – 7/22",
+        "emotional_blindspot": "總把對方沒說出口的情緒低潮歸咎於自己，然後悄悄縮回保護殼裡。",
+        "love_shadow": "用退後測試對方會不會追上來，而不是直接說出你渴望的安撫。",
+        "magnetic_trait": "細膩溫柔的直覺力，讓防備最深的人也第一次覺得自己被真正看懂。"
+      }
+    }
+  },
+  {
+    "id": "leo",
+    "name": "Leo",
+    "symbol": "♌",
+    "dates": "Jul 23 – Aug 22",
+    "element": "Fire",
+    "modality": "Fixed",
+    "ruling_planet": "Sun",
+    "emotional_blindspot": "Performing confidence so convincingly that they never realize how fragile your heart feels in their hands.",
+    "love_shadow": "Staying in a half-hearted bond just to prove you can win back their full adoration.",
+    "magnetic_trait": "Radiant warmth and loyalty that turns an ordinary connection into a cinematic romance.",
+    "i18n": {
+      "ja": {
+        "name": "獅子座",
+        "dates": "7/23 – 8/22",
+        "emotional_blindspot": "堂々とした余裕を演じすぎるあまり、本当はどれほど傷つきやすいか相手に気づかれにくい。",
+        "love_shadow": "相手の熱量をもう一度取り戻せることを証明したくて、中途半端な関係に留まること。",
+        "magnetic_trait": "ありふれた恋を映画のように輝かせる、眩しい温かさと一途な誇り。"
+      },
+      "zh-TW": {
+        "name": "獅子座",
+        "dates": "7/23 – 8/22",
+        "emotional_blindspot": "把自信演得太完美，反而讓對方忘了你的心在他掌心其實也很脆弱。",
+        "love_shadow": "為了證明自己能贏回對方的全心偏愛，而停留在不夠熱烈的關係裡。",
+        "magnetic_trait": "耀眼的溫暖與忠誠，能把平凡相遇活成一場難忘的電影。"
+      }
+    }
+  },
+  {
+    "id": "virgo",
+    "name": "Virgo",
+    "symbol": "♍",
+    "dates": "Aug 23 – Sep 22",
+    "element": "Earth",
+    "modality": "Mutable",
+    "ruling_planet": "Mercury",
+    "emotional_blindspot": "Trying to edit yourself into being 'easy to love' while quietly cataloging every inconsistency they show.",
+    "love_shadow": "Fixing their emotional mess in the hope that usefulness will eventually turn into commitment.",
+    "magnetic_trait": "Devoted precision — remembering the smallest details nobody else bothered to notice.",
+    "i18n": {
+      "ja": {
+        "name": "乙女座",
+        "dates": "8/23 – 9/22",
+        "emotional_blindspot": "「愛されやすい自分」に修正し続けながら、心の中では相手の矛盾をすべて静かに記録している。",
+        "love_shadow": "相手の感情の乱れを整えてあげることで、いつか本命になれると期待してしまうこと。",
+        "magnetic_trait": "誰も気づかない小さな変化まで覚えていてくれる、繊細で誠実な献身。"
+      },
+      "zh-TW": {
+        "name": "處女座",
+        "dates": "8/23 – 9/22",
+        "emotional_blindspot": "努力把自己修剪成「好相處的樣子」，心底卻默默記下對方每一次言行不一。",
+        "love_shadow": "試圖替對方收拾情緒殘局，以為夠體貼就能換來堅定的承諾。",
+        "magnetic_trait": "極致溫柔的記性——連別人都忽略的小細節，你全都放在心上。"
+      }
+    }
+  },
+  {
+    "id": "libra",
+    "name": "Libra",
+    "symbol": "♎",
+    "dates": "Sep 23 – Oct 22",
+    "element": "Air",
+    "modality": "Cardinal",
+    "ruling_planet": "Venus",
+    "emotional_blindspot": "Romanticizing their potential so gracefully that you forgive mixed signals before they even apologize.",
+    "love_shadow": "Choosing peace over truth until the unspoken tension quietly splits the connection.",
+    "magnetic_trait": "Effortless charm and mirror-like empathy that makes people fall hard before they realize it.",
+    "i18n": {
+      "ja": {
+        "name": "天秤座",
+        "dates": "9/23 – 10/22",
+        "emotional_blindspot": "相手の可能性を美しく描きすぎ、謝られる前から曖昧な態度を許してしまいがち。",
+        "love_shadow": "空気を壊したくなくて本音を飲み込み続け、静かに距離を広げてしまうこと。",
+        "magnetic_trait": "相手が気づく前に心を奪ってしまう、洗練された魅力と鏡のような共感力。"
+      },
+      "zh-TW": {
+        "name": "天秤座",
+        "dates": "9/23 – 10/22",
+        "emotional_blindspot": "太擅長美化對方的潛力，對方還沒道歉，你就已經替他的忽冷忽熱找好台階。",
+        "love_shadow": "為了維持表面和平而吞下真相，直到沒說出口的失衡悄悄拉開距離。",
+        "magnetic_trait": "毫不費力的優雅與鏡像共感，讓人不知不覺就越陷越深。"
+      }
+    }
+  },
+  {
+    "id": "scorpio",
+    "name": "Scorpio",
+    "symbol": "♏",
+    "dates": "Oct 23 – Nov 21",
+    "element": "Water",
+    "modality": "Fixed",
+    "ruling_planet": "Pluto",
+    "emotional_blindspot": "Assuming betrayal before it happens, then bracing for distance so hard you accidentally summon it.",
+    "love_shadow": "Demanding total emotional surrender while guarding the deepest vault of your own vulnerability.",
+    "magnetic_trait": "Hypnotic intensity that lingers in someone's memory long after the lights go out.",
+    "i18n": {
+      "ja": {
+        "name": "蠍座",
+        "dates": "10/23 – 11/21",
+        "emotional_blindspot": "裏切りを先読みして心の防壁を固めすぎるあまり、自ら望まない距離を引き寄せてしまう。",
+        "love_shadow": "相手には完全な誠実を求めながら、自分の最も脆い核心だけは鍵をかけ続けること。",
+        "magnetic_trait": "明かりが消えたあとも相手の記憶から離れない、抗えないほど深い引力。"
+      },
+      "zh-TW": {
+        "name": "天蠍座",
+        "dates": "10/23 – 11/21",
+        "emotional_blindspot": "總在受傷前先預設背叛，緊繃防備到最後反而親手推遠了彼此。",
+        "love_shadow": "渴望對方毫無保留地交心，卻把自己的最深處鎖在無人能進的暗室裡。",
+        "magnetic_trait": "令人無法抽離的深邃磁場，就算斷聯許久仍會在對方記憶裡發燙。"
+      }
+    }
+  },
+  {
+    "id": "sagittarius",
+    "name": "Sagittarius",
+    "symbol": "♐",
+    "dates": "Nov 22 – Dec 21",
+    "element": "Fire",
+    "modality": "Mutable",
+    "ruling_planet": "Jupiter",
+    "emotional_blindspot": "Laughing off heartbreak as 'just a lesson' before allowing yourself to grieve what actually mattered.",
+    "love_shadow": "Vanishing emotionally the second intimacy starts looking like obligation.",
+    "magnetic_trait": "Wild honesty and infectious thrill that makes love feel like an escape from the mundane.",
+    "i18n": {
+      "ja": {
+        "name": "射手座",
+        "dates": "11/22 – 12/21",
+        "emotional_blindspot": "本当に大切な喪失を悲しむ前に、「いい勉強だった」と笑い飛ばして蓋をしてしまう。",
+        "love_shadow": "親密さが義務に見えた瞬間、心のシャッターを閉じてふっと消えてしまうこと。",
+        "magnetic_trait": "退屈な日常から連れ出してくれるような、率直さと胸が高鳴る自由さ。"
+      },
+      "zh-TW": {
+        "name": "射手座",
+        "dates": "11/22 – 12/21",
+        "emotional_blindspot": "還沒允許自己好好難過，就先笑著把心碎說成「只是一場成長」。",
+        "love_shadow": "只要親密開始帶點束縛感，心就本能地先一步抽離。",
+        "magnetic_trait": "坦率熾熱的靈魂魅力，讓愛情像一場逃離平庸的冒險。"
+      }
+    }
+  },
+  {
+    "id": "capricorn",
+    "name": "Capricorn",
+    "symbol": "♑",
+    "dates": "Dec 22 – Jan 19",
+    "element": "Earth",
+    "modality": "Cardinal",
+    "ruling_planet": "Saturn",
+    "emotional_blindspot": "Treating vulnerability like a liability — waiting for guarantees before showing how much you miss them.",
+    "love_shadow": "Measuring devotion purely by effort while starving yourself of soft, unguarded affection.",
+    "magnetic_trait": "Quiet authority and fierce long-term loyalty that feels like an anchor in a storm.",
+    "i18n": {
+      "ja": {
+        "name": "山羊座",
+        "dates": "12/22 – 1/19",
+        "emotional_blindspot": "弱みを見せることをリスクだと考え、確実な保証があるまで「会いたい」を飲み込んでしまう。",
+        "love_shadow": "行動と実績だけで愛を測り、無防備に甘える時間を自分に許せないこと。",
+        "magnetic_trait": "嵐の中でも揺るがない錨のような落ち着きと、静かで揺るぎない誠実さ。"
+      },
+      "zh-TW": {
+        "name": "摩羯座",
+        "dates": "12/22 – 1/19",
+        "emotional_blindspot": "把展現脆弱當成風險，總想等到百分百確定才肯承認自己有多想念。",
+        "love_shadow": "習慣用實際付出衡量愛，卻很少允許自己無防備地撒嬌與被疼愛。",
+        "magnetic_trait": "沉靜而可靠的力量感，一旦認定就是能抵擋風雨的長久偏愛。"
+      }
+    }
+  },
+  {
+    "id": "aquarius",
+    "name": "Aquarius",
+    "symbol": "♒",
+    "dates": "Jan 20 – Feb 18",
+    "element": "Air",
+    "modality": "Fixed",
+    "ruling_planet": "Uranus",
+    "emotional_blindspot": "Detaching into cool logic the exact moment someone gets close enough to truly rattle you.",
+    "love_shadow": "Convincing yourself you don't need them while replaying every conversation at 2 a.m.",
+    "magnetic_trait": "Unreadable allure and fierce originality that keeps people endlessly intrigued.",
+    "i18n": {
+      "ja": {
+        "name": "水瓶座",
+        "dates": "1/20 – 2/18",
+        "emotional_blindspot": "心が本当に揺さぶられた瞬間ほど、クールな理屈へ避難して距離を取ってしまう。",
+        "love_shadow": "「必要ない」と自分に言い聞かせながら、深夜2時に過去の会話を何度も反芻すること。",
+        "magnetic_trait": "簡単には読み切れないミステリアスさと、誰にも真似できない独創的な色気。"
+      },
+      "zh-TW": {
+        "name": "水瓶座",
+        "dates": "1/20 – 2/18",
+        "emotional_blindspot": "越是有人靠近到足以動搖你，越容易瞬間切換成冷靜理性拉開距離。",
+        "love_shadow": "嘴上說服自己不需要對方，凌晨兩點卻反覆回放每一句對話。",
+        "magnetic_trait": "難以捉摸的獨特魅力，總讓對方忍不住一再回頭猜想你的心思。"
+      }
+    }
+  },
+  {
+    "id": "pisces",
+    "name": "Pisces",
+    "symbol": "♓",
+    "dates": "Feb 19 – Mar 20",
+    "element": "Water",
+    "modality": "Mutable",
+    "ruling_planet": "Neptune",
+    "emotional_blindspot": "Falling in love with the soulful echo of who they could be, while ignoring what their silence is telling you today.",
+    "love_shadow": "Dissolving your own boundaries to rescue someone who never asked to be saved.",
+    "magnetic_trait": "Dreamlike devotion that makes every touch feel fated and impossible to replicate.",
+    "i18n": {
+      "ja": {
+        "name": "魚座",
+        "dates": "2/19 – 3/20",
+        "emotional_blindspot": "今の沈黙が語る現実より、「いつかこうなってくれるはず」という理想の姿に恋をしてしまう。",
+        "love_shadow": "助けを求めていない相手を救おうとして、自分の境界線を溶かしてしまうこと。",
+        "magnetic_trait": "触れ合う瞬間すべてを運命のように感じさせる、夢のように深い愛情。"
+      },
+      "zh-TW": {
+        "name": "雙魚座",
+        "dates": "2/19 – 3/20",
+        "emotional_blindspot": "容易愛上「對方可能成為的溫柔模樣」，卻刻意忽略眼前沉默傳達的訊號。",
+        "love_shadow": "為了拯救一個沒開口求救的人，悄悄讓渡了自己的底線。",
+        "magnetic_trait": "如夢似幻的深情與靈魂共振，讓人總覺得與你的相遇像命中注定。"
+      }
+    }
+  }
+]

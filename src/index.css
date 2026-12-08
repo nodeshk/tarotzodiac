@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #09090b;
+  --color-charcoal: #141418;
+  --color-charcoal-light: #1c1c23;
+  --color-violet-glow: #8b5cf6;
+  --color-crimson-glow: #e11d48;
+  --color-gold-foil: #d4af37;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f6;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom utility classes for 3D tarot card flips and webtoon aesthetics */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Hide scrollbars for sleek horizontal Netflix carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle film grain / velvet atmospheric texture */
+.obsidian-grain {
+  background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(139, 92, 246, 0.14),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 90% 25%,
+      rgba(225, 29, 72, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 10% 85%,
+      rgba(212, 175, 55, 0.07),
+      transparent 60%
+    );
+}
+
+/* Dramatic webtoon vignette for poster cards */
+.poster-vignette {
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.98) 0%,
+    rgba(9, 9, 11, 0.82) 38%,
+    rgba(9, 9, 11, 0.28) 68%,
+    rgba(9, 9, 11, 0.1) 100%
+  );
+}
+
+.story-vignette {
+  background: linear-gradient(
+    to bottom,
+    rgba(9, 9, 11, 0.82) 0%,
+    rgba(9, 9, 11, 0.25) 28%,
+    rgba(9, 9, 11, 0.55) 60%,
+    rgba(9, 9, 11, 0.97) 88%,
+    #09090b 100%
+  );
+}
+
+/* Gold foil shimmer hairline */
+.gold-hairline {
+  border-color: rgba(212, 175, 55, 0.28);
+}
+
+.violet-glow-shadow {
+  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.45);
+}
+
+.crimson-glow-shadow {
+  box-shadow: 0 0 28px -6px rgba(225, 29, 72, 0.42);
+}
+
+.gold-glow-shadow {
+  box-shadow: 0 0 28px -6px rgba(212, 175, 55, 0.38);
+}

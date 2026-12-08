@@ -1,0 +1,53 @@
+name: Daily Self-Reasoning & Content Evolution
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Runs daily at midnight UTC
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  self-reason-and-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node & Dependencies
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Collect Anonymous Feedback & Click Metrics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          TELEMETRY_WEBHOOK_SUMMARY_URL: ${{ secrets.TELEMETRY_WEBHOOK_SUMMARY_URL }}
+          TELEMETRY_WEBHOOK_TOKEN: ${{ secrets.TELEMETRY_WEBHOOK_TOKEN }}
+        run: node scripts/collect-metrics.mjs
+
+      - name: Run Antigravity CLI Self-Reasoning Agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          npx @google/antigravity-cli run --headless \
+            --prompt-file .agent/workflows/daily-self-reasoning.md
+
+      - name: Validate JSON Schema & Verify Static Build
+        run: |
+          npm ci
+          node scripts/validate-data.mjs
+          npm run build
+
+      - name: Commit & Push Evolved Content
+        run: |
+          git config user.name "Antigravity Oracle Bot"
+          git config user.email "oracle-bot@users.noreply.github.com"
+          git add src/data/ docs/reasoning-logs/
+          git diff --staged --quiet || git commit -m "chore(oracle): daily self-reasoning content update"
+          git push
