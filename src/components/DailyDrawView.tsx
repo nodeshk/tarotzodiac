@@ -62,6 +62,8 @@ export function DailyDrawView({
           rawDrawnCard.element,
           dailyRecord.reversed,
           locale,
+          rawDrawnCard,
+          userSign,
         )
       : null
 
@@ -206,6 +208,9 @@ export function DailyDrawView({
               <h2 className="mt-1 font-[var(--font-serif)] text-2xl font-bold text-white">
                 {drawnCard.name}
               </h2>
+              <p className="mt-1 text-xs font-semibold text-[#C4B5FD]">
+                {drawnCard.archetype} • {drawnCard.astrology}
+              </p>
               <p className="mt-1 text-[11px] text-zinc-400">
                 {drawnCard.keywords.join(' · ')}
               </p>
@@ -254,6 +259,32 @@ export function DailyDrawView({
                 </p>
               </div>
             )}
+
+            <div className="space-y-2 rounded-2xl border border-[#D4AF37]/25 bg-[#09090B]/75 p-4">
+              <p className="text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
+                {copy.daily.wikiBoxTitle}
+              </p>
+              <div className="space-y-2 text-xs leading-relaxed">
+                <div>
+                  <span className="font-semibold text-[#C4B5FD]">
+                    {copy.story.symbolismLabel}:{' '}
+                  </span>
+                  <span className="text-zinc-300">{drawnCard.symbolism}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#FDE68A]">
+                    {copy.story.adviceLabel}:{' '}
+                  </span>
+                  <span className="text-zinc-200">{drawnCard.advice}</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-emerald-300">
+                    {copy.story.timingLabel}:{' '}
+                  </span>
+                  <span className="text-zinc-300">{drawnCard.timing}</span>
+                </div>
+              </div>
+            </div>
 
             <div className="flex gap-2.5 pt-1">
               <button

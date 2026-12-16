@@ -1,5 +1,6 @@
 import {
   TAROT_DECK,
+  getTarotCardById,
   resolveCharacter,
   resolveScenario,
   resolveTarotCard,
@@ -46,10 +47,81 @@ export function computeElementSynergy(
   cardElement: ElementType,
   reversed: boolean,
   locale: Locale = 'en',
+  card?: TarotCard,
+  userSign?: ZodiacSign,
+  partnerSign?: ZodiacSign | null,
 ): ElementSynergy {
   const el = UI_COPY[locale].elements
   const zEl = el[zodiacElement]
   const cEl = el[cardElement]
+
+  const resolvedCard = card ? resolveTarotCard(card, locale) : undefined
+  const baseCard = card ? (getTarotCardById(card.id) ?? card) : undefined
+  const affinity = baseCard?.zodiac_affinity ?? []
+
+  if (
+    userSign &&
+    baseCard &&
+    resolvedCard &&
+    (userSign.tarot_card_id === baseCard.id || affinity.includes(userSign.id))
+  ) {
+    const locUser = resolveZodiac(userSign, locale)
+    return {
+      label:
+        locale === 'ja'
+          ? `星座直結 • ${locUser.name} × ${resolvedCard.astrology}`
+          : locale === 'zh-TW'
+            ? `星盤直鎖 • ${locUser.name} × ${resolvedCard.astrology}`
+            : `Direct Astro Lock • ${locUser.name} × ${resolvedCard.astrology}`,
+      tone: 'Resonance',
+      accent: '#D4AF37',
+      isDirectAstroLock: true,
+      explanation:
+        locale === 'ja'
+          ? reversed
+            ? `あなたの星座（${locUser.name}）の支配星／デカン「${resolvedCard.astrology}」に直結するカードが逆位置で現れました。この配置は他人の問題以上に、あなた自身の無意識のパターンを映すカルマの鏡です。`
+            : `あなたの星座（${locUser.name}）の支配星／デカン「${resolvedCard.astrology}」が直接ロックしました。この位置のメッセージは偶然ではなく、今のあなたの魂へ真っ直ぐ名指しで届いています。`
+          : locale === 'zh-TW'
+            ? reversed
+              ? `抽中與你本命星座（${locUser.name}）守護／區間「${resolvedCard.astrology}」直接鎖定的牌面逆位。這個位置是一面直接照見你自身潛意識模式與功課的宿命明鏡。`
+              : `這張牌直接鎖定你本命星座（${locUser.name}）的「${resolvedCard.astrology}」能量！這個牌位不是隨機背景，而是宇宙直接點名對你心魂發出的共鳴訊號。`
+            : reversed
+              ? `Drawing a card ruled directly by your ${locUser.name} placement (${resolvedCard.astrology}) in reverse turns this slot into a personal karmic mirror — exposing your own reflex before theirs.`
+              : `Direct astrological lock: ${resolvedCard.astrology} governs ${locUser.name} directly. Pulling this card puts your own sign's cosmic signature squarely at the center of this moment.`,
+    }
+  }
+
+  if (
+    partnerSign &&
+    baseCard &&
+    resolvedCard &&
+    (partnerSign.tarot_card_id === baseCard.id || affinity.includes(partnerSign.id))
+  ) {
+    const locPartner = resolveZodiac(partnerSign, locale)
+    return {
+      label:
+        locale === 'ja'
+          ? `相手星盤共鳴 • ${locPartner.name} × ${resolvedCard.astrology}`
+          : locale === 'zh-TW'
+            ? `對方星盤映射 • ${locPartner.name} × ${resolvedCard.astrology}`
+            : `Partner Mirror • ${locPartner.name} × ${resolvedCard.astrology}`,
+      tone: 'Alchemy',
+      accent: '#E11D48',
+      isDirectAstroLock: true,
+      explanation:
+        locale === 'ja'
+          ? reversed
+            ? `相手の星座（${locPartner.name}）に直結する「${resolvedCard.astrology}」が逆位置で出現。相手の最も隠したい迷いや防衛本能がそのまま表れています。`
+            : `相手の星座（${locPartner.name}）を司る「${resolvedCard.astrology}」が直接共鳴しました。まさに相手本人の性質と本音がこのカードに重なっています。`
+          : locale === 'zh-TW'
+            ? reversed
+              ? `直接對應對方星座（${locPartner.name}）的「${resolvedCard.astrology}」出現逆位，精準照出對方此刻最想藏起來的防備與猶豫本能。`
+              : `直接命中對方星座（${locPartner.name}）的「${resolvedCard.astrology}」星盤能量！這張牌說的正是對方骨子裡的真實性格與反應。`
+            : reversed
+              ? `This card is astrologically tied to ${locPartner.name} (${resolvedCard.astrology}). Inverted, it mirrors the exact defense mechanism they are hiding behind.`
+              : `Astrological mirror: ${resolvedCard.astrology} directly echoes ${locPartner.name}. Their core temperament and unspoken motive are stamped straight onto this draw.`,
+    }
+  }
 
   if (zodiacElement === cardElement) {
     return {
@@ -227,31 +299,110 @@ export function computeElementSynergy(
   }
 }
 
+const ZODIAC_ORDER = [
+  'aries',
+  'taurus',
+  'gemini',
+  'cancer',
+  'leo',
+  'virgo',
+  'libra',
+  'scorpio',
+  'sagittarius',
+  'capricorn',
+  'aquarius',
+  'pisces',
+] as const
+
+function getAstrologicalAspectLabel(
+  signA: string,
+  signB: string,
+  locale: Locale,
+): string {
+  const i = ZODIAC_ORDER.indexOf(signA as (typeof ZODIAC_ORDER)[number])
+  const j = ZODIAC_ORDER.indexOf(signB as (typeof ZODIAC_ORDER)[number])
+  const dist =
+    i >= 0 && j >= 0 ? Math.min(Math.abs(i - j), 12 - Math.abs(i - j)) : 0
+
+  switch (dist) {
+    case 0:
+      return locale === 'ja'
+        ? '0° コンジャンクション（鏡の重なり）'
+        : locale === 'zh-TW'
+          ? '0° 合相（鏡像共振）'
+          : '0° Conjunction'
+    case 1:
+      return locale === 'ja'
+        ? '30° セミセクスタイル（隣り合う異質）'
+        : locale === 'zh-TW'
+          ? '30° 半六分相（鄰宮異質吸引）'
+          : '30° Semi-Sextile'
+    case 2:
+      return locale === 'ja'
+        ? '60° セクスタイル（磁力の調和）'
+        : locale === 'zh-TW'
+          ? '60° 六分相（靈動契合）'
+          : '60° Sextile'
+    case 3:
+      return locale === 'ja'
+        ? '90° スクエア（高電圧の摩擦）'
+        : locale === 'zh-TW'
+          ? '90° 四分相（高壓張力）'
+          : '90° Square'
+    case 4:
+      return locale === 'ja'
+        ? '120° トライン（魂の調和）'
+        : locale === 'zh-TW'
+          ? '120° 三分相（靈魂流暢共振）'
+          : '120° Trine'
+    case 5:
+      return locale === 'ja'
+        ? '150° クインカンクス（宿命の引力）'
+        : locale === 'zh-TW'
+          ? '150° 梅花相（宿命盲點吸引）'
+          : '150° Quincunx'
+    default:
+      return locale === 'ja'
+        ? '180° オポジション（対極の引力）'
+        : locale === 'zh-TW'
+          ? '180° 對分相（極性宿命軸）'
+          : '180° Opposition'
+  }
+}
+
 export function computePartnerChemistry(
   userSign: ZodiacSign,
   partnerSign: ZodiacSign | null,
   locale: Locale = 'en',
-): { title: string; summary: string } | null {
+): { title: string; aspectLabel: string; summary: string } | null {
   if (!partnerSign) return null
 
   const u = resolveZodiac(userSign, locale)
   const p = resolveZodiac(partnerSign, locale)
   const el = UI_COPY[locale].elements
   const pair = [userSign.element, partnerSign.element].sort().join('-')
+  const aspectLabel = getAstrologicalAspectLabel(
+    userSign.id,
+    partnerSign.id,
+    locale,
+  )
 
   if (userSign.id === partnerSign.id) {
     return locale === 'ja'
       ? {
           title: `鏡の宿命 • ダブル${el[userSign.element]}`,
+          aspectLabel,
           summary: `${u.name}同士は言葉にしなくても互いの防壁を見抜く強烈な親近感——ただし、どちらも先に折れたくない意地がぶつかりやすい。`,
         }
       : locale === 'zh-TW'
         ? {
             title: `鏡像磁場 • 雙倍${el[userSign.element]}`,
+            aspectLabel,
             summary: `兩個${u.name}一眼就能看穿彼此的偽裝——心有靈犀卻也最倔強，誰都不想當先眨眼認輸的那一方。`,
           }
         : {
             title: `Mirror Axis • Double ${userSign.element}`,
+            aspectLabel,
             summary: `Two ${userSign.name} hearts recognize each other's unspoken armor instantly — thrilling intimacy, yet neither wants to blink first.`,
           }
   }
@@ -260,15 +411,18 @@ export function computePartnerChemistry(
     return locale === 'ja'
       ? {
           title: `同調する${el[userSign.element]}の血流`,
+          aspectLabel,
           summary: `${u.name}と${p.name}は同じ感情言語を持つ自然な引力。ただし同じ盲点も増幅し合いやすい相性です。`,
         }
       : locale === 'zh-TW'
         ? {
             title: `同頻${el[userSign.element]}引力`,
+            aspectLabel,
             summary: `${u.name}與${p.name}天生說著同一套情感語言，靠近毫不費力，但也容易同時放大彼此的盲點。`,
           }
         : {
             title: `Twin ${userSign.element} Current`,
+            aspectLabel,
             summary: `${userSign.name} and ${partnerSign.name} speak the same native emotional language — effortless pull, though you amplify each other's blindspots.`,
           }
   }
@@ -278,90 +432,108 @@ export function computePartnerChemistry(
       return locale === 'ja'
         ? {
             title: '電撃イグニッション',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）は一瞬で燃え上がる中毒的な会話とスリルが魅力。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '電光熾燃組合',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）一拍即合、對話帶電，節奏飛快卻總讓人心癢難耐。`,
             }
           : {
               title: 'Electric Ignition',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) spark fast and burn loud — addictive banter, restless timing.`,
             }
     case 'Earth-Water':
       return locale === 'ja'
         ? {
             title: 'ベルベットの重力',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）はゆっくり深く結びつき、一度触れると忘れられない静かな絆。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '絲絨深層引力',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）慢熱卻極致深情，一旦交心就很難從記憶裡抹去。`,
             }
           : {
               title: 'Velvet Gravity',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) build silent, intoxicating loyalty — slow to open, hard to forget.`,
             }
     case 'Fire-Water':
       return locale === 'ja'
         ? {
             title: '紅の蒸気と引かれ合い',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）は映画のようにドラマチック——深い渇望と意地の張り合いが交錯。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '緋紅蒸氣張力',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）像暗夜電影般濃烈——極度渴望又容易因自尊互相拉扯。`,
             }
           : {
               title: 'Crimson Steam',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) create cinematic intensity — deep longing tangled with push-pull pride.`,
             }
     case 'Air-Earth':
       return locale === 'ja'
         ? {
             title: '理性と錨のコントラスト',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）は真逆ゆえに惹かれ合う相性——行間を読む側と、確証を見る側の駆け引き。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '思維與定錨',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）彼此深深好奇——一個解讀潛台詞，另一個只相信穩定行動。`,
             }
           : {
               title: 'Mind & Anchor',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) fascinate each other — one lives in subtext while the other watches proof.`,
             }
     case 'Air-Water':
       return locale === 'ja'
         ? {
             title: '深海を漂う霧',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）はテレパシーのように通じ合うのに、どこか掴みきれない儚い引力。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '深水薄霧',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）感應極強卻若即若離，冷靜外表下藏著洶湧暗流。`,
             }
           : {
               title: 'Mist Over Deep Water',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) feel psychic yet elusive — strong emotional undercurrents masked by cool poise.`,
             }
     default:
       return locale === 'ja'
         ? {
             title: '静かに燃える錬金術',
+            aspectLabel,
             summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）は熱い衝動と粘り強い誠実さが重なり、時間をかけるほど劇的に深まる。`,
           }
         : locale === 'zh-TW'
           ? {
               title: '慢火煉金組合',
+              aspectLabel,
               summary: `${u.name}（${el[u.element]}）× ${p.name}（${el[p.element]}）結合熾熱渴望與沉穩耐力，只要耐住性子就會越燒越旺。`,
             }
           : {
               title: 'Slow Burn Alchemy',
+              aspectLabel,
               summary: `${userSign.name} (${userSign.element}) + ${partnerSign.name} (${partnerSign.element}) blend raw desire with quiet endurance — dramatic when patience holds.`,
             }
   }
@@ -502,7 +674,7 @@ export function buildStorySlides(
       headline: s.title,
       speakerDialogue: opener,
       subInsight: chemistry
-        ? `${chemistry.title}: ${chemistry.summary}`
+        ? `${chemistry.title} (${chemistry.aspectLabel}): ${chemistry.summary}`
         : locale === 'ja'
           ? `${u.symbol} ${u.name}（${copy.elements[u.element]}）に合わせた鑑定。${s.hook_question}`
           : locale === 'zh-TW'
@@ -513,14 +685,18 @@ export function buildStorySlides(
   ]
 
   drawnCards.forEach((drawn, idx) => {
-    const locCard = resolveTarotCard(drawn.card, locale)
+    const baseCard = getTarotCardById(drawn.card.id) ?? drawn.card
+    const locCard = resolveTarotCard(baseCard, locale)
     const slotLabel = copy.slots[drawn.slot]
     const slotPrompt = s.slot_prompts[drawn.slot]
     const synergy = computeElementSynergy(
       userSign.element,
-      drawn.card.element,
+      baseCard.element,
       drawn.reversed,
       locale,
+      baseCard,
+      userSign,
+      partnerSign,
     )
     const loveReading = drawn.reversed ? locCard.reversed_love : locCard.upright_love
     const revSuffix = drawn.reversed ? ` (${copy.story.reversedTag})` : ''

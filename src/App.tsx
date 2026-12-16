@@ -6,6 +6,7 @@ import { HomeView } from './components/HomeView'
 import { SavedReadingsView } from './components/SavedReadingsView'
 import { StoryReader } from './components/StoryReader'
 import { TarotRitualStage } from './components/TarotRitualStage'
+import { WikiView } from './components/WikiView'
 import { ZodiacBottomSheet } from './components/ZodiacBottomSheet'
 import {
   ZODIAC_SIGNS,
@@ -150,6 +151,10 @@ export default function App() {
             locale={locale}
             onChangeUserSign={handleChangeUserSign}
           />
+        )}
+
+        {activeTab === 'wiki' && (
+          <WikiView locale={locale} userSign={userSign} />
         )}
 
         {activeTab === 'saved' && (

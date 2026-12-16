@@ -74,22 +74,49 @@ export function resolveZodiac(sign: ZodiacSign, locale: Locale): ZodiacSign {
     ...sign,
     name: loc.name,
     dates: loc.dates,
+    ruling_planet: loc.ruling_planet,
+    archetype: loc.archetype,
+    house: loc.house,
+    polarity: loc.polarity,
     emotional_blindspot: loc.emotional_blindspot,
     love_shadow: loc.love_shadow,
     magnetic_trait: loc.magnetic_trait,
+    attachment_tendency: loc.attachment_tendency,
+    love_language: loc.love_language,
+    red_flag_trigger: loc.red_flag_trigger,
+    green_flag_key: loc.green_flag_key,
   }
 }
 
 export function resolveTarotCard(card: TarotCard, locale: Locale): TarotCard {
-  if (locale === 'en') return card
-  const loc = TAROT_I18N[card.id]?.[locale]
-  if (!loc) return card
+  const baseCard = getTarotCardById(card.id) ?? card
+  if (locale === 'en') return baseCard
+  const loc = TAROT_I18N[baseCard.id]?.[locale]
+  if (!loc) return baseCard
   return {
-    ...card,
+    ...baseCard,
     name: loc.name,
     keywords: loc.keywords,
     upright_love: loc.upright_love,
     reversed_love: loc.reversed_love,
     story_dialogue: loc.story_dialogue,
+    archetype: loc.archetype,
+    astrology: loc.astrology,
+    symbolism: loc.symbolism,
+    advice: loc.advice,
+    timing: loc.timing,
   }
+}
+
+export function getTarotCardsForZodiac(signId: string): TarotCard[] {
+  const sign = getZodiacById(signId)
+  const matching = TAROT_DECK.filter((c) => c.zodiac_affinity.includes(signId))
+  if (!sign) return matching
+  return [...matching].sort((a, b) => {
+    if (a.id === sign.tarot_card_id) return -1
+    if (b.id === sign.tarot_card_id) return 1
+    if (a.suit === 'Major Arcana' && b.suit !== 'Major Arcana') return -1
+    if (b.suit === 'Major Arcana' && a.suit !== 'Major Arcana') return 1
+    return 0
+  })
 }

@@ -14,9 +14,17 @@ export type ScenarioCategory = Exclude<CategoryFilter, 'All'>
 export interface ZodiacLocaleCopy {
   name: string
   dates: string
+  ruling_planet: string
+  archetype: string
+  house: string
+  polarity: string
   emotional_blindspot: string
   love_shadow: string
   magnetic_trait: string
+  attachment_tendency: string
+  love_language: string
+  red_flag_trigger: string
+  green_flag_key: string
 }
 
 export interface ZodiacSign {
@@ -27,9 +35,20 @@ export interface ZodiacSign {
   element: ElementType
   modality: 'Cardinal' | 'Fixed' | 'Mutable'
   ruling_planet: string
+  house_number: number
+  tarot_card_id: string
+  polarity: string
+  archetype: string
+  house: string
   emotional_blindspot: string
   love_shadow: string
   magnetic_trait: string
+  attachment_tendency: string
+  love_language: string
+  red_flag_trigger: string
+  green_flag_key: string
+  best_matches: string[]
+  karmic_matches: string[]
   i18n?: Partial<Record<Exclude<Locale, 'en'>, ZodiacLocaleCopy>>
 }
 
@@ -109,6 +128,11 @@ export interface TarotCardLocaleCopy {
   upright_love: string
   reversed_love: string
   story_dialogue: string
+  archetype: string
+  astrology: string
+  symbolism: string
+  advice: string
+  timing: string
 }
 
 export interface TarotCard {
@@ -122,6 +146,12 @@ export interface TarotCard {
   upright_love: string
   reversed_love: string
   story_dialogue: string
+  archetype: string
+  astrology: string
+  zodiac_affinity: string[]
+  symbolism: string
+  advice: string
+  timing: string
 }
 
 export type SpreadSlotKey = 'you' | 'their_hidden_emotion' | 'outcome'
@@ -138,6 +168,7 @@ export interface ElementSynergy {
   tone: 'Resonance' | 'Amplification' | 'Friction' | 'Alchemy'
   accent: string
   explanation: string
+  isDirectAstroLock?: boolean
 }
 
 export interface StorySlide {

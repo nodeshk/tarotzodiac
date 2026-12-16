@@ -4,9 +4,11 @@ import { useState } from 'react'
 import {
   ZODIAC_SIGNS,
   getCharacterById,
+  getTarotCardById,
   getZodiacById,
   resolveCharacter,
   resolveScenario,
+  resolveTarotCard,
   resolveZodiac,
 } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
@@ -45,6 +47,11 @@ export function ZodiacBottomSheet({
   const rawPartnerSign = getZodiacById(partnerSignId) ?? null
   const userSign = resolveZodiac(rawUserSign, locale)
   const partnerSign = rawPartnerSign ? resolveZodiac(rawPartnerSign, locale) : null
+
+  const rulerCardRaw = getTarotCardById(rawUserSign.tarot_card_id)
+  const tarotRulerName = rulerCardRaw
+    ? resolveTarotCard(rulerCardRaw, locale).name
+    : ''
 
   const chemistry = computePartnerChemistry(rawUserSign, rawPartnerSign, locale)
   const resolvedScenario = scenario ? resolveScenario(scenario, locale) : null
@@ -156,13 +163,26 @@ export function ZodiacBottomSheet({
                   })}
                 </div>
 
-                <div className="rounded-xl border border-white/8 bg-[#09090B]/55 px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
-                    {copy.sheet.blindspotTitle(userSign.name)}
+                <div className="space-y-2 rounded-xl border border-white/8 bg-[#09090B]/60 px-3.5 py-3">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="text-[11px] font-bold text-[#FDE68A]">
+                      {userSign.archetype}
+                    </span>
+                    <span className="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/12 px-2 py-0.5 text-[9px] font-semibold text-[#FDE68A]">
+                      {copy.sheet.tarotRulerPrefix} {tarotRulerName}
+                    </span>
+                  </div>
+                  <p className="text-[10px] text-zinc-400">
+                    {userSign.ruling_planet} • {userSign.house}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                    {userSign.emotional_blindspot}
-                  </p>
+                  <div className="border-t border-white/8 pt-2">
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
+                      {copy.sheet.blindspotTitle(userSign.name)}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                      {userSign.emotional_blindspot}
+                    </p>
+                  </div>
                 </div>
               </div>
 
@@ -234,9 +254,17 @@ export function ZodiacBottomSheet({
 
                       {chemistry && (
                         <div className="mt-2.5 rounded-xl border border-[#E11D48]/30 bg-[#E11D48]/10 px-3.5 py-2.5">
-                          <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
-                            {chemistry.title}
-                          </p>
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
+                              {chemistry.title}
+                            </p>
+                            <span
+                              id="partner-aspect-badge"
+                              className="rounded-full border border-[#E11D48]/40 bg-[#09090B]/60 px-2 py-0.5 text-[9px] font-semibold text-[#FDA4AF]"
+                            >
+                              {chemistry.aspectLabel}
+                            </span>
+                          </div>
                           <p className="mt-1 text-xs leading-relaxed text-zinc-200">
                             {chemistry.summary}
                           </p>

@@ -1,9 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  BookOpen,
   BookmarkCheck,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Copy,
   ExternalLink,
   RotateCcw,
@@ -59,6 +62,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
   const [slideIndex, setSlideIndex] = useState(0)
   const [direction, setDirection] = useState(1)
   const [cardFaceVisible, setCardFaceVisible] = useState(true)
+  const [loreExpanded, setLoreExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
 
   // Optional anonymous feedback state for the daily self-reasoning loop
@@ -76,6 +80,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
       if (idx >= slides.length - 1) return idx
       setDirection(1)
       setCardFaceVisible(true)
+      setLoreExpanded(false)
       return idx + 1
     })
   }, [slides.length])
@@ -85,6 +90,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
       if (idx <= 0) return idx
       setDirection(-1)
       setCardFaceVisible(true)
+      setLoreExpanded(false)
       return idx - 1
     })
   }, [])
@@ -375,9 +381,17 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                   </div>
 
                   {currentSlide.subInsight && currentSlide.kind === 'card' && (
-                    <p className="mb-1.5 text-[11px] font-semibold text-zinc-400">
-                      {copy.story.positionPrefix} {currentSlide.subInsight}
-                    </p>
+                    <div className="mb-1.5 space-y-0.5">
+                      <p className="text-[11px] font-semibold text-zinc-400">
+                        {copy.story.positionPrefix} {currentSlide.subInsight}
+                      </p>
+                      {currentSlide.drawnCard && (
+                        <p className="text-[10px] font-medium text-[#FDE68A]/85">
+                          {currentSlide.drawnCard.card.archetype} •{' '}
+                          {currentSlide.drawnCard.card.astrology}
+                        </p>
+                      )}
+                    </div>
                   )}
 
                   <p className="font-[var(--font-serif)] text-[17px] leading-[1.48] font-medium text-zinc-100">
@@ -389,6 +403,70 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       <p className="text-[11px] leading-relaxed text-zinc-300">
                         {currentSlide.synergy.explanation}
                       </p>
+                    </div>
+                  )}
+
+                  {currentSlide.kind === 'card' && currentSlide.drawnCard && (
+                    <div
+                      className="mt-2.5"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        id="toggle-card-lore-btn"
+                        type="button"
+                        onClick={() => setLoreExpanded((prev) => !prev)}
+                        className="flex w-full items-center justify-between rounded-xl border border-[#D4AF37]/25 bg-[#09090B]/60 px-3 py-2 text-[11px] font-semibold text-[#FDE68A] transition-colors hover:border-[#D4AF37]/45"
+                      >
+                        <span className="flex items-center gap-1.5">
+                          <BookOpen className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          {loreExpanded
+                            ? copy.story.loreToggleClose
+                            : copy.story.loreToggleOpen}
+                        </span>
+                        {loreExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {loreExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-2 space-y-2 rounded-2xl border border-white/10 bg-[#09090B]/85 p-3 text-[11px] leading-relaxed">
+                              <div>
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
+                                  {copy.story.symbolismLabel}
+                                </p>
+                                <p className="mt-0.5 text-zinc-300">
+                                  {currentSlide.drawnCard.card.symbolism}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#FDE68A] uppercase">
+                                  {copy.story.adviceLabel}
+                                </p>
+                                <p className="mt-0.5 text-zinc-200">
+                                  {currentSlide.drawnCard.card.advice}
+                                </p>
+                              </div>
+                              <div>
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
+                                  {copy.story.timingLabel}
+                                </p>
+                                <p className="mt-0.5 text-zinc-300">
+                                  {currentSlide.drawnCard.card.timing}
+                                </p>
+                              </div>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
                   )}
 

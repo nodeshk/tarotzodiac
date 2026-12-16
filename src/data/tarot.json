@@ -6,10 +6,22 @@
     "name": "The Fool",
     "suit": "Major Arcana",
     "element": "Air",
-    "keywords": ["Spontaneous Spark", "Unscripted Leap", "Fresh Chapter"],
+    "keywords": [
+      "Spontaneous Spark",
+      "Unscripted Leap",
+      "Fresh Chapter"
+    ],
     "upright_love": "A reckless, exhilarating pull that refuses to follow old rules. Someone is ready to drop their armor and leap into something unplanned with you.",
     "reversed_love": "Fear of looking foolish is keeping real feelings disguised as casual jokes. One foot is hovering near the exit before the story even begins.",
-    "story_dialogue": "Someone here is standing on the cliff edge of a confession — terrified of falling, yet secretly dying to jump."
+    "story_dialogue": "Someone here is standing on the cliff edge of a confession — terrified of falling, yet secretly dying to jump.",
+    "archetype": "The Unwritten Horizon",
+    "astrology": "Uranus",
+    "zodiac_affinity": [
+      "aquarius"
+    ],
+    "symbolism": "A youth pauses at a sunlit precipice holding a white rose of innocence, a small dog leaping at their heels — trusting the unknown more than fear.",
+    "advice": "Drop the rehearsed scripts and protective over-planning; let honest curiosity speak before ego talks you out of it.",
+    "timing": "Sudden, unscheduled — arrives the moment you stop trying to control the script."
   },
   {
     "id": "major-01-magician",
@@ -18,10 +30,23 @@
     "name": "The Magician",
     "suit": "Major Arcana",
     "element": "Air",
-    "keywords": ["Magnetic Pull", "Intentional Move", "Manifested Spark"],
+    "keywords": [
+      "Magnetic Pull",
+      "Intentional Move",
+      "Manifested Spark"
+    ],
     "upright_love": "Intense mutual chemistry backed by deliberate action. They are very aware of the effect they have on you — and they are preparing to make a calculated move.",
     "reversed_love": "Charm is masking mixed motives. Sweet words and curated silence are being used to keep your attention hooked without offering real substance.",
-    "story_dialogue": "Nothing about the way they re-enter your orbit is accidental. They know the exact pulse point that pulls you back in."
+    "story_dialogue": "Nothing about the way they re-enter your orbit is accidental. They know the exact pulse point that pulls you back in.",
+    "archetype": "The Sovereign Catalyst",
+    "astrology": "Mercury",
+    "zodiac_affinity": [
+      "gemini",
+      "virgo"
+    ],
+    "symbolism": "Above the Magician's head floats the infinity lemniscate; on the altar rest all four suit tools — Wand, Cup, Sword, and Pentacle — channeling intention into form.",
+    "advice": "Watch actions rather than hypnotic phrasing; when real will matches chemistry, clarity follows quickly.",
+    "timing": "Swift — within days to 2 weeks through a deliberate message or invitation."
   },
   {
     "id": "major-02-high-priestess",
@@ -30,10 +55,22 @@
     "name": "The High Priestess",
     "suit": "Major Arcana",
     "element": "Water",
-    "keywords": ["Unspoken Secret", "Psychic Tension", "Hidden Longing"],
+    "keywords": [
+      "Unspoken Secret",
+      "Psychic Tension",
+      "Hidden Longing"
+    ],
     "upright_love": "Deep, silent longing runs far beneath the surface. They feel a psychic pull toward you that they haven't admitted aloud — even to their closest friends.",
     "reversed_love": "Secrets, withheld truths, or intuition you've been trying to rationalize away. Something left unsaid is thickening the fog between you.",
-    "story_dialogue": "Listen to the silence between their replies. What they refuse to say out loud is louder than anything they have ever texted you."
+    "story_dialogue": "Listen to the silence between their replies. What they refuse to say out loud is louder than anything they have ever texted you.",
+    "archetype": "The Keeper of Silence",
+    "astrology": "Moon",
+    "zodiac_affinity": [
+      "cancer"
+    ],
+    "symbolism": "Seated between twin black-and-white pillars labeled B and J, she guards the veil of pomegranates and hidden scrolls while a crescent moon rests at her feet.",
+    "advice": "Stop demanding immediate verbal proof and observe what their silence reveals; your first gut hit was already right.",
+    "timing": "Lunar & veiled — clarity surfaces around the next Full Moon or after quiet stillness."
   },
   {
     "id": "major-03-empress",
@@ -42,10 +79,23 @@
     "name": "The Empress",
     "suit": "Major Arcana",
     "element": "Earth",
-    "keywords": ["Lush Devotion", "Sensual Allure", "Abundant Affection"],
+    "keywords": [
+      "Lush Devotion",
+      "Sensual Allure",
+      "Abundant Affection"
+    ],
     "upright_love": "Warm, intoxicating attraction that makes them crave your physical presence and comfort. You represent safety, beauty, and a love that feels deeply alive.",
     "reversed_love": "Over-giving until your own cup runs dry, or smothering a tender spark with anxious reassurance. Pull your warmth back to yourself first.",
-    "story_dialogue": "To them, you are not a passing thrill — you are the room they want to come home to when the rest of the world feels cold."
+    "story_dialogue": "To them, you are not a passing thrill — you are the room they want to come home to when the rest of the world feels cold.",
+    "archetype": "The Velvet Garden",
+    "astrology": "Venus",
+    "zodiac_affinity": [
+      "taurus",
+      "libra"
+    ],
+    "symbolism": "Crowned with twelve stars amid golden wheat and flowing water, she embodies lush sensory warmth, beauty, and effortless magnetic abundance.",
+    "advice": "Pour luxury, rest, and warmth back into your own life — magnetic attraction spikes the moment you stop chasing.",
+    "timing": "Organic & lush — blooms naturally over the next lunar cycle (3–4 weeks)."
   },
   {
     "id": "major-04-emperor",
@@ -54,10 +104,22 @@
     "name": "The Emperor",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Guarded Pride", "Protective Claim", "Control"],
+    "keywords": [
+      "Guarded Pride",
+      "Protective Claim",
+      "Control"
+    ],
     "upright_love": "Fierce, territorial devotion wrapped in stoic restraint. They want structure and loyalty, though they express care through action rather than soft speeches.",
     "reversed_love": "Stubborn ego is winning over tenderness. One of you would rather lose the connection in silence than admit how deeply the other matters.",
-    "story_dialogue": "Their armor isn't indifference — it is pride terrified of handing you the power to break them."
+    "story_dialogue": "Their armor isn't indifference — it is pride terrified of handing you the power to break them.",
+    "archetype": "The Obsidian Throne",
+    "astrology": "Aries",
+    "zodiac_affinity": [
+      "aries"
+    ],
+    "symbolism": "Armored in crimson robes on a stone throne carved with ram heads, holding an ankh and orb — authority built to protect yet slow to kneel.",
+    "advice": "Hold clean, unshakeable boundaries; strong energy respects calm self-respect far more than emotional pleading.",
+    "timing": "Measured & deliberate — moves only once pride gives way to firm decision."
   },
   {
     "id": "major-05-hierophant",
@@ -66,10 +128,22 @@
     "name": "The Hierophant",
     "suit": "Major Arcana",
     "element": "Earth",
-    "keywords": ["True Commitment", "Shared Values", "Sacred Promise"],
+    "keywords": [
+      "True Commitment",
+      "Shared Values",
+      "Sacred Promise"
+    ],
     "upright_love": "A desire for something real, defined, and lasting beyond fleeting games. They see you as someone worthy of formal commitment and genuine respect.",
     "reversed_love": "Clashing relationship rules — one wants clear labels and devotion while the other resists traditional expectations or clings to outdated habits.",
-    "story_dialogue": "Casual will never satisfy what is waking up here. This connection wants a name, a promise, and a witness."
+    "story_dialogue": "Casual will never satisfy what is waking up here. This connection wants a name, a promise, and a witness.",
+    "archetype": "The Sacred Vow",
+    "astrology": "Taurus",
+    "zodiac_affinity": [
+      "taurus"
+    ],
+    "symbolism": "Crossed golden keys rest before twin grey pillars as the Hierophant raises two fingers in blessing — tradition, spoken commitments, and shared ethics.",
+    "advice": "Ask for alignment in real-world values and clear intentions rather than settling for half-defined midnight promises.",
+    "timing": "Milestone-driven — unfolds steadily when commitment can no longer stay informal."
   },
   {
     "id": "major-06-lovers",
@@ -78,10 +152,22 @@
     "name": "The Lovers",
     "suit": "Major Arcana",
     "element": "Air",
-    "keywords": ["Fated Choice", "Mirror Soul", "Undeniable Chemistry"],
+    "keywords": [
+      "Fated Choice",
+      "Mirror Soul",
+      "Undeniable Chemistry"
+    ],
     "upright_love": "Electric alignment and an unmistakable mirror-soul pull. Yet The Lovers is always a crossroads: both hearts must actively choose each other.",
     "reversed_love": "Torn loyalties, hesitation at the threshold, or choosing comfort over truth. Chemistry is screaming yes while fear whispers wait.",
-    "story_dialogue": "The spark between you is real enough to alter timelines — but fate only opens the door. One of you still has to choose."
+    "story_dialogue": "The spark between you is real enough to alter timelines — but fate only opens the door. One of you still has to choose.",
+    "archetype": "The Twin Crossroads",
+    "astrology": "Gemini",
+    "zodiac_affinity": [
+      "gemini"
+    ],
+    "symbolism": "Beneath the radiant angel Raphael stand two mirror souls flanked by the Tree of Life and the Tree of Knowledge — magnetic union demanding conscious choice.",
+    "advice": "Choose truth over mixed convenience; magnetic pull means nothing until both hearts step across the threshold together.",
+    "timing": "Pivotal — triggered by a direct choice or crossroads conversation."
   },
   {
     "id": "major-07-chariot",
@@ -90,10 +176,22 @@
     "name": "The Chariot",
     "suit": "Major Arcana",
     "element": "Water",
-    "keywords": ["Bold Pursuit", "Momentum", "Crossing Distance"],
+    "keywords": [
+      "Bold Pursuit",
+      "Momentum",
+      "Crossing Distance"
+    ],
     "upright_love": "Fast-moving determination. Someone is done sitting on the sidelines and wants to close the emotional or physical distance between you decisively.",
     "reversed_love": "Spinning wheels and conflicting urges — wanting you intensely one night, then slamming the brakes out of overwhelm the next morning.",
-    "story_dialogue": "The stillness is about to break. Once they stop fighting their own steering wheel, movement arrives faster than you expect."
+    "story_dialogue": "The stillness is about to break. Once they stop fighting their own steering wheel, movement arrives faster than you expect.",
+    "archetype": "The Midnight Vanguard",
+    "astrology": "Cancer",
+    "zodiac_affinity": [
+      "cancer"
+    ],
+    "symbolism": "A crowned charioteer steers black and white sphinxes without physical reins, guided purely by focused willpower beneath a starry canopy.",
+    "advice": "Hold steady emotional direction without letting conflicting moods hijack the wheel; quiet poise pulls chaotic energy into line.",
+    "timing": "Fast — rapid movement within 7 days once hesitation breaks."
   },
   {
     "id": "major-08-strength",
@@ -102,10 +200,22 @@
     "name": "Strength",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Quiet Magnetism", "Restrained Passion", "Taming Fear"],
+    "keywords": [
+      "Quiet Magnetism",
+      "Restrained Passion",
+      "Taming Fear"
+    ],
     "upright_love": "Raw passion tempered by extraordinary patience. Gentle composure wins far more than chasing — your calm presence disarms their fiercest defenses.",
     "reversed_love": "Self-doubt is eroding your natural power. Seeking validation from someone who is wavering only makes you forget your own gravity.",
-    "story_dialogue": "You do not have to chase a storm to tame it. Hold your quiet fire steady, and watch who comes kneeling closer."
+    "story_dialogue": "You do not have to chase a storm to tame it. Hold your quiet fire steady, and watch who comes kneeling closer.",
+    "archetype": "The Velvet Tamer",
+    "astrology": "Leo",
+    "zodiac_affinity": [
+      "leo"
+    ],
+    "symbolism": "Garlanded in living flowers beneath an infinity halo, a serene figure gently closes a red lion's jaws with bare hands — courage softened by grace.",
+    "advice": "Refuse to chase or panic; calm, warm composure dissolves pride and fear far faster than pressure ever could.",
+    "timing": "Steady & magnetic — unfolds through patient emotional composure over 2–3 weeks."
   },
   {
     "id": "major-09-hermit",
@@ -114,10 +224,22 @@
     "name": "The Hermit",
     "suit": "Major Arcana",
     "element": "Earth",
-    "keywords": ["Quiet Withdrawal", "Late-Night Reflection", "Inner Truth"],
+    "keywords": [
+      "Quiet Withdrawal",
+      "Late-Night Reflection",
+      "Inner Truth"
+    ],
     "upright_love": "A deliberate retreat into solitude to sort out tangled emotions. Their silence isn't hatred — it is a lantern turned inward on what they actually want.",
     "reversed_love": "Loneliness disguised as independence. Isolating for too long risks turning a healing pause into a permanent wall.",
-    "story_dialogue": "They stepped into the dark alone not to forget you, but because your voice got too close to a truth they weren't ready to face."
+    "story_dialogue": "They stepped into the dark alone not to forget you, but because your voice got too close to a truth they weren't ready to face.",
+    "archetype": "The Solitary Lantern",
+    "astrology": "Virgo",
+    "zodiac_affinity": [
+      "virgo"
+    ],
+    "symbolism": "Standing atop a snow-lit summit in grey robes, the Hermit raises a lantern bearing a six-pointed star — seeking inner truth away from crowd noise.",
+    "advice": "Give silence room to breathe without assuming abandonment; focus on illuminating your own truth first.",
+    "timing": "Slow & introspective — a quiet pause lasting several weeks before honest clarity."
   },
   {
     "id": "major-10-wheel",
@@ -126,10 +248,23 @@
     "name": "Wheel of Fortune",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Sudden Turning Point", "Karmic Timing", "Unexpected Shift"],
+    "keywords": [
+      "Sudden Turning Point",
+      "Karmic Timing",
+      "Unexpected Shift"
+    ],
     "upright_love": "A fated plot twist is rotating the dynamic in your favor. Expect a sudden message, chance encounter, or shift that breaks a stubborn stalemate.",
     "reversed_love": "Repeating the exact same emotional cycle and expecting a different ending. Break the old pattern before the wheel drags you round again.",
-    "story_dialogue": "The clock hand just clicked into a new hour. What felt frozen for weeks is about to turn without warning."
+    "story_dialogue": "The clock hand just clicked into a new hour. What felt frozen for weeks is about to turn without warning.",
+    "archetype": "The Turning Axis",
+    "astrology": "Jupiter",
+    "zodiac_affinity": [
+      "sagittarius",
+      "pisces"
+    ],
+    "symbolism": "A gilded wheel inscribed with TARO and alchemical runes turns in the clouds surrounded by the four fixed-sign guardians — cycles shifting beyond ego control.",
+    "advice": "Break your own predictable reaction pattern right now so the turning cycle lifts you higher instead of repeating old heartbreak.",
+    "timing": "Sudden karmic shift — coincidences or timing flips arrive within days."
   },
   {
     "id": "major-11-justice",
@@ -138,10 +273,22 @@
     "name": "Justice",
     "suit": "Major Arcana",
     "element": "Air",
-    "keywords": ["Brutal Honesty", "Balanced Scales", "Accountability"],
+    "keywords": [
+      "Brutal Honesty",
+      "Balanced Scales",
+      "Accountability"
+    ],
     "upright_love": "Truth strips away illusion. Equal effort, clear words, and honest accountability are required now — and karmic balance is catching up to both sides.",
     "reversed_love": "Unfair dynamics, excuses, or someone avoiding the consequence of their mixed signals. Stop grading bare-minimum effort on a curve.",
-    "story_dialogue": "The scales do not lie. Either they step up to match what you have poured into this, or the truth finally sets you free."
+    "story_dialogue": "The scales do not lie. Either they step up to match what you have poured into this, or the truth finally sets you free.",
+    "archetype": "The Scales of Reckoning",
+    "astrology": "Libra",
+    "zodiac_affinity": [
+      "libra"
+    ],
+    "symbolism": "Enthroned between twin pillars holding an upright double-edged sword and balanced golden scales — truth stripped of flattery and illusion.",
+    "advice": "Speak plainly and weigh actions over promises; fairness restores clarity whether the bond deepens or closes.",
+    "timing": "Cause-and-effect — arrives directly after an honest, overdue conversation."
   },
   {
     "id": "major-12-hanged-man",
@@ -150,10 +297,22 @@
     "name": "The Hanged Man",
     "suit": "Major Arcana",
     "element": "Water",
-    "keywords": ["Suspended Limbo", "New Perspective", "Pause Before Shift"],
+    "keywords": [
+      "Suspended Limbo",
+      "New Perspective",
+      "Pause Before Shift"
+    ],
     "upright_love": "A frustrating stillness where pushing harder only tightens the knot. Stepping back reveals a hidden angle about their heart you missed up close.",
     "reversed_love": "Martyrdom in love — stalling your own life while waiting for someone who refuses to untie themselves from indecision.",
-    "story_dialogue": "Right now everything hangs suspended mid-breath. Stop forcing an answer; the moment you let go of the rope, the whole picture flips."
+    "story_dialogue": "Right now everything hangs suspended mid-breath. Stop forcing an answer; the moment you let go of the rope, the whole picture flips.",
+    "archetype": "The Suspended Mirror",
+    "astrology": "Neptune",
+    "zodiac_affinity": [
+      "pisces"
+    ],
+    "symbolism": "Suspended upside down from a living wood cross with a calm golden halo around his head — illumination found only through surrender and shifted sight.",
+    "advice": "Stop forcing answers out of silence today; stepping back completely turns the entire stalemate upside down.",
+    "timing": "Suspended limbo — clears only after you release active pressure."
   },
   {
     "id": "major-13-death",
@@ -162,10 +321,22 @@
     "name": "Death",
     "suit": "Major Arcana",
     "element": "Water",
-    "keywords": ["Inevitable Rebirth", "Finalshed Skin", "Point of No Return"],
+    "keywords": [
+      "Inevitable Rebirth",
+      "Shedding Old Skin",
+      "Point of No Return"
+    ],
     "upright_love": "The old version of this relationship cannot survive — either it dies completely to make way for a new love, or it transforms beyond recognition.",
     "reversed_love": "Clinging to the ghost of who you two used to be. Refusing to close a dead chapter is keeping both of you trapped in purgatory.",
-    "story_dialogue": "Do not fear the blade of this card. Whatever ends here was already too small for the love you are growing into."
+    "story_dialogue": "Do not fear the blade of this card. Whatever ends here was already too small for the love you are growing into.",
+    "archetype": "The Eclipse Gate",
+    "astrology": "Scorpio",
+    "zodiac_affinity": [
+      "scorpio"
+    ],
+    "symbolism": "A pale rider carrying a five-petaled white rose banner rides toward twin towers where the golden sun rises — radical shedding so true life can begin.",
+    "advice": "Let the outdated dynamic die cleanly without reviving half-measures; what survives this eclipse is built to last.",
+    "timing": "Irreversible threshold — marks a clean chapter ending and rebirth."
   },
   {
     "id": "major-14-temperance",
@@ -174,10 +345,22 @@
     "name": "Temperance",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Slow Alchemy", "Emotional Healing", "Quiet Reconciliation"],
+    "keywords": [
+      "Slow Alchemy",
+      "Emotional Healing",
+      "Quiet Reconciliation"
+    ],
     "upright_love": "Gentle, patient blending of two very different temperaments. Healing and reconciliation unfold steadily when neither side rushes the pace.",
     "reversed_love": "All-or-nothing extremes — burning scorching hot one week and freezing cold the next. Imbalance is draining the magic dry.",
-    "story_dialogue": "Real alchemy hates haste. Two opposite elements are learning how to pour into one vessel without shattering the glass."
+    "story_dialogue": "Real alchemy hates haste. Two opposite elements are learning how to pour into one vessel without shattering the glass.",
+    "archetype": "The Sacred Alchemy",
+    "astrology": "Sagittarius",
+    "zodiac_affinity": [
+      "sagittarius"
+    ],
+    "symbolism": "An angel stands with one foot in water and one on solid earth, pouring living light cleanly between two chalices while a golden path leads to distant peaks.",
+    "advice": "Pace yourself with calm patience; stop forcing hot-and-cold extremes when steady warmth is quietly healing the bond.",
+    "timing": "Gradual alchemy — unfolds gently over 4–6 weeks of steady equilibrium."
   },
   {
     "id": "major-15-devil",
@@ -186,10 +369,22 @@
     "name": "The Devil",
     "suit": "Major Arcana",
     "element": "Earth",
-    "keywords": ["Intoxicating Obsession", "Shadow Attachment", "Forbidden Pull"],
+    "keywords": [
+      "Intoxicating Obsession",
+      "Shadow Attachment",
+      "Forbidden Pull"
+    ],
     "upright_love": "Scorching, magnetic obsession that feels impossible to quit. Passion runs electric, yet beware confusing emotional entanglement with true peace.",
     "reversed_love": "Breaking free from a toxic spell or late-night temptation. You finally see the chains were never locked — you were holding the key.",
-    "story_dialogue": "This pull tastes like midnight velvet and danger. Ask yourself honestly: do you love them, or do you love the rush of chasing them?"
+    "story_dialogue": "This pull tastes like midnight velvet and danger. Ask yourself honestly: do you love them, or do you love the rush of chasing them?",
+    "archetype": "The Velvet Chain",
+    "astrology": "Capricorn",
+    "zodiac_affinity": [
+      "capricorn"
+    ],
+    "symbolism": "Two figures stand loosely chained beneath the horned shadow, unaware the collars hang wide enough to slip off whenever they choose freedom.",
+    "advice": "Separate intoxicating chemistry from emotional safety; inspect which habit or fear keeps the loose chain around your own neck.",
+    "timing": "Compulsive & nocturnal — peaks late at night until a clear boundary snaps the spell."
   },
   {
     "id": "major-16-tower",
@@ -198,10 +393,23 @@
     "name": "The Tower",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Lightning Truth", "Shattered Illusion", "Sudden Awakening"],
+    "keywords": [
+      "Lightning Truth",
+      "Shattered Illusion",
+      "Sudden Awakening"
+    ],
     "upright_love": "A sudden, undeniable shock tears down every polite pretense. Painful in the flash, yet liberating — only what is genuinely real survives the rubble.",
     "reversed_love": "Delaying a necessary reckoning because you dread the fallout. The cracks in the foundation are already whispering; don't ignore them.",
-    "story_dialogue": "Lightning only strikes what was built on a lie. When the smoke clears, you will finally see who is still standing beside you."
+    "story_dialogue": "Lightning only strikes what was built on a lie. When the smoke clears, you will finally see who is still standing beside you.",
+    "archetype": "The Lightning Awakening",
+    "astrology": "Mars",
+    "zodiac_affinity": [
+      "aries",
+      "scorpio"
+    ],
+    "symbolism": "A bolt of sudden lightning strikes a rigid stone crown atop a cliffside tower, scattering illusions while revealing bare bedrock beneath.",
+    "advice": "Do not rebuild walls that just cracked; welcome the blunt truth so whatever follows stands on solid rock.",
+    "timing": "Instantaneous — a sudden confession, reveal, or shock within hours to days."
   },
   {
     "id": "major-17-star",
@@ -210,10 +418,22 @@
     "name": "The Star",
     "suit": "Major Arcana",
     "element": "Air",
-    "keywords": ["Quiet Wish", "Renewed Faith", "Soul-Deep Hope"],
+    "keywords": [
+      "Quiet Wish",
+      "Renewed Faith",
+      "Soul-Deep Hope"
+    ],
     "upright_love": "Pure, healing radiance after heartbreak. Someone sees you as rare and luminous — their quiet wish in the dark even if distance separates you.",
     "reversed_love": "Exhaustion from hoping too hard for too long. Restore faith in your own worth before pouring another wish into an unanswered sky.",
-    "story_dialogue": "Even across silence, they look at you the way a lost traveler looks at the only steady star left in a midnight sky."
+    "story_dialogue": "Even across silence, they look at you the way a lost traveler looks at the only steady star left in a midnight sky.",
+    "archetype": "The Midnight Wish",
+    "astrology": "Aquarius",
+    "zodiac_affinity": [
+      "aquarius"
+    ],
+    "symbolism": "Kneeling beside a still pool under eight luminous stars, she pours pure water onto both land and stream — unguarded hope after storm.",
+    "advice": "Stay luminous and authentic without over-giving; genuine connection breathes easiest in clear, honest light.",
+    "timing": "Hopeful & restorative — heals steadily over the coming season."
   },
   {
     "id": "major-18-moon",
@@ -222,10 +442,22 @@
     "name": "The Moon",
     "suit": "Major Arcana",
     "element": "Water",
-    "keywords": ["2 A.M. Illusion", "Unspoken Fears", "Hidden Tides"],
+    "keywords": [
+      "2 A.M. Illusion",
+      "Unspoken Fears",
+      "Hidden Tides"
+    ],
     "upright_love": "Deep emotion tangled with projection and anxiety. Things are not fully what they appear at surface level — unspoken jealousy or old scars cloud the water.",
     "reversed_love": "The fog begins to thin and a hidden truth surfaces. What kept you awake questioning yourself is finally stepping into plain sight.",
-    "story_dialogue": "Under this moon, shadows stretch twice their true size. Don't mistake their fear for hatred — and don't mistake mystery for devotion."
+    "story_dialogue": "Under this moon, shadows stretch twice their true size. Don't mistake their fear for hatred — and don't mistake mystery for devotion.",
+    "archetype": "The Silver Mirage",
+    "astrology": "Pisces",
+    "zodiac_affinity": [
+      "pisces"
+    ],
+    "symbolism": "A crayfish rises from deep water toward a winding path between twin towers while a wolf and dog howl beneath an eclipsed moon — instincts tested by fog.",
+    "advice": "Wait for daylight facts before confronting shadows at 2 a.m.; fear magnifies ambiguity twice its real size.",
+    "timing": "Unclear & misty — wait until the next lunar phase clears hidden motives."
   },
   {
     "id": "major-19-sun",
@@ -234,10 +466,22 @@
     "name": "The Sun",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Unmistakable Clarity", "Warm Joy", "Mutual Devotion"],
+    "keywords": [
+      "Unmistakable Clarity",
+      "Warm Joy",
+      "Mutual Devotion"
+    ],
     "upright_love": "Warm, radiant certainty with zero games left to decode. When they are around you, life feels brighter, lighter, and effortlessly honest.",
     "reversed_love": "Temporary clouds over a genuinely warm bond, or ego dimming the sweetness between you. Clarity returns once pride steps out of the light.",
-    "story_dialogue": "No riddles, no shadows left to guess. When the warmth is this unmistakable, you won't have to ask if you are wanted."
+    "story_dialogue": "No riddles, no shadows left to guess. When the warmth is this unmistakable, you won't have to ask if you are wanted.",
+    "archetype": "The Unmasked Dawn",
+    "astrology": "Sun",
+    "zodiac_affinity": [
+      "leo"
+    ],
+    "symbolism": "Beneath a blazing radiant sun, a joyful child rides a white horse past blooming sunflowers — total warmth, transparency, and unguarded devotion.",
+    "advice": "Stop bracing for a hidden catch; meet openness with equal warmth and enjoy being clearly seen.",
+    "timing": "Bright & immediate — unmistakable clarity arrives within days to weeks."
   },
   {
     "id": "major-20-judgement",
@@ -246,10 +490,22 @@
     "name": "Judgement",
     "suit": "Major Arcana",
     "element": "Fire",
-    "keywords": ["Wake-Up Call", "Reckoning", "Second Awakening"],
+    "keywords": [
+      "Wake-Up Call",
+      "Reckoning",
+      "Second Awakening"
+    ],
     "upright_love": "A powerful moment of clarity and resurrection. Past silence breaks with an honest realization — either a true second chance or final absolution.",
     "reversed_love": "Harsh self-criticism or refusing to hear the obvious truth calling your name. Forgive the past version of yourself so you can move.",
-    "story_dialogue": "Something buried is waking up and asking to be answered. You cannot unknow what your heart already realized."
+    "story_dialogue": "Something buried is waking up and asking to be answered. You cannot unknow what your heart already realized.",
+    "archetype": "The Awakened Call",
+    "astrology": "Pluto",
+    "zodiac_affinity": [
+      "scorpio"
+    ],
+    "symbolism": "An archangel sounds a resonant trumpet above rising figures shedding old tombs — past silence broken by deep reckoning and true renewal.",
+    "advice": "Forgive old versions of yourself and respond only to genuine accountability, not recycled nostalgia.",
+    "timing": "Reckoning window — an overdue wake-up call or return message breaks silence."
   },
   {
     "id": "major-21-world",
@@ -258,10 +514,23 @@
     "name": "The World",
     "suit": "Major Arcana",
     "element": "Earth",
-    "keywords": ["Full Circle", "Wholeness", "Completed Chapter"],
+    "keywords": [
+      "Full Circle",
+      "Wholeness",
+      "Completed Chapter"
+    ],
     "upright_love": "Deep fulfillment and karmic completion. Either this bond steps into its fullest, committed form, or you close a major lesson completely whole.",
     "reversed_love": "Unfinished business hovering one inch shy of closure. One final conversation or boundary is needed to seal the circle properly.",
-    "story_dialogue": "Every detour led to this exact threshold. A cycle is closing — and only what belongs in your next world crosses with you."
+    "story_dialogue": "Every detour led to this exact threshold. A cycle is closing — and only what belongs in your next world crosses with you.",
+    "archetype": "The Completed Orbit",
+    "astrology": "Saturn",
+    "zodiac_affinity": [
+      "capricorn",
+      "aquarius"
+    ],
+    "symbolism": "A triumphant figure dances within a laurel wreath bound by infinity ribbons, ringed by the four fixed cosmic signs — wholeness earned through every trial.",
+    "advice": "Honor the chapter completion with dignity; either elevate the bond to a whole new tier or close the circle clean.",
+    "timing": "Culmination — a multi-month karmic cycle locks into place cleanly."
   },
   {
     "id": "wands-01-ace",
@@ -270,10 +539,24 @@
     "name": "Ace of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Electric Ignition", "Raw Desire", "Bold Impulse"],
+    "keywords": [
+      "Electric Ignition",
+      "Raw Desire",
+      "Bold Impulse"
+    ],
     "upright_love": "Sudden, unmistakable desire that lights up the room. An impulsive message, magnetic chemistry, or fresh wave of passion wants to ignite.",
     "reversed_love": "A spark that fizzles before catching flame — all adrenaline and late-night heat with no steady fuel behind it.",
-    "story_dialogue": "A single match struck in the dark. The physical and emotional voltage here is real — the question is who will feed the fire."
+    "story_dialogue": "A single match struck in the dark. The physical and emotional voltage here is real — the question is who will feed the fire.",
+    "archetype": "The First Torch",
+    "astrology": "Root of Fire",
+    "zodiac_affinity": [
+      "aries",
+      "leo",
+      "sagittarius"
+    ],
+    "symbolism": "A luminous hand bursts from clouds gripping a sprouting wooden wand as twenty-two golden leaves drift through the air — raw creative ignition.",
+    "advice": "Meet the spark halfway with bold warmth instead of second-guessing every syllable.",
+    "timing": "Immediate — a sudden burst of chemistry or impulsive text within 48 hours."
   },
   {
     "id": "wands-02-two",
@@ -282,10 +565,22 @@
     "name": "Two of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Weighing Options", "Long-Range Gaze", "Edge of Choice"],
+    "keywords": [
+      "Weighing Options",
+      "Long-Range Gaze",
+      "Edge of Choice"
+    ],
     "upright_love": "They are looking ahead and weighing whether to step out of their comfort zone for you. Desire is present, paired with careful calculation.",
     "reversed_love": "Playing it too safe out of fear of disruption. Staying frozen between two paths means neither gets your full heart.",
-    "story_dialogue": "They are standing at the window holding the map of their future — and your name is sitting right on the border of the unknown."
+    "story_dialogue": "They are standing at the window holding the map of their future — and your name is sitting right on the border of the unknown.",
+    "archetype": "The Map & Horizon",
+    "astrology": "Mars in Aries",
+    "zodiac_affinity": [
+      "aries"
+    ],
+    "symbolism": "Looking down from stone battlements holding a miniature globe, a figure grips one wand while another stays bolted to the castle wall — choosing risk over comfort.",
+    "advice": "Stop rehearsing safe scenarios from afar; real momentum requires stepping off the balcony.",
+    "timing": "1–2 weeks while someone weighs whether to break routine."
   },
   {
     "id": "wands-03-three",
@@ -294,10 +589,22 @@
     "name": "Three of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Anticipation", "Expanding Horizon", "Waiting Signal"],
+    "keywords": [
+      "Anticipation",
+      "Expanding Horizon",
+      "Waiting Signal"
+    ],
     "upright_love": "Ships are already moving toward shore. Distance or slow timing is only temporary — something you planted is about to show real momentum.",
     "reversed_love": "Frustration over delayed replies or plans that keep getting pushed back. Don't anchor your whole heart to a harbor with no arrival date.",
-    "story_dialogue": "You have already done your part. Now watch the horizon — what is meant to arrive is already cutting through the tide."
+    "story_dialogue": "You have already done your part. Now watch the horizon — what is meant to arrive is already cutting through the tide.",
+    "archetype": "The Watching Harbor",
+    "astrology": "Sun in Aries",
+    "zodiac_affinity": [
+      "aries"
+    ],
+    "symbolism": "Facing golden sea cliffs as merchant ships sail smoothly toward the bay, three tall wands anchor the foreground — patience rewarded by arriving momentum.",
+    "advice": "Trust the seed you already planted and let them close the final stretch toward you.",
+    "timing": "2–3 weeks — distant plans or silent progress visibly reach shore."
   },
   {
     "id": "wands-04-four",
@@ -306,10 +613,22 @@
     "name": "Four of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Safe Haven", "Shared Milestone", "Homecoming"],
+    "keywords": [
+      "Safe Haven",
+      "Shared Milestone",
+      "Homecoming"
+    ],
     "upright_love": "Warm belonging, joyful reunion, and a rare feeling of coming home in someone's arms. A promising sign for stability and shared milestones.",
     "reversed_love": "Craving stability inside a connection that still feels unfinished. Something at the foundation needs honest alignment before celebrating.",
-    "story_dialogue": "Some people feel like fireworks; this card feels like the warm doorway you finally breathe out inside."
+    "story_dialogue": "Some people feel like fireworks; this card feels like the warm doorway you finally breathe out inside.",
+    "archetype": "The Lit Threshold",
+    "astrology": "Venus in Aries",
+    "zodiac_affinity": [
+      "aries"
+    ],
+    "symbolism": "Four flower-wreathed wands form an open canopy before a sunlit courtyard of celebration — homecoming, mutual warmth, and shared milestones.",
+    "advice": "Allow yourself to enjoy real warmth and celebrate solid closeness instead of waiting for crisis.",
+    "timing": "Joyful milestone — reunion, date, or mutual celebration within weeks."
   },
   {
     "id": "wands-05-five",
@@ -318,10 +637,22 @@
     "name": "Five of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Pride Clash", "Restless Friction", "Mixed Signals"],
+    "keywords": [
+      "Pride Clash",
+      "Restless Friction",
+      "Mixed Signals"
+    ],
     "upright_love": "Sparks flying from ego friction, unspoken jealousy, or two strong wills fighting for the upper hand — often masking intense mutual attraction.",
     "reversed_love": "Internal conflict they aren't voicing, or swallowing resentment just to avoid an argument that actually needs to happen.",
-    "story_dialogue": "Half of this tension isn't dislike — it's two stubborn hearts wrestling over who refuses to surrender first."
+    "story_dialogue": "Half of this tension isn't dislike — it's two stubborn hearts wrestling over who refuses to surrender first.",
+    "archetype": "The Sparring Ground",
+    "astrology": "Saturn in Leo",
+    "zodiac_affinity": [
+      "leo"
+    ],
+    "symbolism": "Five youths swing wands in chaotic mock-combat without drawing blood — restless ego friction, competitive banter, and unspoken tension.",
+    "advice": "Drop the scoreboard of who texts slower or cares less; direct warmth cuts straight through defensive banter.",
+    "timing": "Turbulent week — friction clears once someone drops the competitive posture."
   },
   {
     "id": "wands-06-six",
@@ -330,10 +661,22 @@
     "name": "Six of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Being Chosen", "Pride & Admiration", "Victory"],
+    "keywords": [
+      "Being Chosen",
+      "Pride & Admiration",
+      "Victory"
+    ],
     "upright_love": "They admire you deeply and want to be seen proudly beside you. Recognition, reassurance, and an undeniable boost to your romantic confidence.",
     "reversed_love": "Craving applause or chasing validation from someone who keeps moving the goalpost. Your worth isn't decided by their ego.",
-    "story_dialogue": "You are far more unforgettable in their mind than you think — in fact, their pride still aches at how effortlessly you stood out."
+    "story_dialogue": "You are far more unforgettable in their mind than you think — in fact, their pride still aches at how effortlessly you stood out.",
+    "archetype": "The Laurel Parade",
+    "astrology": "Jupiter in Leo",
+    "zodiac_affinity": [
+      "leo"
+    ],
+    "symbolism": "Wreathed in laurel, a triumphant rider advances on a white horse while companions walk alongside — open pride, recognition, and unmistakable choosing.",
+    "advice": "Accept admiration openly without shrinking yourself; confidence pulls uncertain energy straight back to you.",
+    "timing": "Visible validation — open praise, social pride, or clear move within days."
   },
   {
     "id": "wands-07-seven",
@@ -342,10 +685,22 @@
     "name": "Seven of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Defensive Walls", "Standing Ground", "Guarded Heart"],
+    "keywords": [
+      "Defensive Walls",
+      "Standing Ground",
+      "Guarded Heart"
+    ],
     "upright_love": "High defenses triggered by past hurt. One of you is fighting to protect your heart — or fiercely defending this bond from outside doubt.",
     "reversed_love": "Exhaustion from constantly proving yourself or keeping armor up. Lowering the shield slightly lets truth breathe.",
-    "story_dialogue": "They built a fortress not because they feel nothing, but because letting you through the gate feels terrifyingly irreversible."
+    "story_dialogue": "They built a fortress not because they feel nothing, but because letting you through the gate feels terrifyingly irreversible.",
+    "archetype": "The High Ground",
+    "astrology": "Mars in Leo",
+    "zodiac_affinity": [
+      "leo"
+    ],
+    "symbolism": "Standing atop a rocky ridge wearing mismatched shoes, a defender fends off six rising wands below — holding firm under sudden pressure.",
+    "advice": "Stand by your standards without turning defensive; real love climbs the ridge rather than retreating at the first boundary.",
+    "timing": "Pressure test — boundary clarity settles who stays within 1–2 weeks."
   },
   {
     "id": "wands-08-eight",
@@ -354,10 +709,22 @@
     "name": "Eight of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Sudden Text", "Rush of Momentum", "Unfiltered Confessions"],
+    "keywords": [
+      "Sudden Text",
+      "Rush of Momentum",
+      "Unfiltered Confessions"
+    ],
     "upright_love": "Rapid communication and sudden acceleration. An overdue message, late-night call, or sudden burst of honesty lands faster than expected.",
     "reversed_love": "Misread texts, crossed timing, or rushing headlong into passion without checking whether your intentions actually match.",
-    "story_dialogue": "Keep your phone close. The quiet is about to shatter with a surge of words that have been waiting in the chamber."
+    "story_dialogue": "Keep your phone close. The quiet is about to shatter with a surge of words that have been waiting in the chamber.",
+    "archetype": "The Swift Arrows",
+    "astrology": "Mercury in Sagittarius",
+    "zodiac_affinity": [
+      "sagittarius"
+    ],
+    "symbolism": "Eight wands streak cleanly across a wide blue sky toward open green hills — swift messages, zero obstacles, and sudden emotional velocity.",
+    "advice": "Keep your voice clear and responsive; the silent logjam is breaking faster than you expect.",
+    "timing": "Very fast — text, call, or sudden change within 24–72 hours."
   },
   {
     "id": "wands-09-nine",
@@ -366,10 +733,22 @@
     "name": "Nine of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Battle-Scarred Heart", "Last Guard", "Resilience"],
+    "keywords": [
+      "Battle-Scarred Heart",
+      "Last Guard",
+      "Resilience"
+    ],
     "upright_love": "Emotional fatigue from previous disappointments makes trust feel heavy. You are closer to clarity than you realize — just don't mistake caution for cynicism.",
     "reversed_love": "Burnout from carrying a one-sided bond alone. Putting down the fight isn't failure; it's reclaiming your peace.",
-    "story_dialogue": "Look at the scars you're still guarding. You're bracing for a blow from a past story while standing in a brand-new room."
+    "story_dialogue": "Look at the scars you're still guarding. You're bracing for a blow from a past story while standing in a brand-new room.",
+    "archetype": "The Bandaged Sentinel",
+    "astrology": "Moon in Sagittarius",
+    "zodiac_affinity": [
+      "sagittarius"
+    ],
+    "symbolism": "With a white bandage around his brow, a weary sentinel leans on one wand before an eight-wand palisade — scarred resilience standing one step from dawn.",
+    "advice": "Notice where you are bracing against an ex's ghost while standing inside a brand-new connection.",
+    "timing": "Final stretch — emotional exhaustion eases once you stop fighting phantom threats."
   },
   {
     "id": "wands-10-ten",
@@ -378,10 +757,22 @@
     "name": "Ten of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Heavy Burden", "Emotional Overwork", "Pressure"],
+    "keywords": [
+      "Heavy Burden",
+      "Emotional Overwork",
+      "Pressure"
+    ],
     "upright_love": "Love has started feeling like unpaid emotional labor. Either they are drowning in outside stress, or you are carrying the weight of both hearts alone.",
     "reversed_love": "Finally setting down expectations that were never yours to carry. Relief arrives the moment you stop over-functioning for them.",
-    "story_dialogue": "Someone here is carrying ten heavy reasons why 'now isn't the right time' — and silently collapsing under the pressure."
+    "story_dialogue": "Someone here is carrying ten heavy reasons why 'now isn't the right time' — and silently collapsing under the pressure.",
+    "archetype": "The Heavy Load",
+    "astrology": "Saturn in Sagittarius",
+    "zodiac_affinity": [
+      "sagittarius"
+    ],
+    "symbolism": "Bowed forward clutching ten heavy wands that block the view ahead, a lone figure trudges toward a distant town — duty crushing passion.",
+    "advice": "Put down any emotional labor that isn't yours to carry; real partnership halves the weight instead of doubling it.",
+    "timing": "Overloaded — relief and clarity arrive only after setting down one-sided pressure."
   },
   {
     "id": "wands-11-page",
@@ -390,10 +781,24 @@
     "name": "Page of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Flirtatious Curiosity", "Playful Spark", "Testing Waters"],
+    "keywords": [
+      "Flirtatious Curiosity",
+      "Playful Spark",
+      "Testing Waters"
+    ],
     "upright_love": "Restless curiosity, playful flirting, and a thrilling crush energy. Expect a lighthearted reach-out or an impulsive spark testing your reaction.",
     "reversed_love": "Hot-and-cold enthusiasm that burns bright for a weekend and vanishes by Tuesday. Great chemistry, unreliable follow-through.",
-    "story_dialogue": "They are hovering near your name with a mischievous spark — testing whether a single casual message can light the room back up."
+    "story_dialogue": "They are hovering near your name with a mischievous spark — testing whether a single casual message can light the room back up.",
+    "archetype": "The Curious Spark",
+    "astrology": "Earth of Fire",
+    "zodiac_affinity": [
+      "aries",
+      "leo",
+      "sagittarius"
+    ],
+    "symbolism": "Standing in desert gold with a salamander-patterned tunic, a youthful messenger studies the sprouting wand tip — playful curiosity testing what might ignite.",
+    "advice": "Respond lightly to playful reach-outs, yet watch whether their curiosity grows into consistent follow-through.",
+    "timing": "Playful signal — a casual DM, reaction, or spontaneous invite arrives soon."
   },
   {
     "id": "wands-12-knight",
@@ -402,10 +807,23 @@
     "name": "Knight of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Wild Pursuit", "Intoxicating Rush", "In-and-Out Heat"],
+    "keywords": [
+      "Wild Pursuit",
+      "Intoxicating Rush",
+      "In-and-Out Heat"
+    ],
     "upright_love": "Dazzling, fearless passion that sweeps you off your feet. They crave the thrill of chasing you — unforgettable energy, though watch for consistency.",
     "reversed_love": "Impulsive promises made in the heat of midnight, followed by sudden retreat when real emotional depth is asked of them.",
-    "story_dialogue": "They ride in like wildfire and leave your pulse racing — just check whether they brought firewood for winter, not only sparks."
+    "story_dialogue": "They ride in like wildfire and leave your pulse racing — just check whether they brought firewood for winter, not only sparks.",
+    "archetype": "The Wildfire Rider",
+    "astrology": "Fire of Fire · Sagittarius",
+    "zodiac_affinity": [
+      "sagittarius",
+      "scorpio"
+    ],
+    "symbolism": "Charging atop a rearing chestnut steed with red plumes streaming behind, the Knight bursts forward fast — thrilling pursuit that hates waiting.",
+    "advice": "Enjoy the rush without mistaking midnight speed for lifelong stability until they prove staying power.",
+    "timing": "Fast arrival — bold impulsive pursuit or sudden encounter this week."
   },
   {
     "id": "wands-13-queen",
@@ -414,10 +832,23 @@
     "name": "Queen of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Irresistible Allure", "Sovereign Confidence", "Magnetism"],
+    "keywords": [
+      "Irresistible Allure",
+      "Sovereign Confidence",
+      "Magnetism"
+    ],
     "upright_love": "Unapologetic radiance and magnetic charm. The moment you pour energy back into your own glow, their attention locks right back onto you.",
     "reversed_love": "Quiet jealousy or shrinking your bright presence to avoid intimidating someone who can't hold your fire.",
-    "story_dialogue": "Stop wondering if you are enough. The second you walk like you own the midnight, they remember why nobody else compares."
+    "story_dialogue": "Stop wondering if you are enough. The second you walk like you own the midnight, they remember why nobody else compares.",
+    "archetype": "The Sovereign Flame",
+    "astrology": "Water of Fire · Aries",
+    "zodiac_affinity": [
+      "aries",
+      "pisces"
+    ],
+    "symbolism": "Enthroned beside sculpted lions holding both a flowering wand and bright sunflower, with a black cat poised at her feet — magnetic self-possession.",
+    "advice": "Pull your focus out of their mixed signals and reinvest in your own glow; self-respect is irresistible.",
+    "timing": "Instant magnetism shift — the moment you reclaim center stage."
   },
   {
     "id": "wands-14-king",
@@ -426,10 +857,23 @@
     "name": "King of Wands",
     "suit": "Wands",
     "element": "Fire",
-    "keywords": ["Bold Leadership", "Passionate Devotion", "Charismatic Will"],
+    "keywords": [
+      "Bold Leadership",
+      "Passionate Devotion",
+      "Charismatic Will"
+    ],
     "upright_love": "A bold, decisive force in love who knows exactly what they want. When they commit their fire, there is nothing lukewarm or hidden about it.",
     "reversed_love": "Dominant ego, impatience, or wanting the thrill of conquest without doing the quiet emotional work underneath.",
-    "story_dialogue": "This energy doesn't whisper in corners — when it decides you are the one, it steps forward and claims the whole stage."
+    "story_dialogue": "This energy doesn't whisper in corners — when it decides you are the one, it steps forward and claims the whole stage.",
+    "archetype": "The Visionary Flame",
+    "astrology": "Air of Fire · Leo",
+    "zodiac_affinity": [
+      "leo",
+      "cancer"
+    ],
+    "symbolism": "Draped in a crimson-and-gold salamander cloak on a lion throne, gaze fixed boldly ahead — decisive charismatic devotion that owns what it wants.",
+    "advice": "Expect or offer bold clarity; lukewarm half-efforts never survive long around royal fire.",
+    "timing": "Decisive milestone — clear bold leadership takes charge within weeks."
   },
   {
     "id": "cups-01-ace",
@@ -438,10 +882,24 @@
     "name": "Ace of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Overflowing Heart", "Fresh Devotion", "Tender Opening"],
+    "keywords": [
+      "Overflowing Heart",
+      "Fresh Devotion",
+      "Tender Opening"
+    ],
     "upright_love": "A genuine emotional wellspring opening wide. Pure affection, heartfelt reconciliation, or the undeniable start of real, tender love.",
     "reversed_love": "Bottled-up feelings afraid to spill over. They feel far more than they are letting out — or you are guarding your heart from softening.",
-    "story_dialogue": "Their chest is fuller than their texts admit. One honest opening and the whole quiet tide spills straight toward you."
+    "story_dialogue": "Their chest is fuller than their texts admit. One honest opening and the whole quiet tide spills straight toward you.",
+    "archetype": "The Overflowing Chalice",
+    "astrology": "Root of Water",
+    "zodiac_affinity": [
+      "cancer",
+      "scorpio",
+      "pisces"
+    ],
+    "symbolism": "A radiant hand holds a golden chalice overflowing in five streams into a lotus-filled lake as a white dove descends with a sacred wafer.",
+    "advice": "Let your guard soften enough to receive genuine tenderness instead of expecting disappointment first.",
+    "timing": "Fresh tide — an emotional opening, reconciliation, or heartfelt message within days."
   },
   {
     "id": "cups-02-two",
@@ -450,10 +908,22 @@
     "name": "Two of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Mutual Pull", "Soul Recognition", "Reciprocal Bond"],
+    "keywords": [
+      "Mutual Pull",
+      "Soul Recognition",
+      "Reciprocal Bond"
+    ],
     "upright_love": "One of the strongest cards of mutual feeling in the deck. The pull goes both ways — an intimate, equal spark where both hearts feel deeply seen.",
     "reversed_love": "A fragile misunderstanding or pride interrupting a genuinely mutual bond. Both care, yet neither wants to be the first to soften.",
-    "story_dialogue": "You are not imagining the pull. Across the quiet, their cup is tilting toward yours at the exact same angle."
+    "story_dialogue": "You are not imagining the pull. Across the quiet, their cup is tilting toward yours at the exact same angle.",
+    "archetype": "The Mutual Toast",
+    "astrology": "Venus in Cancer",
+    "zodiac_affinity": [
+      "cancer"
+    ],
+    "symbolism": "Two figures face each other as equals raising their chalices beneath the winged Caduceus of Hermes crowned by a red lion — reciprocal soul recognition.",
+    "advice": "Meet vulnerability with equal honesty; this is one of the rare spreads where you do not have to chase alone.",
+    "timing": "Mutual convergence — one-on-one moment, confession, or quiet truce within 1–2 weeks."
   },
   {
     "id": "cups-03-three",
@@ -462,10 +932,22 @@
     "name": "Three of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Warm Chemistry", "Social Spark", "Third-Party Echo"],
+    "keywords": [
+      "Warm Chemistry",
+      "Social Spark",
+      "Third-Party Echo"
+    ],
     "upright_love": "Lighthearted joy, effortless laughter, and warm reunion energy. Depending on surrounding cards, it can also hint at friends watching closely or blurred boundaries.",
     "reversed_love": "Third-party interference, gossip, or a situationship where exclusivity hasn't been guarded carefully enough.",
-    "story_dialogue": "Something feels intoxicatingly easy here — just make sure there are only two seats set at this midnight table."
+    "story_dialogue": "Something feels intoxicatingly easy here — just make sure there are only two seats set at this midnight table.",
+    "archetype": "The Midnight Toast",
+    "astrology": "Mercury in Cancer",
+    "zodiac_affinity": [
+      "cancer"
+    ],
+    "symbolism": "Three maidens dance in a sunlit circle raising chalices amid harvested fruit — joyful celebration, social warmth, or blurred exclusivity lines.",
+    "advice": "Enjoy lighthearted chemistry while clarifying early whether this bond is strictly between two hearts.",
+    "timing": "Social spark — group hangout, reunion drinks, or playful catch-up this week."
   },
   {
     "id": "cups-04-four",
@@ -474,10 +956,22 @@
     "name": "Four of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Emotional Numbness", "Missed Offer", "Guarded Apathy"],
+    "keywords": [
+      "Emotional Numbness",
+      "Missed Offer",
+      "Guarded Apathy"
+    ],
     "upright_love": "Staring so hard at past disappointments that an honest offer standing right in front goes unnoticed. Emotional fatigue makes connection feel risky.",
     "reversed_love": "Waking up from numbness and realizing what is about to slip away. A sudden jolt of clarity breaks the apathy.",
-    "story_dialogue": "They are pretending not to care, arms crossed against the dark — only to panic the second the offered cup starts to pull back."
+    "story_dialogue": "They are pretending not to care, arms crossed against the dark — only to panic the second the offered cup starts to pull back.",
+    "archetype": "The Closed Arms",
+    "astrology": "Moon in Cancer",
+    "zodiac_affinity": [
+      "cancer"
+    ],
+    "symbolism": "Sitting beneath a solitary tree with arms folded over three standing cups, a figure ignores a fourth golden chalice offered from the clouds.",
+    "advice": "Check whether defensive boredom or fear of disappointment is blinding you — or them — to what is right here.",
+    "timing": "Stagnant until provoked — indifference cracks only when an offer starts slipping away."
   },
   {
     "id": "cups-05-five",
@@ -486,10 +980,22 @@
     "name": "Five of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Lingering Regret", "Midnight Ache", "Unfinished Grief"],
+    "keywords": [
+      "Lingering Regret",
+      "Midnight Ache",
+      "Unfinished Grief"
+    ],
     "upright_love": "Heavy regret and replaying what went wrong. They feel the weight of what was spilled between you — yet two upright cups still stand quietly behind them.",
     "reversed_love": "Acceptance and slow emotional thaw. Turning away from old blame finally opens the door to forgiveness or a healthier chapter.",
-    "story_dialogue": "When the room goes dark, they still stare at the exact moment things broke — wishing they had spoken differently before you walked."
+    "story_dialogue": "When the room goes dark, they still stare at the exact moment things broke — wishing they had spoken differently before you walked.",
+    "archetype": "The Spilled Regret",
+    "astrology": "Mars in Scorpio",
+    "zodiac_affinity": [
+      "scorpio"
+    ],
+    "symbolism": "Cloaked in black beside a flowing river, a bowed figure stares at three overturned cups while two upright chalices remain untouched behind them.",
+    "advice": "Honor the grief honestly without letting spilled history blind you to what can still be salvaged or reborn.",
+    "timing": "Midnight ache — heavy regret surfaces quietly at night before dawn brings perspective."
   },
   {
     "id": "cups-06-six",
@@ -498,10 +1004,22 @@
     "name": "Six of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Sweet Nostalgia", "Past Return", "Soul Familiarity"],
+    "keywords": [
+      "Sweet Nostalgia",
+      "Past Return",
+      "Soul Familiarity"
+    ],
     "upright_love": "Deep, aching nostalgia and an almost instant sense of familiarity. Classic card of an ex remembering your warmth — or a love that feels timeless.",
     "reversed_love": "Trapped in golden memories of who you two used to be while refusing to see who you have actually become today.",
-    "story_dialogue": "A song, a street corner, a random hour — something keeps dragging their memory straight back to the softness they only felt with you."
+    "story_dialogue": "A song, a street corner, a random hour — something keeps dragging their memory straight back to the softness they only felt with you.",
+    "archetype": "The Echo Garden",
+    "astrology": "Sun in Scorpio",
+    "zodiac_affinity": [
+      "scorpio"
+    ],
+    "symbolism": "In a warm stone courtyard, a child hands a younger companion a chalice blooming with six white star-flowers — innocent nostalgia and soul familiarity.",
+    "advice": "Savor sweet memories honestly while checking whether present-day actions match the person you once adored.",
+    "timing": "Past return — a memory trigger, familiar song, or old flame resurfacing soon."
   },
   {
     "id": "cups-07-seven",
@@ -510,10 +1028,22 @@
     "name": "Seven of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Fantasy Fog", "Too Many Choices", "Projection"],
+    "keywords": [
+      "Fantasy Fog",
+      "Too Many Choices",
+      "Projection"
+    ],
     "upright_love": "Intoxicating daydreams and blurred reality. Someone is enchanted by the fantasy of you — or distracted by options and afraid to choose one real path.",
     "reversed_love": "Illusions dissolving into sharp realism. Seeing past charming ambiguity so you can choose what is genuinely solid.",
-    "story_dialogue": "Half of what lives here is magic; the other half is smoke. Ask for one concrete action and watch which illusion survives daylight."
+    "story_dialogue": "Half of what lives here is magic; the other half is smoke. Ask for one concrete action and watch which illusion survives daylight.",
+    "archetype": "The Smoke Chalices",
+    "astrology": "Venus in Scorpio",
+    "zodiac_affinity": [
+      "scorpio"
+    ],
+    "symbolism": "A shadowed silhouette gazes at seven floating cups rising out of mist holding castles, jewels, serpents, and veiled ghosts — illusion and scattered desire.",
+    "advice": "Ask for one concrete action in daylight; real devotion survives practical truth while mere fantasy dissolves.",
+    "timing": "Foggy haze — clarity requires cutting through ambiguity directly."
   },
   {
     "id": "cups-08-eight",
@@ -522,10 +1052,22 @@
     "name": "Eight of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Walking Away", "Quiet Outgrowing", "Seeking Deeper Truth"],
+    "keywords": [
+      "Walking Away",
+      "Quiet Outgrowing",
+      "Seeking Deeper Truth"
+    ],
     "upright_love": "Walking away from something that still holds feelings — simply because it is no longer emotionally enough. A brave, bittersweet departure toward deeper love.",
     "reversed_love": "Hovering at the doorway, afraid to leave an unfulfilling bond — or someone regretting walking away too soon and glancing back.",
-    "story_dialogue": "The hardest exits happen when you still care. Someone is realizing that half-love hurts more than clean silence."
+    "story_dialogue": "The hardest exits happen when you still care. Someone is realizing that half-love hurts more than clean silence.",
+    "archetype": "The Quiet Departure",
+    "astrology": "Saturn in Pisces",
+    "zodiac_affinity": [
+      "pisces"
+    ],
+    "symbolism": "Under an eclipsed moon, a cloaked traveler climbs rocky dark hills away from eight stacked cups — leaving what still holds feeling for deeper truth.",
+    "advice": "Never confuse enduring half-love with loyalty; walking away from what starves your soul summons deeper love.",
+    "timing": "Transition threshold — bittersweet detachment or boundary reset this lunar cycle."
   },
   {
     "id": "cups-09-nine",
@@ -534,10 +1076,22 @@
     "name": "Nine of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Secret Wish", "Sensual Fulfillment", "Heart's Desire"],
+    "keywords": [
+      "Secret Wish",
+      "Sensual Fulfillment",
+      "Heart's Desire"
+    ],
     "upright_love": "The wish card of the heart. Deep emotional pleasure, mutual attraction, and getting the very affirmation you have been quietly hoping for.",
     "reversed_love": "Surface charm that leaves you oddly hollow afterward, or craving reassurance to fill a space only self-love can heal.",
-    "story_dialogue": "You are the secret wish they don't boast about — the exact answer they hope for when nobody else is listening."
+    "story_dialogue": "You are the secret wish they don't boast about — the exact answer they hope for when nobody else is listening.",
+    "archetype": "The Secret Wish",
+    "astrology": "Jupiter in Pisces",
+    "zodiac_affinity": [
+      "pisces"
+    ],
+    "symbolism": "Seated proudly before nine golden cups arranged across a velvet-draped arch — deep emotional satisfaction, pleasure, and a whispered wish granted.",
+    "advice": "Enjoy magnetic validation without mistaking temporary flattery for soul commitment; notice if you feel genuinely nourished.",
+    "timing": "Favorable fulfillment — an affirming message or wish-granting evening within weeks."
   },
   {
     "id": "cups-10-ten",
@@ -546,10 +1100,22 @@
     "name": "Ten of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Emotional Sanctuary", "Lasting Harmony", "Full Devotion"],
+    "keywords": [
+      "Emotional Sanctuary",
+      "Lasting Harmony",
+      "Full Devotion"
+    ],
     "upright_love": "True emotional home — warmth, deep alignment, and long-term happiness that survives real life, not just midnight adrenaline.",
     "reversed_love": "Looking picture-perfect from the outside while quiet emotional distance lingers inside. Honest vulnerability restores the warmth.",
-    "story_dialogue": "Beyond the drama and guessing games, this card whispers of a rare peace — a love where your nervous system finally rests."
+    "story_dialogue": "Beyond the drama and guessing games, this card whispers of a rare peace — a love where your nervous system finally rests.",
+    "archetype": "The Rainbow Sanctuary",
+    "astrology": "Mars in Pisces",
+    "zodiac_affinity": [
+      "pisces"
+    ],
+    "symbolism": "A joyful couple stands arm-in-arm facing a cozy home beneath a rainbow arcing with ten golden cups — lasting peace where the nervous system finally rests.",
+    "advice": "Prioritize emotional peace and genuine kindness over rollercoasters; real devotion feels calming in your chest.",
+    "timing": "Long-term blessing — deepens into trusted sanctuary over seasons ahead."
   },
   {
     "id": "cups-11-page",
@@ -558,10 +1124,24 @@
     "name": "Page of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Shy Confession", "Tender Apology", "Sweet Message"],
+    "keywords": [
+      "Shy Confession",
+      "Tender Apology",
+      "Sweet Message"
+    ],
     "upright_love": "A vulnerable, slightly nervous gesture of affection — an apology, soft late-night text, or shy admission that they miss you more than they let on.",
     "reversed_love": "Emotional immaturity, sulking in silence, or writing heartfelt drafts and deleting them before hitting send.",
-    "story_dialogue": "There is a fragile little confession folded inside their pocket — clumsy, sincere, and waiting for a safe moment to reach you."
+    "story_dialogue": "There is a fragile little confession folded inside their pocket — clumsy, sincere, and waiting for a safe moment to reach you.",
+    "archetype": "The Shy Messenger",
+    "astrology": "Earth of Water",
+    "zodiac_affinity": [
+      "cancer",
+      "scorpio",
+      "pisces"
+    ],
+    "symbolism": "Dressed in blue lotus silk beside restless waves, a tender page gazes in surprise at a fish peeking out of his golden cup — shy unexpected vulnerability.",
+    "advice": "Stay warm and receptive to clumsy or shy apologies; sincere vulnerability rarely arrives polished.",
+    "timing": "Sweet surprise — a soft check-in, apology, or unexpected tender text within days."
   },
   {
     "id": "cups-12-knight",
@@ -570,10 +1150,23 @@
     "name": "Knight of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Romantic Gesture", "Poetic Pursuit", "Heart Offered"],
+    "keywords": [
+      "Romantic Gesture",
+      "Poetic Pursuit",
+      "Heart Offered"
+    ],
     "upright_love": "A sweeping, romantic approach driven by real longing. Someone wants to woo you, confess, or bridge the gap with heartfelt sincerity.",
     "reversed_love": "In love with the idea of romance more than the daily weight of loyalty. Gorgeous speeches, shifting moods.",
-    "story_dialogue": "They are approaching with their heart held openly in their hands — poetic, aching, and finally ready to risk looking vulnerable."
+    "story_dialogue": "They are approaching with their heart held openly in their hands — poetic, aching, and finally ready to risk looking vulnerable.",
+    "archetype": "The Poetic Suitor",
+    "astrology": "Fire of Water · Pisces",
+    "zodiac_affinity": [
+      "pisces",
+      "aquarius"
+    ],
+    "symbolism": "Riding a calm white steed beside a winding river, a winged-helmet knight holds out a single chalice deliberately — romantic pursuit driven by longing.",
+    "advice": "Receive romantic poetry warmly while noticing whether words match real availability in daily life.",
+    "timing": "Romantic approach — heartfelt invitation, apology, or confession within 1–2 weeks."
   },
   {
     "id": "cups-13-queen",
@@ -582,10 +1175,23 @@
     "name": "Queen of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Psychic Empathy", "Deep Tenderness", "Devoted Intuition"],
+    "keywords": [
+      "Psychic Empathy",
+      "Deep Tenderness",
+      "Devoted Intuition"
+    ],
     "upright_love": "Profound emotional depth and intuitive devotion. They feel uniquely understood by you — as if you can hear the thoughts beneath their skin.",
     "reversed_love": "Absorbing someone else's confusion until you lose your own center. Compassion must never erase your boundaries.",
-    "story_dialogue": "Your intuition already read their chest before they typed a single letter. Trust what you felt — not just what they edited."
+    "story_dialogue": "Your intuition already read their chest before they typed a single letter. Trust what you felt — not just what they edited.",
+    "archetype": "The Psychic Tide",
+    "astrology": "Water of Water · Cancer",
+    "zodiac_affinity": [
+      "cancer",
+      "gemini"
+    ],
+    "symbolism": "Seated on a stone water throne gazing at an ornate lidded chalice — deep intuitive empathy reading every silent ripple beneath the surface.",
+    "advice": "Trust your emotional radar without absorbing their confusion as your burden to fix.",
+    "timing": "Intuitive knowing — silent emotional truth becomes unmistakable right now."
   },
   {
     "id": "cups-14-king",
@@ -594,10 +1200,23 @@
     "name": "King of Cups",
     "suit": "Cups",
     "element": "Water",
-    "keywords": ["Calm Depth", "Controlled Passion", "Unspoken Loyalty"],
+    "keywords": [
+      "Calm Depth",
+      "Controlled Passion",
+      "Unspoken Loyalty"
+    ],
     "upright_love": "Deep, steady love hidden behind a calm, composed exterior. They feel oceans for you even when their face stays unreadable.",
     "reversed_love": "Emotional repression or subtle passive-aggressiveness — holding feelings underwater until they surface as coldness.",
-    "story_dialogue": "Do not mistake their still surface for shallow water. Beneath that composed gaze is a tide far deeper than they dare show."
+    "story_dialogue": "Do not mistake their still surface for shallow water. Beneath that composed gaze is a tide far deeper than they dare show.",
+    "archetype": "The Calm Abyss",
+    "astrology": "Air of Water · Scorpio",
+    "zodiac_affinity": [
+      "scorpio",
+      "libra"
+    ],
+    "symbolism": "Enthroned calmly atop churning ocean waves holding scepter and chalice while a ship sails untouched behind him — deep passion mastered by poise.",
+    "advice": "Look past stoic restraint to gauge steady devotion, while refusing to play guessing games with silence.",
+    "timing": "Measured depth — calm, grounded support or unspoken loyalty reveals itself steadily."
   },
   {
     "id": "swords-01-ace",
@@ -606,10 +1225,24 @@
     "name": "Ace of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Razor Clarity", "Undeniable Truth", "Breakthrough Talk"],
+    "keywords": [
+      "Razor Clarity",
+      "Undeniable Truth",
+      "Breakthrough Talk"
+    ],
     "upright_love": "A sharp, liberating conversation cuts straight through months of ambiguity. Truth lands cleanly — and brings unexpected relief.",
     "reversed_love": "Words held back or twisted by overthinking. Mental fog and unread subtext are turning a simple truth into a labyrinth.",
-    "story_dialogue": "One brutally honest sentence is about to slice the fog clean in half. After this, nobody gets to pretend anymore."
+    "story_dialogue": "One brutally honest sentence is about to slice the fog clean in half. After this, nobody gets to pretend anymore.",
+    "archetype": "The Razor Truth",
+    "astrology": "Root of Air",
+    "zodiac_affinity": [
+      "gemini",
+      "libra",
+      "aquarius"
+    ],
+    "symbolism": "A radiant hand emerges from grey clouds holding an upright double-edged sword piercing a golden crown garlanded with olive and palm leaves.",
+    "advice": "Cut straight through guesswork with one clear, honest sentence; ambiguity hurts far more than clean truth.",
+    "timing": "Sharp breakthrough — a blunt realization or decisive talk within days."
   },
   {
     "id": "swords-02-two",
@@ -618,10 +1251,22 @@
     "name": "Two of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Blindfolded Stalemate", "Guarded Silence", "Fear of Choice"],
+    "keywords": [
+      "Blindfolded Stalemate",
+      "Guarded Silence",
+      "Fear of Choice"
+    ],
     "upright_love": "A tense emotional stalemate where both sides keep their arms crossed. They are deliberately blocking out their feelings because choosing feels terrifying.",
     "reversed_love": "The blindfold slips off. Indecision becomes unbearable, forcing a truth or choice out into the open at last.",
-    "story_dialogue": "They are sitting in the dark with both swords crossed over their chest — pretending they can't see you because looking means surrendering."
+    "story_dialogue": "They are sitting in the dark with both swords crossed over their chest — pretending they can't see you because looking means surrendering.",
+    "archetype": "The Blindfold Truce",
+    "astrology": "Moon in Libra",
+    "zodiac_affinity": [
+      "libra"
+    ],
+    "symbolism": "Blindfolded before a dark tidal sea under a crescent moon, a seated figure crosses two heavy swords rigidly over the heart — refusing to look or choose.",
+    "advice": "Take off the blindfold you put on to keep the peace; refusing to decide is still silently deciding.",
+    "timing": "Frozen impasse — holds steady until discomfort forces the blindfold off."
   },
   {
     "id": "swords-03-three",
@@ -630,10 +1275,22 @@
     "name": "Three of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Piercing Ache", "Raw Heartbreak", "Unhealed Wound"],
+    "keywords": [
+      "Piercing Ache",
+      "Raw Heartbreak",
+      "Unhealed Wound"
+    ],
     "upright_love": "Sharp emotional pain, an old betrayal still echoing, or a truth that stings before it heals. Naming the wound is the first step to closing it.",
     "reversed_love": "The sharpest edge of heartbreak is finally softening. Forgiveness — especially toward yourself — is loosening the blade.",
-    "story_dialogue": "This ache isn't weakness; it is the exact place where a past bruise is still flinching before anyone even touches it."
+    "story_dialogue": "This ache isn't weakness; it is the exact place where a past bruise is still flinching before anyone even touches it.",
+    "archetype": "The Piercing Ache",
+    "astrology": "Saturn in Libra",
+    "zodiac_affinity": [
+      "libra"
+    ],
+    "symbolism": "Three sharp steel blades pierce straight through a solitary crimson heart beneath storm rain — raw sorrow that purges illusion and clears the air.",
+    "advice": "Name the hurt honestly without disguising it as indifference; grief acknowledged openly heals twice as fast.",
+    "timing": "Stinging truth — emotional storm clears once disappointment is finally spoken aloud."
   },
   {
     "id": "swords-04-four",
@@ -642,10 +1299,22 @@
     "name": "Four of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["No-Contact Pause", "Quiet Recovery", "Stillness"],
+    "keywords": [
+      "No-Contact Pause",
+      "Quiet Recovery",
+      "Stillness"
+    ],
     "upright_love": "A necessary cooling-off period. Silence right now is about emotional recovery and clearing mental noise, not permanent finality.",
     "reversed_love": "Restlessness breaking the quiet — someone is tired of waiting in silence and ready to re-enter the conversation.",
-    "story_dialogue": "Let the stillness do its quiet medicine. Pushing through exhaustion only prolongs the silence you want broken."
+    "story_dialogue": "Let the stillness do its quiet medicine. Pushing through exhaustion only prolongs the silence you want broken.",
+    "archetype": "The Quiet Sanctuary",
+    "astrology": "Jupiter in Libra",
+    "zodiac_affinity": [
+      "libra"
+    ],
+    "symbolism": "Resting silently upon a stone tomb beneath a stained-glass window as three swords hang above and one lies beside — deliberate pause before re-entering battle.",
+    "advice": "Honor the cooling-off period without panic-texting; silence right now is emotional triage, not abandonment.",
+    "timing": "Temporary truce — quiet rest for 1–3 weeks before re-engagement."
   },
   {
     "id": "swords-05-five",
@@ -654,10 +1323,22 @@
     "name": "Five of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Hollow Victory", "Sharp Pride", "Unspoken Scorekeeping"],
+    "keywords": [
+      "Hollow Victory",
+      "Sharp Pride",
+      "Unspoken Scorekeeping"
+    ],
     "upright_love": "Winning an argument while losing tenderness. Ego, cold withdrawal, or testing each other's pride is leaving both hearts bruised.",
     "reversed_love": "Realizing pride isn't worth the silence. A quiet desire to lay down weapons and repair what ego fractured.",
-    "story_dialogue": "Whoever 'wins' a game of who cares less walks away holding a cold trophy in an empty room."
+    "story_dialogue": "Whoever 'wins' a game of who cares less walks away holding a cold trophy in an empty room.",
+    "archetype": "The Hollow Victory",
+    "astrology": "Venus in Aquarius",
+    "zodiac_affinity": [
+      "aquarius"
+    ],
+    "symbolism": "Clutching captured blades with a cold smirk while two defeated figures walk off under jagged clouds — winning a petty war at the cost of tenderness.",
+    "advice": "Ask whether proving a point or staying unreachable is worth standing alone in an empty room.",
+    "timing": "Aftermath of pride — tension softens only when someone drops silent scorekeeping."
   },
   {
     "id": "swords-06-six",
@@ -666,10 +1347,22 @@
     "name": "Six of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Crossing Calm Waters", "Leaving Turbulence", "Gradual Shift"],
+    "keywords": [
+      "Crossing Calm Waters",
+      "Leaving Turbulence",
+      "Gradual Shift"
+    ],
     "upright_love": "Slowly rowing away from emotional drama toward calmer shores — either healing together past old storms or gently detaching for good.",
     "reversed_love": "Trying to move on while still dragging heavy emotional baggage in the boat. You can't reach new water anchored to old pain.",
-    "story_dialogue": "The storm is finally behind your shoulders. Even if the horizon looks misted, you are already leaving the worst of it behind."
+    "story_dialogue": "The storm is finally behind your shoulders. Even if the horizon looks misted, you are already leaving the worst of it behind.",
+    "archetype": "The Mist Crossing",
+    "astrology": "Mercury in Aquarius",
+    "zodiac_affinity": [
+      "aquarius"
+    ],
+    "symbolism": "A ferryman poles a quiet boat across choppy ripples toward tranquil shores, six swords standing upright in the bow — slow, sober passage past storm.",
+    "advice": "Accept gradual healing over instant drama; moving away from chaos is already quiet progress.",
+    "timing": "Gradual transition — turbulent emotions steadily calm over 2–4 weeks."
   },
   {
     "id": "swords-07-seven",
@@ -678,10 +1371,22 @@
     "name": "Seven of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Hidden Agenda", "Quiet Evasion", "Half-Truths"],
+    "keywords": [
+      "Hidden Agenda",
+      "Quiet Evasion",
+      "Half-Truths"
+    ],
     "upright_love": "Someone is sneaking around their own feelings — avoiding hard talks, watching from afar, or hiding parts of the story to dodge vulnerability.",
     "reversed_love": "Coming clean at last. A secret slips into the light, or someone realizes running away only deepens their guilt.",
-    "story_dialogue": "Watch what they avoid saying, not just what they polish for you. Somebody here is tiptoeing past a conversation they owe you."
+    "story_dialogue": "Watch what they avoid saying, not just what they polish for you. Somebody here is tiptoeing past a conversation they owe you.",
+    "archetype": "The Quiet Evasion",
+    "astrology": "Moon in Aquarius",
+    "zodiac_affinity": [
+      "aquarius"
+    ],
+    "symbolism": "Tiptoeing away from an encampment clutching five stolen blades while glancing back over his shoulder — hidden motives, sly avoidance, and unspoken half-truths.",
+    "advice": "Watch what topics they artfully dodge rather than polished charm; ask a straight question and watch the eyes.",
+    "timing": "Hidden exposure — evasive patterns or secret tabs surface within weeks."
   },
   {
     "id": "swords-08-eight",
@@ -690,10 +1395,22 @@
     "name": "Eight of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Mental Cage", "Overthinking Spiral", "Self-Doubt"],
+    "keywords": [
+      "Mental Cage",
+      "Overthinking Spiral",
+      "Self-Doubt"
+    ],
     "upright_love": "Trapped inside anxious 2 a.m. loops — replaying every word and imagining worst-case endings while forgetting you still hold full agency.",
     "reversed_love": "Stepping cleanly out of self-doubt and seeing the situation without panic. Mental clarity restores your freedom.",
-    "story_dialogue": "Every sword around you was planted by overthinking. Take one calm step sideways and watch the cage vanish."
+    "story_dialogue": "Every sword around you was planted by overthinking. Take one calm step sideways and watch the cage vanish.",
+    "archetype": "The Glass Cage",
+    "astrology": "Jupiter in Gemini",
+    "zodiac_affinity": [
+      "gemini"
+    ],
+    "symbolism": "Blindfolded and loosely bound inside a wide ring of eight upright swords with open ground all around — an anxiety trap built mostly by overthinking.",
+    "advice": "Notice where fear is pretending you have zero options; remove the blindfold and step sideways out of the spiral.",
+    "timing": "Mental spiral — lifts the moment you stop feeding worst-case assumptions."
   },
   {
     "id": "swords-09-nine",
@@ -702,10 +1419,22 @@
     "name": "Nine of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["3 A.M. Regret", "Sleepless Guilt", "Haunted Mind"],
+    "keywords": [
+      "3 A.M. Regret",
+      "Sleepless Guilt",
+      "Haunted Mind"
+    ],
     "upright_love": "Restless midnight anxiety — either you are losing sleep over their silence, or they are staring at the ceiling regretting how they handled you.",
     "reversed_love": "Dawn finally breaks over a heavy mental spiral. Sharing the fear out loud shrinks it down to size.",
-    "story_dialogue": "You are not the only one wide awake at 3 a.m. Your name still sits heavy on their chest the moment the noise stops."
+    "story_dialogue": "You are not the only one wide awake at 3 a.m. Your name still sits heavy on their chest the moment the noise stops.",
+    "archetype": "The 3 A.M. Ceiling",
+    "astrology": "Mars in Gemini",
+    "zodiac_affinity": [
+      "gemini"
+    ],
+    "symbolism": "Sitting upright in bed at midnight with face buried in hands beneath nine dark swords mounted along the wall — sleepless regret and silent torment.",
+    "advice": "Do not mistake 3 a.m. dread for prophecy; voice the worry in daylight instead of feeding insomnia.",
+    "timing": "Sleepless night — heavy guilt or anxiety peaks right before dawn relief."
   },
   {
     "id": "swords-10-ten",
@@ -714,10 +1443,22 @@
     "name": "Ten of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Rock-Bottom Truth", "Final Closure", "First Dawn"],
+    "keywords": [
+      "Rock-Bottom Truth",
+      "Final Closure",
+      "First Dawn"
+    ],
     "upright_love": "An exhausting pattern hits its absolute limit. It hurts, yet look at the horizon — the darkest hour has already passed and golden dawn is rising.",
     "reversed_love": "Rising from heartbreak stronger and sharper than before. Refusing to let an old betrayal write your future.",
-    "story_dialogue": "The worst part is already over. When a chapter ends this cleanly, nothing left in the dark can ambush you again."
+    "story_dialogue": "The worst part is already over. When a chapter ends this cleanly, nothing left in the dark can ambush you again.",
+    "archetype": "The First Dawn",
+    "astrology": "Sun in Gemini",
+    "zodiac_affinity": [
+      "gemini"
+    ],
+    "symbolism": "Pinned face-down by ten swords under an ink-black sky while bright golden sunlight breaks across the horizon — total closure followed by irreversible sunrise.",
+    "advice": "Accept that the worst is already behind you; stop reviving a broken dynamic and walk cleanly toward the rising sun.",
+    "timing": "Rock-bottom turning point — darkest cycle ends permanently; sunrise begins."
   },
   {
     "id": "swords-11-page",
@@ -726,10 +1467,24 @@
     "name": "Page of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Silent Watching", "Curious Spy", "Restless Mind"],
+    "keywords": [
+      "Silent Watching",
+      "Curious Spy",
+      "Restless Mind"
+    ],
     "upright_love": "They are quietly keeping tabs on you — checking profiles, re-reading old threads, and watching for any clue about how you feel.",
     "reversed_love": "Jumping to defensive conclusions based on half-read signals, or speaking sharply out of bruised nerves.",
-    "story_dialogue": "Don't be fooled by their radio silence. Their eyes have been quietly tracing every breadcrumb you leave online."
+    "story_dialogue": "Don't be fooled by their radio silence. Their eyes have been quietly tracing every breadcrumb you leave online.",
+    "archetype": "The Midnight Watcher",
+    "astrology": "Earth of Air",
+    "zodiac_affinity": [
+      "gemini",
+      "libra",
+      "aquarius"
+    ],
+    "symbolism": "Standing atop windswept grass clutching a raised sword with head turned sharply sideways — alert curiosity watching every digital breadcrumb from afar.",
+    "advice": "Do not underestimate quiet attention; they are paying far closer watch to you than their silence lets on.",
+    "timing": "Silent surveillance — profile views, story checks, or edgy check-in within days."
   },
   {
     "id": "swords-12-knight",
@@ -738,10 +1493,23 @@
     "name": "Knight of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Sudden Bluntness", "Fast Confrontation", "Fearless Truth"],
+    "keywords": [
+      "Sudden Bluntness",
+      "Fast Confrontation",
+      "Fearless Truth"
+    ],
     "upright_love": "Fast, unfiltered words rushing straight to the point. Expect a sudden bold message or an intense conversation with zero sugarcoating.",
     "reversed_love": "Cutting remarks fired off in panic or rushing to an ultimatum before emotions have had a moment to settle.",
-    "story_dialogue": "Someone is done tiptoeing. When they finally break silence, the truth is going to arrive like cold wind through an open door."
+    "story_dialogue": "Someone is done tiptoeing. When they finally break silence, the truth is going to arrive like cold wind through an open door.",
+    "archetype": "The Storm Courier",
+    "astrology": "Fire of Air · Gemini",
+    "zodiac_affinity": [
+      "gemini",
+      "taurus"
+    ],
+    "symbolism": "Galloping straight into bent wind-swept trees with sword raised forward — unstoppable blunt momentum rushing straight toward truth with zero detour.",
+    "advice": "Brace for direct, unfiltered words without reacting defensively; speak back with equal clarity and calm.",
+    "timing": "Rapid rush — a sudden, blunt text or direct confrontation within 24–72 hours."
   },
   {
     "id": "swords-13-queen",
@@ -750,10 +1518,23 @@
     "name": "Queen of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Clear Boundaries", "Unshakeable Discernment", "Cool Poise"],
+    "keywords": [
+      "Clear Boundaries",
+      "Unshakeable Discernment",
+      "Cool Poise"
+    ],
     "upright_love": "Seeing right through mixed signals with ice-clear dignity. Warmth is earned through consistency — and your sharp standards command instant respect.",
     "reversed_love": "Letting past hurt harden into coldness that pushes away someone who is actually trying to show up honestly.",
-    "story_dialogue": "You see every loophole in their excuse before they even finish typing it. Hold your standards; dignity is your deadliest charm."
+    "story_dialogue": "You see every loophole in their excuse before they even finish typing it. Hold your standards; dignity is your deadliest charm.",
+    "archetype": "The Frost Sovereign",
+    "astrology": "Water of Air · Libra",
+    "zodiac_affinity": [
+      "libra",
+      "virgo"
+    ],
+    "symbolism": "Enthroned high above cloud lines raising a vertical sword with one outstretched hand — razor-sharp discernment forged by survival, immune to hollow excuses.",
+    "advice": "Maintain crisp dignity without freezing out sincere remorse; high standards earn immediate respect.",
+    "timing": "Boundary shift — respect locks in the moment you stop tolerating excuses."
   },
   {
     "id": "swords-14-king",
@@ -762,10 +1543,23 @@
     "name": "King of Swords",
     "suit": "Swords",
     "element": "Air",
-    "keywords": ["Detached Logic", "Guarded Mind", "Decisive Verdict"],
+    "keywords": [
+      "Detached Logic",
+      "Guarded Mind",
+      "Decisive Verdict"
+    ],
     "upright_love": "Someone leading strictly with their head to keep their heart safe. They respect direct honesty and clear intellect far more than emotional games.",
     "reversed_love": "Cold calculation or intellectualizing love until all warmth evaporates. Logic can't substitute for presence.",
-    "story_dialogue": "They are trying to outthink what they feel for you — running formulas in the dark as if logic could ever silence chemistry."
+    "story_dialogue": "They are trying to outthink what they feel for you — running formulas in the dark as if logic could ever silence chemistry.",
+    "archetype": "The Obsidian Strategist",
+    "astrology": "Air of Air · Aquarius",
+    "zodiac_affinity": [
+      "aquarius",
+      "capricorn"
+    ],
+    "symbolism": "Facing directly forward on an open throne with sword tilted slightly right beneath swift birds — detached intellect guarding vulnerable longing behind logic.",
+    "advice": "Speak plainly without emotional theatrics, yet do not stay locked in cold logic when a soft truth needs air.",
+    "timing": "Calculated move — deliberate, well-thought-out response arrives once analysis ends."
   },
   {
     "id": "pentacles-01-ace",
@@ -774,10 +1568,24 @@
     "name": "Ace of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Tangible Offer", "Real Foundation", "Steady Start"],
+    "keywords": [
+      "Tangible Offer",
+      "Real Foundation",
+      "Steady Start"
+    ],
     "upright_love": "Something solid, real, and grounded wants to take root. Not empty midnight promises — real dates, real consistency, and genuine commitment potential.",
     "reversed_love": "A missed opportunity or hesitation to invest real effort. Potential means little if nobody plants the seed.",
-    "story_dialogue": "This isn't smoke or sweet talk. A real, tangible doorway is opening — one you can actually step through in daylight."
+    "story_dialogue": "This isn't smoke or sweet talk. A real, tangible doorway is opening — one you can actually step through in daylight.",
+    "archetype": "The Golden Seed",
+    "astrology": "Root of Earth",
+    "zodiac_affinity": [
+      "taurus",
+      "virgo",
+      "capricorn"
+    ],
+    "symbolism": "A radiant hand offers a solid gold coin above an archway framing a blooming rose garden leading to sunlit peaks — real, grounded commitment potential.",
+    "advice": "Invest where tangible reality supports sweet words; step through doors that offer concrete plans and daylight.",
+    "timing": "Grounded opening — a real-world invite, tangible gesture, or steady start within weeks."
   },
   {
     "id": "pentacles-02-two",
@@ -786,10 +1594,22 @@
     "name": "Two of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Juggling Priorities", "Uncertain Rhythm", "Hot & Cold"],
+    "keywords": [
+      "Juggling Priorities",
+      "Uncertain Rhythm",
+      "Hot & Cold"
+    ],
     "upright_love": "They are juggling life pressure, timing, or divided focus — trying to keep you in their orbit without dropping everything else.",
     "reversed_love": "Overwhelm causing inconsistency. You shouldn't have to fight for spare minutes on someone else's crowded calendar.",
-    "story_dialogue": "They are trying to balance too many spinning plates in the dark — and praying you won't notice how close one is to falling."
+    "story_dialogue": "They are trying to balance too many spinning plates in the dark — and praying you won't notice how close one is to falling.",
+    "archetype": "The Tides & Scales",
+    "astrology": "Jupiter in Capricorn",
+    "zodiac_affinity": [
+      "capricorn"
+    ],
+    "symbolism": "Balancing two coins looped inside an infinity ribbon while tall ships ride pitching ocean swells behind him — juggling schedules and emotional priorities.",
+    "advice": "Notice whether they are genuinely navigating heavy life pressure or simply squeezing you into leftover minutes.",
+    "timing": "Fluctuating rhythm — mixed availability settles once competing priorities are weighed."
   },
   {
     "id": "pentacles-03-three",
@@ -798,10 +1618,22 @@
     "name": "Three of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Mutual Effort", "Building Trust", "Shared Craft"],
+    "keywords": [
+      "Mutual Effort",
+      "Building Trust",
+      "Shared Craft"
+    ],
     "upright_love": "Slow, intentional teamwork. Both sides are willing to learn each other's rhythms and actually build something durable brick by brick.",
     "reversed_love": "Uneven investment — one person doing the emotional architecture while the other merely enjoys the view.",
-    "story_dialogue": "Magic starts the story, but real love is built with two pairs of hands. Look closely at who is actually helping lay the stone."
+    "story_dialogue": "Magic starts the story, but real love is built with two pairs of hands. Look closely at who is actually helping lay the stone.",
+    "archetype": "The Cathedral Builders",
+    "astrology": "Mars in Capricorn",
+    "zodiac_affinity": [
+      "capricorn"
+    ],
+    "symbolism": "Inside a vaulted stone abbey, a craftsman consults blueprints held by an architect and monk — patient mutual skill building something built to endure.",
+    "advice": "Observe who shows up consistently to build trust brick by brick rather than performing effortless charm.",
+    "timing": "Steady teamwork — slow, tangible trust deepens over weeks of shared effort."
   },
   {
     "id": "pentacles-04-four",
@@ -810,10 +1642,22 @@
     "name": "Four of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Holding Tight", "Fear of Loss", "Guarded Vault"],
+    "keywords": [
+      "Holding Tight",
+      "Fear of Loss",
+      "Guarded Vault"
+    ],
     "upright_love": "Secretly possessive and unwilling to let you go — even if they act stingy with open affection. Fear of losing control keeps their heart locked tight.",
     "reversed_love": "Loosening a white-knuckle grip on the past or finally opening up emotionally without keeping score.",
-    "story_dialogue": "They are clutching the memory of you tighter than their pride will ever admit — terrified of letting go, yet afraid to open their hand."
+    "story_dialogue": "They are clutching the memory of you tighter than their pride will ever admit — terrified of letting go, yet afraid to open their hand.",
+    "archetype": "The Locked Vault",
+    "astrology": "Sun in Capricorn",
+    "zodiac_affinity": [
+      "capricorn"
+    ],
+    "symbolism": "Seated rigidly before a city wall clutching one coin tightly against his chest while pinning two beneath his boots — fear of loss disguised as cold control.",
+    "advice": "Recognize guarded stinginess with affection as fear of vulnerability, yet refuse to wait forever outside locked gates.",
+    "timing": "Guarded hold — stubborn restraint stays locked until safety lowers the grip."
   },
   {
     "id": "pentacles-05-five",
@@ -822,10 +1666,22 @@
     "name": "Five of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Left in the Cold", "Quiet Abandonment", "Longing for Warmth"],
+    "keywords": [
+      "Left in the Cold",
+      "Quiet Abandonment",
+      "Longing for Warmth"
+    ],
     "upright_love": "Feeling shut out in the winter of silence. Yet the lit window is right beside you — pride is the only thing keeping someone from knocking.",
     "reversed_love": "Coming back in from the cold. Reconciliation, restored warmth, or realizing you deserve shelter without begging for it.",
-    "story_dialogue": "Silence feels colder than either of you expected. Somebody is standing just outside the warm window wondering if the latch is still open."
+    "story_dialogue": "Silence feels colder than either of you expected. Somebody is standing just outside the warm window wondering if the latch is still open.",
+    "archetype": "The Winter Window",
+    "astrology": "Mercury in Taurus",
+    "zodiac_affinity": [
+      "taurus"
+    ],
+    "symbolism": "Two barefoot figures trudge through falling snow directly past a glowing stained-glass church window without looking up — isolation deepened by pride.",
+    "advice": "Look up from wounded pride; shelter and warmth may be closer than isolation makes you assume, or ask plainly for warmth.",
+    "timing": "Cold spell — icy silence thaws only if pride steps toward the lit door."
   },
   {
     "id": "pentacles-06-six",
@@ -834,10 +1690,22 @@
     "name": "Six of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Give & Take", "Power Balance", "Reciprocity"],
+    "keywords": [
+      "Give & Take",
+      "Power Balance",
+      "Reciprocity"
+    ],
     "upright_love": "Restoring fair give-and-take. Generous attention and balanced effort return when both hearts invest equally instead of keeping one side starving.",
     "reversed_love": "Breadcrumbing — tossing just enough warmth to keep you waiting while holding back true commitment.",
-    "story_dialogue": "Measure the exchange honestly. Real devotion never hands you crumbs and calls it a feast."
+    "story_dialogue": "Measure the exchange honestly. Real devotion never hands you crumbs and calls it a feast.",
+    "archetype": "The Balanced Scales",
+    "astrology": "Moon in Taurus",
+    "zodiac_affinity": [
+      "taurus"
+    ],
+    "symbolism": "A richly robed figure holds balanced brass scales while placing gold evenly into outstretched hands — fair reciprocity versus unequal dependency.",
+    "advice": "Check the emotional exchange rate honestly; real affection uplifts both hearts instead of starving one on crumbs.",
+    "timing": "Reciprocity check — effort balances cleanly within 1–2 weeks."
   },
   {
     "id": "pentacles-07-seven",
@@ -846,10 +1714,22 @@
     "name": "Seven of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Patient Waiting", "Evaluating Growth", "Slow Bloom"],
+    "keywords": [
+      "Patient Waiting",
+      "Evaluating Growth",
+      "Slow Bloom"
+    ],
     "upright_love": "Pausing to ask whether the emotional seeds you've watered are truly growing. Slow progress is happening beneath the soil — watch actions over time.",
     "reversed_love": "Impatience or realizing you have poured seasons of devotion into ground that refuses to bloom.",
-    "story_dialogue": "You have watered this quietly in the dark long enough. Look at the roots now — is it growing slowly, or standing still?"
+    "story_dialogue": "You have watered this quietly in the dark long enough. Look at the roots now — is it growing slowly, or standing still?",
+    "archetype": "The Quiet Harvest",
+    "astrology": "Saturn in Taurus",
+    "zodiac_affinity": [
+      "taurus"
+    ],
+    "symbolism": "Leaning thoughtfully on a garden hoe beside a lush vine hung with seven golden coins — quiet evaluation asking whether patient effort is truly blooming.",
+    "advice": "Evaluate the actual harvest over recent months rather than hoping effort alone forces unfertile ground to bloom.",
+    "timing": "Evaluation pause — slow, honest reflection reveals true growth over 3–4 weeks."
   },
   {
     "id": "pentacles-08-eight",
@@ -858,10 +1738,22 @@
     "name": "Eight of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Dedicated Work", "Showing Up", "Quiet Consistency"],
+    "keywords": [
+      "Dedicated Work",
+      "Showing Up",
+      "Quiet Consistency"
+    ],
     "upright_love": "Genuine commitment shown through steady, unglamorous effort. Someone is willing to put in the real work to repair trust or earn your heart.",
     "reversed_love": "Going through the motions on autopilot or getting distracted by work to avoid emotional intimacy.",
-    "story_dialogue": "Ignore dramatic speeches; watch who quietly shows up every single day to polish what matters."
+    "story_dialogue": "Ignore dramatic speeches; watch who quietly shows up every single day to polish what matters.",
+    "archetype": "The Devoted Craft",
+    "astrology": "Sun in Virgo",
+    "zodiac_affinity": [
+      "virgo"
+    ],
+    "symbolism": "Sitting steadily at a workbench carving intricate pentacles one after another — unglamorous daily craftsmanship building unshakeable trust.",
+    "advice": "Watch who quietly puts in steady daily effort rather than dazzling speeches once a month.",
+    "timing": "Consistent build — daily habits and small reliable actions over 1–2 months."
   },
   {
     "id": "pentacles-09-nine",
@@ -870,10 +1762,22 @@
     "name": "Nine of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Self-Possessed Grace", "Magnetic Independence", "High Standards"],
+    "keywords": [
+      "Self-Possessed Grace",
+      "Magnetic Independence",
+      "High Standards"
+    ],
     "upright_love": "Radiant self-sufficiency that makes you effortlessly alluring. Love thrives best when you stand whole in your own garden rather than waiting to be rescued.",
     "reversed_love": "Trading away your independence or peace just to keep someone comfortable.",
-    "story_dialogue": "The moment you stop hovering by their door and tend your own velvet garden, your absence becomes impossible to ignore."
+    "story_dialogue": "The moment you stop hovering by their door and tend your own velvet garden, your absence becomes impossible to ignore.",
+    "archetype": "The Velvet Garden",
+    "astrology": "Venus in Virgo",
+    "zodiac_affinity": [
+      "virgo"
+    ],
+    "symbolism": "Poised amid a lush sunlit vineyard in gilded robes with a hooded falcon resting calmly on her wrist — serene self-worth and magnetic independence.",
+    "advice": "Cultivate your own lush, radiant life first; independent grace pulls true admiration naturally toward you.",
+    "timing": "Self-sovereign peak — magnetic attraction surges when you stop hovering by their door."
   },
   {
     "id": "pentacles-10-ten",
@@ -882,10 +1786,22 @@
     "name": "Ten of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Long-Term Legacy", "Deep Security", "Enduring Bond"],
+    "keywords": [
+      "Long-Term Legacy",
+      "Deep Security",
+      "Enduring Bond"
+    ],
     "upright_love": "Enduring devotion built for years, not weekends. Deep trust, shared futures, and the kind of security that feels unshakeable.",
     "reversed_love": "Long-term fears, family pressure, or clashing visions of what 'settled' really looks like.",
-    "story_dialogue": "Some attractions burn out by sunrise. This card asks whether you are looking at someone built to stand beside you ten winters from now."
+    "story_dialogue": "Some attractions burn out by sunrise. This card asks whether you are looking at someone built to stand beside you ten winters from now.",
+    "archetype": "The Enduring Dynasty",
+    "astrology": "Mercury in Virgo",
+    "zodiac_affinity": [
+      "virgo"
+    ],
+    "symbolism": "Through a grand stone courtyard, three generations gather beside loyal hounds beneath ten golden coins arranged as the Tree of Life — enduring legacy.",
+    "advice": "Think in years, not weekend thrills; ask whether this person builds real security you can introduce to your whole world.",
+    "timing": "Long-horizon milestone — family introductions, shared home, or lasting commitment."
   },
   {
     "id": "pentacles-11-page",
@@ -894,10 +1810,24 @@
     "name": "Page of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Sincere Check-In", "Careful Start", "Grounded Curiosity"],
+    "keywords": [
+      "Sincere Check-In",
+      "Careful Start",
+      "Grounded Curiosity"
+    ],
     "upright_love": "A modest, sincere step forward — a thoughtful message, a real plan, or quiet proof that they are taking you more seriously than they show.",
     "reversed_love": "Procrastinating on real commitment or promising plans that never make it onto the actual calendar.",
-    "story_dialogue": "Watch for a small, grounded gesture — not theatrical, not loud, yet far more honest than a hundred midnight promises."
+    "story_dialogue": "Watch for a small, grounded gesture — not theatrical, not loud, yet far more honest than a hundred midnight promises.",
+    "archetype": "The Careful Apprentice",
+    "astrology": "Earth of Earth",
+    "zodiac_affinity": [
+      "taurus",
+      "virgo",
+      "capricorn"
+    ],
+    "symbolism": "Cradling a bright golden coin carefully in both hands amidst green fields and plowed furrows — modest, sincere, grounded first step.",
+    "advice": "Respect quiet, unflashy sincerity; a practical small step often means deeper intent than theatrical speeches.",
+    "timing": "Modest tangible step — a thoughtful check-in or concrete plan within 1–2 weeks."
   },
   {
     "id": "pentacles-12-knight",
@@ -906,10 +1836,23 @@
     "name": "Knight of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Slow & Unwavering", "Silent Loyalty", "Delayed Arrival"],
+    "keywords": [
+      "Slow & Unwavering",
+      "Silent Loyalty",
+      "Delayed Arrival"
+    ],
     "upright_love": "Agonizingly slow movement, yet rock-solid once decided. They move cautiously because when they finally step toward you, they mean to stay.",
     "reversed_love": "Stubborn stagnation — stuck in routine so deeply that passion begins to suffocate under predictability.",
-    "story_dialogue": "They are moving slower than your heartbeat wants — not out of apathy, but because they refuse to promise what they can't keep."
+    "story_dialogue": "They are moving slower than your heartbeat wants — not out of apathy, but because they refuse to promise what they can't keep.",
+    "archetype": "The Unwavering Steadfast",
+    "astrology": "Fire of Earth · Virgo",
+    "zodiac_affinity": [
+      "virgo",
+      "leo"
+    ],
+    "symbolism": "Seated motionless in full armor atop a heavy black draft horse gazing across freshly plowed soil — agonizingly slow, yet unshakeably loyal once moving.",
+    "advice": "Grant patience only if steady reliability backs it up; never mistake plain stagnation for cautious devotion.",
+    "timing": "Slow & deliberate — steady progress takes 1–3 months, yet holds once set."
   },
   {
     "id": "pentacles-13-queen",
@@ -918,10 +1861,23 @@
     "name": "Queen of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Warm Devotion", "Grounded Sensuality", "Fierce Care"],
+    "keywords": [
+      "Warm Devotion",
+      "Grounded Sensuality",
+      "Fierce Care"
+    ],
     "upright_love": "Nurturing, sensual loyalty that feels like cashmere in winter. They crave the quiet warmth, loyalty, and peace you bring into their chaos.",
     "reversed_love": "Over-caretaker burnout — pouring devotion into someone who forgets to ask how your heart is holding up.",
-    "story_dialogue": "They remember how safe the world felt when you cared for them — a warmth no hollow fling can ever imitate."
+    "story_dialogue": "They remember how safe the world felt when you cared for them — a warmth no hollow fling can ever imitate.",
+    "archetype": "The Cashmere Sanctuary",
+    "astrology": "Water of Earth · Capricorn",
+    "zodiac_affinity": [
+      "capricorn",
+      "sagittarius"
+    ],
+    "symbolism": "Cradling a gleaming gold coin warmly in her lap inside a blooming rose bower where a small rabbit darts below — grounded sensuality and fierce devotion.",
+    "advice": "Nurture warmly while letting others step up to care for you too; tenderness blooms when reciprocity stays lush.",
+    "timing": "Warm grounding — deepens through physical comfort, loyalty, and shared care."
   },
   {
     "id": "pentacles-14-king",
@@ -930,9 +1886,22 @@
     "name": "King of Pentacles",
     "suit": "Pentacles",
     "element": "Earth",
-    "keywords": ["Unshakeable Anchor", "Proven Devotion", "Loyal Protector"],
+    "keywords": [
+      "Unshakeable Anchor",
+      "Proven Devotion",
+      "Loyal Protector"
+    ],
     "upright_love": "Steady, protective love proven through reliability and presence. When this energy commits, it builds a sanctuary you never have to second-guess.",
     "reversed_love": "Possessiveness, emotional stubbornness, or prioritizing work and status while neglecting tender connection.",
-    "story_dialogue": "No flashy illusions here — when this heart claims you, you will feel it in the solid ground beneath your feet."
+    "story_dialogue": "No flashy illusions here — when this heart claims you, you will feel it in the solid ground beneath your feet.",
+    "archetype": "The Unshakeable Anchor",
+    "astrology": "Air of Earth · Taurus",
+    "zodiac_affinity": [
+      "taurus",
+      "aries"
+    ],
+    "symbolism": "Seated on a bull-carved throne draped in vine robes holding scepter and coin amidst thriving gardens — devotion proven by bedrock presence and quiet loyalty.",
+    "advice": "Value steady actions over theatrical turbulence; true protection never forces you to second-guess your place.",
+    "timing": "Enduring commitment — solid, protective stability builds clearly over months."
   }
 ]

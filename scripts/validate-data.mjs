@@ -5,6 +5,10 @@ function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'))
 }
 
+function isNonEmptyString(val) {
+  return typeof val === 'string' && val.trim().length > 0
+}
+
 const tarot = readJson('src/data/tarot.json')
 const tarotI18n = readJson('src/data/tarot-i18n.json')
 const zodiac = readJson('src/data/zodiac.json')
@@ -13,6 +17,7 @@ const scenarios = readJson('src/data/scenarios.json')
 
 const errors = []
 
+// 1. Validate 78-card Tarot deck
 if (!Array.isArray(tarot) || tarot.length !== 78) {
   errors.push(`tarot.json must have 78 cards, found ${tarot?.length}`)
 }
@@ -20,21 +25,141 @@ const tarotIds = new Set(tarot.map((c) => c.id))
 if (tarotIds.size !== 78) {
   errors.push(`tarot.json has duplicate card IDs (${tarotIds.size} unique)`)
 }
+
+const zodiacIds = new Set(zodiac.map((z) => z.id))
+
+const TAROT_REQUIRED_EN = [
+  'name',
+  'suit',
+  'element',
+  'upright_love',
+  'reversed_love',
+  'story_dialogue',
+  'archetype',
+  'astrology',
+  'symbolism',
+  'advice',
+  'timing',
+]
+const TAROT_REQUIRED_I18N = [
+  'name',
+  'upright_love',
+  'reversed_love',
+  'story_dialogue',
+  'archetype',
+  'astrology',
+  'symbolism',
+  'advice',
+  'timing',
+]
+
 for (const card of tarot) {
-  if (!tarotI18n[card.id]?.ja || !tarotI18n[card.id]?.['zh-TW']) {
-    errors.push(`tarot-i18n.json missing ja or zh-TW translation for ${card.id}`)
+  for (const field of TAROT_REQUIRED_EN) {
+    if (!isNonEmptyString(card[field])) {
+      errors.push(`tarot.json missing or empty ${field} on ${card.id}`)
+    }
+  }
+  if (!Array.isArray(card.keywords) || card.keywords.length === 0) {
+    errors.push(`tarot.json missing keywords array on ${card.id}`)
+  }
+  if (
+    !Array.isArray(card.zodiac_affinity) ||
+    card.zodiac_affinity.length === 0 ||
+    card.zodiac_affinity.some((zId) => !zodiacIds.has(zId))
+  ) {
+    errors.push(`tarot.json invalid zodiac_affinity on ${card.id}`)
+  }
+
+  for (const loc of ['ja', 'zh-TW']) {
+    const locObj = tarotI18n[card.id]?.[loc]
+    if (!locObj) {
+      errors.push(`tarot-i18n.json missing ${loc} block for ${card.id}`)
+      continue
+    }
+    for (const field of TAROT_REQUIRED_I18N) {
+      if (!isNonEmptyString(locObj[field])) {
+        errors.push(`tarot-i18n.json[${card.id}][${loc}] missing ${field}`)
+      }
+    }
+    if (!Array.isArray(locObj.keywords) || locObj.keywords.length === 0) {
+      errors.push(`tarot-i18n.json[${card.id}][${loc}] missing keywords`)
+    }
   }
 }
 
+// Enforce strict uniqueness across all 78 cards in EN, JA, and ZH-TW
+for (const field of ['upright_love', 'reversed_love', 'symbolism', 'story_dialogue']) {
+  const enSet = new Set(tarot.map((c) => c[field]))
+  const jaSet = new Set(tarot.map((c) => tarotI18n[c.id]?.ja?.[field]))
+  const zhSet = new Set(tarot.map((c) => tarotI18n[c.id]?.['zh-TW']?.[field]))
+  if (enSet.size !== 78) {
+    errors.push(`tarot.json has duplicate EN ${field} entries (${enSet.size}/78 unique)`)
+  }
+  if (jaSet.size !== 78) {
+    errors.push(`tarot-i18n.json has duplicate JA ${field} entries (${jaSet.size}/78 unique)`)
+  }
+  if (zhSet.size !== 78) {
+    errors.push(`tarot-i18n.json has duplicate ZH-TW ${field} entries (${zhSet.size}/78 unique)`)
+  }
+}
+
+// 2. Validate 12 Zodiac signs
 if (!Array.isArray(zodiac) || zodiac.length !== 12) {
   errors.push(`zodiac.json must have 12 signs, found ${zodiac?.length}`)
 }
+const ZODIAC_REQUIRED_EN = [
+  'name',
+  'dates',
+  'ruling_planet',
+  'polarity',
+  'archetype',
+  'house',
+  'emotional_blindspot',
+  'love_shadow',
+  'magnetic_trait',
+  'attachment_tendency',
+  'love_language',
+  'red_flag_trigger',
+  'green_flag_key',
+]
+const ZODIAC_REQUIRED_I18N = [...ZODIAC_REQUIRED_EN]
+
 for (const sign of zodiac) {
-  if (!sign.i18n?.ja || !sign.i18n?.['zh-TW']) {
-    errors.push(`zodiac.json missing ja or zh-TW i18n for ${sign.id}`)
+  if (typeof sign.house_number !== 'number' || sign.house_number < 1 || sign.house_number > 12) {
+    errors.push(`zodiac.json invalid house_number on ${sign.id}`)
+  }
+  if (!tarotIds.has(sign.tarot_card_id)) {
+    errors.push(`zodiac.json invalid tarot_card_id (${sign.tarot_card_id}) on ${sign.id}`)
+  }
+  for (const field of ZODIAC_REQUIRED_EN) {
+    if (!isNonEmptyString(sign[field])) {
+      errors.push(`zodiac.json missing or empty ${field} on ${sign.id}`)
+    }
+  }
+  for (const listField of ['best_matches', 'karmic_matches']) {
+    if (
+      !Array.isArray(sign[listField]) ||
+      sign[listField].length === 0 ||
+      sign[listField].some((id) => !zodiacIds.has(id))
+    ) {
+      errors.push(`zodiac.json invalid ${listField} on ${sign.id}`)
+    }
+  }
+  for (const loc of ['ja', 'zh-TW']) {
+    const locObj = sign.i18n?.[loc]
+    if (!locObj) {
+      errors.push(`zodiac.json missing ${loc} i18n block for ${sign.id}`)
+      continue
+    }
+    for (const field of ZODIAC_REQUIRED_I18N) {
+      if (!isNonEmptyString(locObj[field])) {
+        errors.push(`zodiac.json[${sign.id}][${loc}] missing ${field}`)
+      }
+    }
   }
 }
 
+// 3. Validate Characters & Scenarios
 const charIds = new Set(characters.map((c) => c.id))
 if (charIds.size < 3) {
   errors.push(`characters.json must have at least 3 guides, found ${charIds.size}`)

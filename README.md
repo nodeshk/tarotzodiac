@@ -42,25 +42,26 @@ tarotzodiac/
 │   └── validate-data.mjs             # Strict JSON & EN/JA/ZH-TW schema integrity validator
 └── src/
     ├── components/
-    │   ├── BottomNav.tsx             # Floating obsidian glass nav (Discover / Daily Draw / Saved)
+    │   ├── BottomNav.tsx             # Floating obsidian glass nav (Discover / Daily / Wiki / Saved)
     │   ├── CharacterPortrait.tsx     # Webtoon portrait renderer with bespoke SVG/CSS fallback
-    │   ├── DailyDrawView.tsx         # Daily single-card love draw with 3D flip & zodiac synergy
+    │   ├── DailyDrawView.tsx         # Daily single-card love draw with 3D flip & Arcana lore
     │   ├── HomeView.tsx              # Discover screen: EN/JA/ZH-TW switcher, sticky pills, carousels
     │   ├── SavedReadingsView.tsx     # Local reading archive with story replay, share, and delete
-    │   ├── StoryReader.tsx           # Full-screen Instagram-Stories reader + anonymous feedback box
+    │   ├── StoryReader.tsx           # Full-screen Instagram-Stories reader + expandable Arcana lore
     │   ├── TarotCardVisual.tsx       # 3D-flippable Tarot card with suit/element artwork
     │   ├── TarotRitualStage.tsx      # Shuffle animation + 9-card curved fan + 3-slot reveal tray
-    │   └── ZodiacBottomSheet.tsx     # Slide-up zodiac & optional partner sign selector
+    │   ├── WikiView.tsx              # Searchable 78-card Arcana & 12-sign Zodiac dossier wiki
+    │   └── ZodiacBottomSheet.tsx     # Slide-up zodiac & partner aspect/Tarot-ruler selector
     ├── data/
     │   ├── i18n/ui.ts                # Complete UI dictionary (en, ja, zh-TW)
     │   ├── characters.json           # 3 guide personas (EN + i18n.ja + i18n['zh-TW'])
     │   ├── scenarios.json            # 12 relationship dilemmas (EN + i18n.ja + i18n['zh-TW'])
-    │   ├── tarot.json                # Complete 78-card deck (Major + Minor Arcana)
-    │   ├── tarot-i18n.json           # Complete 78-card Japanese & Traditional Chinese translations
-    │   ├── zodiac.json               # 12 zodiac signs with elements & blindspots (EN/JA/ZH-TW)
-    │   └── index.ts                  # Typed dataset loaders & locale resolvers
+    │   ├── tarot.json                # 78-card deck with Golden Dawn decans, RWS symbolism & timing
+    │   ├── tarot-i18n.json           # 78 card-specific Japanese & Traditional Chinese wiki entries
+    │   ├── zodiac.json               # 12 zodiac signs with houses, Tarot rulers & attachment lore
+    │   └── index.ts                  # Typed dataset loaders, locale resolvers & affinity lookups
     └── utils/
-        ├── readingEngine.ts          # Deck shuffle, Zodiac×Tarot synergy, slides & share formatter
+        ├── readingEngine.ts          # Deck shuffle, astro-lock synergy, zodiac aspects & story slides
         ├── storage.ts                # Safe localStorage persistence wrappers
         └── telemetry.ts              # Anonymous click events, webhook beacon & GitHub Issue builder
 ```
