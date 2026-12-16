@@ -74,7 +74,7 @@ export function computeElementSynergy(
             ? `星盤直鎖 • ${locUser.name} × ${resolvedCard.astrology}`
             : `Direct Astro Lock • ${locUser.name} × ${resolvedCard.astrology}`,
       tone: 'Resonance',
-      accent: '#D4AF37',
+      accent: '#E2BE74',
       isDirectAstroLock: true,
       explanation:
         locale === 'ja'
@@ -132,7 +132,7 @@ export function computeElementSynergy(
             ? `${zEl} × ${cEl} • 純粹共振`
             : `${zEl} × ${cEl} • Pure Resonance`,
       tone: 'Resonance',
-      accent: '#8B5CF6',
+      accent: '#E2BE74',
       explanation:
         locale === 'ja'
           ? reversed
@@ -234,7 +234,7 @@ export function computeElementSynergy(
             ? `${zEl} × ${cEl} • 思緒與現實`
             : `${zEl} × ${cEl} • Mind vs. Reality`,
       tone: 'Friction',
-      accent: '#D4AF37',
+      accent: '#E2BE74',
       explanation:
         locale === 'ja'
           ? reversed
@@ -259,7 +259,7 @@ export function computeElementSynergy(
             ? `${zEl} × ${cEl} • 霧海低語`
             : `${zEl} × ${cEl} • Whispering Tide`,
       tone: 'Alchemy',
-      accent: '#A78BFA',
+      accent: '#5EB7C9',
       explanation:
         locale === 'ja'
           ? reversed

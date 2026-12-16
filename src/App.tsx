@@ -1,5 +1,6 @@
 import { AnimatePresence } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { AppHeader } from './components/AppHeader'
 import { BottomNav, type NavTab } from './components/BottomNav'
 import { DailyDrawView } from './components/DailyDrawView'
 import { HomeView } from './components/HomeView'
@@ -132,16 +133,29 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#09090B] text-[#F4F4F6]">
-      <main className="obsidian-grain relative mx-auto min-h-[100dvh] w-full max-w-[440px] border-x border-white/[0.05] bg-[#09090B] shadow-[0_0_80px_rgba(0,0,0,0.95)]">
+    <div className="velvet-atmosphere relative min-h-[100dvh] w-full bg-[#08070B] text-[#F7F2E8]">
+      {/* Subtle full-bleed film grain atmosphere */}
+      <div className="velvet-noise pointer-events-none fixed inset-0 z-0" />
+
+      <AppHeader
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        savedCount={savedReadings.length}
+        userSign={userSign}
+        locale={locale}
+        onChangeLocale={handleChangeLocale}
+        onChangeUserSign={handleChangeUserSign}
+      />
+
+      <main className="relative z-10 mx-auto w-full max-w-[1160px]">
         {activeTab === 'discover' && (
           <HomeView
             selectedCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
             onSelectScenario={handleSelectScenario}
+            onGoDaily={() => setActiveTab('daily')}
             userSign={userSign}
             locale={locale}
-            onChangeLocale={handleChangeLocale}
           />
         )}
 
@@ -166,14 +180,14 @@ export default function App() {
             onGoDiscover={() => setActiveTab('discover')}
           />
         )}
-
-        <BottomNav
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          savedCount={savedReadings.length}
-          locale={locale}
-        />
       </main>
+
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        savedCount={savedReadings.length}
+        locale={locale}
+      />
 
       <ZodiacBottomSheet
         scenario={sheetScenario}

@@ -120,19 +120,20 @@ export function DailyDrawView({
   }
 
   return (
-    <div className="space-y-5 px-4 pt-5 pb-28">
+    <div className="mx-auto max-w-[760px] space-y-5 px-4 pt-5 pb-28 md:px-6 md:pt-8 md:pb-16">
       <header className="space-y-1">
-        <p className="text-[10px] font-bold tracking-[0.2em] text-[#D4AF37] uppercase">
+        <p className="text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase">
           {copy.daily.eyebrow} • {getTodayKey()}
         </p>
-        <h1 className="font-[var(--font-display)] text-2xl font-bold text-white">
+        <h1 className="font-[var(--font-display)] text-2xl font-bold text-[#F7F2E8] md:text-3xl">
           {copy.daily.title}
         </h1>
-        <p className="text-xs leading-relaxed text-zinc-400">
+        <p className="text-xs leading-relaxed text-[#B8B0A4] md:text-sm">
           {copy.daily.subtitle}
         </p>
       </header>
 
+      {/* Zodiac Ribbon */}
       <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
         {ZODIAC_SIGNS.map((rawSign) => {
           const sign = resolveZodiac(rawSign, locale)
@@ -145,8 +146,8 @@ export function DailyDrawView({
               onClick={() => onChangeUserSign(sign.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all ${
                 active
-                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-white shadow-[0_0_16px_-4px_rgba(139,92,246,0.7)]'
-                  : 'border-white/10 bg-[#141418] text-zinc-400 hover:text-zinc-200'
+                  ? 'border-[#E2BE74] bg-[#E2BE74]/14 text-[#F7F2E8]'
+                  : 'border-[#F7F2E8]/10 bg-[#121016] text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
               }`}
             >
               <span>{sign.symbol}</span>
@@ -156,167 +157,182 @@ export function DailyDrawView({
         })}
       </div>
 
-      <div className="flex flex-col items-center rounded-3xl border border-white/10 bg-[#141418]/85 px-5 py-7 shadow-[0_18px_45px_rgba(0,0,0,0.7)]">
-        <TarotCardVisual
-          card={rawDrawnCard}
-          isFlipped={isRevealed && Boolean(rawDrawnCard)}
-          reversed={dailyRecord?.reversed}
-          size="lg"
-          highlightHex={guide.accent_hex}
-          locale={locale}
-          onClick={() => {
-            if (!rawDrawnCard) {
-              handleDrawCard()
-            } else {
-              setIsRevealed((r) => !r)
-            }
+      {/* Candlelight Altar Stage */}
+      <div className="relative overflow-hidden rounded-[28px] border border-[#F7F2E8]/10 bg-[#121016]/90 px-5 py-7 shadow-[0_22px_54px_rgba(0,0,0,0.8)] md:px-8 md:py-9">
+        <div
+          className="pointer-events-none absolute top-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(226,190,116,0.42), rgba(225,29,72,0.12), transparent 72%)',
           }}
-          className="cursor-pointer"
         />
 
-        {!drawnCard ? (
-          <div className="mt-6 w-full space-y-3 text-center">
-            <p className="font-[var(--font-serif)] text-xl font-semibold text-white">
-              {copy.daily.promptHeadline}
-            </p>
-            <p className="text-xs text-zinc-400">
-              {copy.daily.promptSub(resolvedUser.symbol, resolvedUser.name)}
-            </p>
-            <button
-              id="draw-daily-card-btn"
-              type="button"
-              onClick={handleDrawCard}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-3.5 text-xs font-bold tracking-[0.16em] text-white uppercase shadow-[0_10px_28px_-6px_rgba(139,92,246,0.75)] active:scale-[0.98]"
-            >
-              <Sparkles className="h-4 w-4" />
-              {copy.daily.drawCta}
-            </button>
-          </div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-5 w-full space-y-4"
-          >
-            <div className="text-center">
-              <p className="text-[10px] font-bold tracking-[0.16em] text-[#D4AF37] uppercase">
-                {copy.suits[drawnCard.suit]} • {copy.elements[drawnCard.element]} •{' '}
-                {dailyRecord?.reversed
-                  ? copy.story.reversedTag
-                  : copy.story.uprightTag}
-              </p>
-              <h2 className="mt-1 font-[var(--font-serif)] text-2xl font-bold text-white">
-                {drawnCard.name}
-              </h2>
-              <p className="mt-1 text-xs font-semibold text-[#C4B5FD]">
-                {drawnCard.archetype} • {drawnCard.astrology}
-              </p>
-              <p className="mt-1 text-[11px] text-zinc-400">
-                {drawnCard.keywords.join(' · ')}
-              </p>
-            </div>
+        <div className="relative z-10 flex flex-col items-center">
+          <TarotCardVisual
+            card={rawDrawnCard}
+            isFlipped={isRevealed && Boolean(rawDrawnCard)}
+            reversed={dailyRecord?.reversed}
+            size="lg"
+            highlightHex={guide.accent_hex}
+            locale={locale}
+            onClick={() => {
+              if (!rawDrawnCard) {
+                handleDrawCard()
+              } else {
+                setIsRevealed((r) => !r)
+              }
+            }}
+            className="cursor-pointer"
+          />
 
-            <div className="rounded-2xl border border-white/10 bg-[#09090B]/75 p-4">
-              <div className="mb-2.5 flex items-center gap-2.5">
-                <CharacterPortrait
-                  character={guide}
-                  variant="avatar"
-                  className="h-9 w-9 rounded-full border border-white/15"
-                />
-                <div>
-                  <p
-                    className="font-[var(--font-display)] text-xs font-bold uppercase"
-                    style={{ color: guide.accent_hex }}
-                  >
-                    {guide.name}
-                  </p>
-                  <p className="text-[10px] text-zinc-400">{guide.title}</p>
-                </div>
-              </div>
-              <p className="font-[var(--font-serif)] text-[17px] leading-snug italic text-zinc-100">
-                “{drawnCard.story_dialogue}”
+          {!drawnCard ? (
+            <div className="mt-6 w-full max-w-[420px] space-y-3 text-center">
+              <p className="font-[var(--font-serif)] text-xl font-semibold text-[#F7F2E8] md:text-2xl">
+                {copy.daily.promptHeadline}
               </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-zinc-300">
-                {dailyRecord?.reversed
-                  ? drawnCard.reversed_love
-                  : drawnCard.upright_love}
+              <p className="text-xs text-[#B8B0A4]">
+                {copy.daily.promptSub(resolvedUser.symbol, resolvedUser.name)}
               </p>
-            </div>
-
-            {synergy && (
-              <div
-                className="rounded-2xl border px-4 py-3"
-                style={{
-                  borderColor: `${synergy.accent}45`,
-                  backgroundColor: `${synergy.accent}14`,
-                }}
-              >
-                <p className="text-[10px] font-bold tracking-[0.14em] text-white uppercase">
-                  {synergy.label}
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                  {synergy.explanation}
-                </p>
-              </div>
-            )}
-
-            <div className="space-y-2 rounded-2xl border border-[#D4AF37]/25 bg-[#09090B]/75 p-4">
-              <p className="text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
-                {copy.daily.wikiBoxTitle}
-              </p>
-              <div className="space-y-2 text-xs leading-relaxed">
-                <div>
-                  <span className="font-semibold text-[#C4B5FD]">
-                    {copy.story.symbolismLabel}:{' '}
-                  </span>
-                  <span className="text-zinc-300">{drawnCard.symbolism}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-[#FDE68A]">
-                    {copy.story.adviceLabel}:{' '}
-                  </span>
-                  <span className="text-zinc-200">{drawnCard.advice}</span>
-                </div>
-                <div>
-                  <span className="font-semibold text-emerald-300">
-                    {copy.story.timingLabel}:{' '}
-                  </span>
-                  <span className="text-zinc-300">{drawnCard.timing}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex gap-2.5 pt-1">
               <button
-                id="share-daily-card-btn"
-                type="button"
-                onClick={handleCopyDaily}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 py-3 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#8B5CF6]/30"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4" />
-                    {copy.daily.copiedCta}
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4" />
-                    {copy.daily.shareCta}
-                  </>
-                )}
-              </button>
-              <button
-                id="redraw-daily-card-btn"
+                id="draw-daily-card-btn"
                 type="button"
                 onClick={handleDrawCard}
-                className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-[#09090B] px-4 py-3 text-xs font-semibold text-zinc-300 hover:text-white"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-xs font-bold tracking-[0.16em] text-[#08070B] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-colors hover:bg-white active:scale-[0.98]"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
-                {copy.daily.redrawCta}
+                <Sparkles className="h-4 w-4 text-[#B4822C]" />
+                {copy.daily.drawCta}
               </button>
             </div>
-          </motion.div>
-        )}
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-6 w-full space-y-5"
+            >
+              <div className="text-center">
+                <p className="text-[10px] font-bold tracking-[0.16em] text-[#E2BE74] uppercase">
+                  {copy.suits[drawnCard.suit]} • {copy.elements[drawnCard.element]} •{' '}
+                  {dailyRecord?.reversed
+                    ? copy.story.reversedTag
+                    : copy.story.uprightTag}
+                </p>
+                <h2 className="mt-1 font-[var(--font-serif)] text-2xl font-bold text-[#F7F2E8] md:text-3xl">
+                  {drawnCard.name}
+                </h2>
+                <p className="mt-1 text-xs font-semibold text-[#F3DCA6]">
+                  {drawnCard.archetype} • {drawnCard.astrology}
+                </p>
+                <p className="mt-1 text-[11px] text-[#7C756C]">
+                  {drawnCard.keywords.join(' · ')}
+                </p>
+              </div>
+
+              {/* Clean Hairline-Divided Editorial Reading Dossier */}
+              <div className="divide-y divide-[#F7F2E8]/[0.08] border-y border-[#F7F2E8]/[0.08]">
+                <div className="py-4">
+                  <div className="mb-2.5 flex items-center gap-2.5">
+                    <CharacterPortrait
+                      character={guide}
+                      variant="avatar"
+                      showAura={false}
+                      className="h-9 w-9 rounded-full border border-[#F7F2E8]/15"
+                    />
+                    <div>
+                      <p
+                        className="font-[var(--font-display)] text-xs font-bold uppercase"
+                        style={{ color: guide.accent_hex }}
+                      >
+                        {guide.name}
+                      </p>
+                      <p className="text-[10px] text-[#7C756C]">{guide.title}</p>
+                    </div>
+                  </div>
+                  <p className="font-[var(--font-serif)] text-[18px] leading-snug italic text-[#F7F2E8]">
+                    “{drawnCard.story_dialogue}”
+                  </p>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#B8B0A4] md:text-sm">
+                    {dailyRecord?.reversed
+                      ? drawnCard.reversed_love
+                      : drawnCard.upright_love}
+                  </p>
+                </div>
+
+                {synergy && (
+                  <div
+                    className="border-l-2 py-4 pl-3.5"
+                    style={{ borderLeftColor: synergy.accent }}
+                  >
+                    <p
+                      className="text-[10px] font-bold tracking-[0.14em] uppercase"
+                      style={{ color: synergy.accent }}
+                    >
+                      {synergy.label}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      {synergy.explanation}
+                    </p>
+                  </div>
+                )}
+
+                <div className="space-y-2 py-4">
+                  <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
+                    {copy.daily.wikiBoxTitle}
+                  </p>
+                  <div className="space-y-2 text-xs leading-relaxed">
+                    <div>
+                      <span className="font-semibold text-[#B8B0A4]">
+                        {copy.story.symbolismLabel}:{' '}
+                      </span>
+                      <span className="text-[#F7F2E8]/90">{drawnCard.symbolism}</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-[#F3DCA6]">
+                        {copy.story.adviceLabel}:{' '}
+                      </span>
+                      <span className="text-[#F7F2E8]">{drawnCard.advice}</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold text-[#5EB7C9]">
+                        {copy.story.timingLabel}:{' '}
+                      </span>
+                      <span className="text-[#F7F2E8]/90">{drawnCard.timing}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-2.5 pt-1">
+                <button
+                  id="share-daily-card-btn"
+                  type="button"
+                  onClick={handleCopyDaily}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] py-3 text-xs font-bold tracking-wider text-[#08070B] uppercase transition-colors hover:bg-white"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4" />
+                      {copy.daily.copiedCta}
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      {copy.daily.shareCta}
+                    </>
+                  )}
+                </button>
+                <button
+                  id="redraw-daily-card-btn"
+                  type="button"
+                  onClick={handleDrawCard}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#F7F2E8]/14 bg-[#08070B] px-4 py-3 text-xs font-semibold text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  {copy.daily.redrawCta}
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </div>
       </div>
     </div>
   )

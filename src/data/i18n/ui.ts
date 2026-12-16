@@ -1,9 +1,14 @@
 import type { CategoryFilter, ElementType, Locale, SpreadSlotKey, TarotSuit } from '../../types'
 
-export const LOCALE_OPTIONS: { id: Locale; short: string; native: string }[] = [
-  { id: 'en', short: 'EN', native: 'English' },
-  { id: 'ja', short: '日本語', native: '日本語' },
-  { id: 'zh-TW', short: '繁中', native: '繁體中文' },
+export const LOCALE_OPTIONS: {
+  id: Locale
+  short: string
+  compact: string
+  native: string
+}[] = [
+  { id: 'en', short: 'EN', compact: 'EN', native: 'English' },
+  { id: 'ja', short: '日本語', compact: '日', native: '日本語' },
+  { id: 'zh-TW', short: '繁中', compact: '繁', native: '繁體中文' },
 ]
 
 export interface UiDictionary {
@@ -27,6 +32,13 @@ export interface UiDictionary {
     enterSpreadCta: string
     spreadsCount: (n: number) => string
     readingsCount: (n: number) => string
+    dailyTeaserEyebrow: string
+    dailyTeaserTitle: string
+    dailyTeaserCta: string
+    consultGuideCta: string
+    topRankedBadge: string
+    changeSignTitle: string
+    changeSignSub: string
     shelves: {
       trendingEyebrow: string
       trendingTitle: string
@@ -206,6 +218,13 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       enterSpreadCta: 'Enter 3-Card Story Spread',
       spreadsCount: (n) => `${n} spreads`,
       readingsCount: (n) => `${n} readings`,
+      dailyTeaserEyebrow: 'Daily Omen Pulse',
+      dailyTeaserTitle: 'Pull your one-card love omen',
+      dailyTeaserCta: 'Draw Now',
+      consultGuideCta: 'Consult Guide',
+      topRankedBadge: 'Top Tonight',
+      changeSignTitle: 'Choose Your Zodiac Sign',
+      changeSignSub: 'Personalizes your element synergy, daily card & lore affinities.',
       shelves: {
         trendingEyebrow: 'Most Pulled Right Now',
         trendingTitle: 'Trending at Midnight',
@@ -393,6 +412,13 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       enterSpreadCta: '3枚引きストーリー鑑定へ',
       spreadsCount: (n) => `${n}件の鑑定`,
       readingsCount: (n) => `${n}件のシナリオ`,
+      dailyTeaserEyebrow: '今日の恋愛オラクル',
+      dailyTeaserTitle: '今日の1枚で恋の空気を視る',
+      dailyTeaserCta: '今すぐ引く',
+      consultGuideCta: 'この占い師に相談',
+      topRankedBadge: '今夜の人気',
+      changeSignTitle: 'あなたの星座を選択',
+      changeSignSub: '相性共鳴・今日の1枚・事典の守護リンクに反映されます。',
       shelves: {
         trendingEyebrow: '今夜もっとも引かれている',
         trendingTitle: '深夜のトレンド鑑定',
@@ -579,6 +605,13 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       enterSpreadCta: '進入三牌故事解讀',
       spreadsCount: (n) => `${n} 組牌陣`,
       readingsCount: (n) => `${n} 個主題`,
+      dailyTeaserEyebrow: '今日愛情靈諭',
+      dailyTeaserTitle: '抽取今日一張戀愛指引牌',
+      dailyTeaserCta: '立即抽牌',
+      consultGuideCta: '預約此導師解牌',
+      topRankedBadge: '今晚熱選',
+      changeSignTitle: '切換你的本命星座',
+      changeSignSub: '即時套用至元素共振、每日一牌與星盤守護連結。',
       shelves: {
         trendingEyebrow: '此刻最多人抽的難題',
         trendingTitle: '午夜熱門牌陣',

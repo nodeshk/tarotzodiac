@@ -28,10 +28,10 @@ export function BottomNav({
   ]
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-5">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-4 md:hidden">
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto flex w-full max-w-[404px] items-center justify-between rounded-full border border-white/10 bg-[#141418]/90 px-1.5 py-2 shadow-[0_14px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+        className="pointer-events-auto flex w-full max-w-[404px] items-center justify-between rounded-full border border-[#F7F2E8]/12 bg-[#121016]/94 px-1.5 py-1.5 shadow-[0_18px_42px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
       >
         {navItems.map((item) => {
           const Icon = item.icon
@@ -44,18 +44,18 @@ export function BottomNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               className={`relative flex flex-1 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-[11px] font-semibold transition-colors ${
-                isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-200'
+                isActive ? 'text-[#F7F2E8]' : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="bottom-nav-pill"
                   transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                  className="absolute inset-0 rounded-full border border-[#8B5CF6]/45 bg-gradient-to-r from-[#8B5CF6]/25 via-[#8B5CF6]/18 to-[#E11D48]/20 shadow-[0_0_20px_-4px_rgba(139,92,246,0.65)]"
+                  className="absolute inset-0 rounded-full border border-[#E2BE74]/35 bg-[#E2BE74]/16"
                 />
               )}
               <span className="relative z-10 flex items-center gap-1 whitespace-nowrap">
-                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#C4B5FD]' : ''}`} />
+                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#E2BE74]' : ''}`} />
                 <span>{item.label}</span>
                 {item.id === 'saved' && savedCount > 0 && (
                   <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D48] px-1 text-[9px] font-bold text-white">

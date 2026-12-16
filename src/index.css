@@ -1,30 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cinzel", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Cinzel", "Noto Serif TC", "Noto Serif JP", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif TC", "Noto Serif JP", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang TC", sans-serif;
 
-  --color-obsidian: #09090b;
-  --color-charcoal: #141418;
-  --color-charcoal-light: #1c1c23;
-  --color-violet-glow: #8b5cf6;
-  --color-crimson-glow: #e11d48;
-  --color-gold-foil: #d4af37;
+  --color-obsidian: #08070b;
+  --color-velvet: #121016;
+  --color-velvet-elevated: #1a1720;
+  --color-ivory: #f7f2e8;
+  --color-gold-foil: #e2be74;
+  --color-crimson-velvet: #e11d48;
+  --color-water-teal: #5eb7c9;
 }
 
 @layer base {
   html,
   body {
-    background-color: #09090b;
-    color: #f4f4f6;
+    background-color: #08070b;
+    color: #f7f2e8;
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Custom utility classes for 3D tarot card flips and webtoon aesthetics */
+/* Custom utility classes for 3D tarot card flips and editorial velvet aesthetics */
 .perspective-1200 {
   perspective: 1200px;
 }
@@ -42,7 +43,7 @@
   transform: rotateY(180deg);
 }
 
-/* Hide scrollbars for sleek horizontal Netflix carousels */
+/* Hide scrollbars for horizontal carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -51,54 +52,85 @@
   scrollbar-width: none;
 }
 
-/* Subtle film grain / velvet atmospheric texture */
-.obsidian-grain {
-  background-image: radial-gradient(
-      ellipse 80% 50% at 50% -10%,
-      rgba(139, 92, 246, 0.14),
+/* Layered candlelight & moonlit velvet atmosphere (zero purple wash) */
+.velvet-atmosphere {
+  background-color: #08070b;
+  background-image:
+    radial-gradient(
+      ellipse 78% 48% at 50% -8%,
+      rgba(226, 190, 116, 0.11),
       transparent 65%
     ),
     radial-gradient(
-      ellipse 60% 40% at 90% 25%,
+      ellipse 55% 42% at 94% 22%,
       rgba(225, 29, 72, 0.08),
       transparent 60%
     ),
     radial-gradient(
-      ellipse 50% 45% at 10% 85%,
-      rgba(212, 175, 55, 0.07),
-      transparent 60%
+      ellipse 52% 45% at 8% 82%,
+      rgba(94, 183, 201, 0.055),
+      transparent 62%
     );
 }
 
-/* Dramatic webtoon vignette for poster cards */
-.poster-vignette {
+/* Tactile dark film grain / parchment fiber overlay */
+.velvet-noise {
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Cinema poster & hero split scrims */
+.poster-scrim {
   background: linear-gradient(
     to top,
-    rgba(9, 9, 11, 0.98) 0%,
-    rgba(9, 9, 11, 0.82) 38%,
-    rgba(9, 9, 11, 0.28) 68%,
-    rgba(9, 9, 11, 0.1) 100%
+    rgba(8, 7, 11, 0.98) 0%,
+    rgba(8, 7, 11, 0.78) 38%,
+    rgba(8, 7, 11, 0.22) 68%,
+    rgba(8, 7, 11, 0.06) 100%
   );
 }
 
-.story-vignette {
+.hero-split-scrim {
+  background: linear-gradient(
+    to right,
+    #121016 0%,
+    rgba(18, 16, 22, 0.72) 26%,
+    rgba(18, 16, 22, 0.16) 58%,
+    rgba(8, 7, 11, 0.12) 100%
+  );
+}
+
+.story-scrim {
   background: linear-gradient(
     to bottom,
-    rgba(9, 9, 11, 0.82) 0%,
-    rgba(9, 9, 11, 0.25) 28%,
-    rgba(9, 9, 11, 0.55) 60%,
-    rgba(9, 9, 11, 0.97) 88%,
-    #09090b 100%
+    rgba(8, 7, 11, 0.86) 0%,
+    rgba(8, 7, 11, 0.22) 28%,
+    rgba(8, 7, 11, 0.56) 60%,
+    rgba(8, 7, 11, 0.97) 88%,
+    #08070b 100%
   );
 }
 
-/* Gold foil shimmer hairline */
-.gold-hairline {
-  border-color: rgba(212, 175, 55, 0.28);
+/* Oversized outlined rank numeral for Netflix-style Top Tonight posters */
+.editorial-rank-num {
+  -webkit-text-stroke: 1.2px rgba(226, 190, 116, 0.55);
+  color: rgba(8, 7, 11, 0.55);
+  text-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
 }
 
-.violet-glow-shadow {
-  box-shadow: 0 0 28px -6px rgba(139, 92, 246, 0.45);
+/* Delicate diagonal champagne shimmer for gilded tarot card stock */
+.gold-foil-sheen {
+  background: linear-gradient(
+    132deg,
+    rgba(226, 190, 116, 0.12) 0%,
+    rgba(226, 190, 116, 0.02) 38%,
+    rgba(247, 242, 232, 0.06) 52%,
+    transparent 74%
+  );
+}
+
+.gold-hairline {
+  border-color: rgba(226, 190, 116, 0.28);
 }
 
 .crimson-glow-shadow {
@@ -106,5 +138,5 @@
 }
 
 .gold-glow-shadow {
-  box-shadow: 0 0 28px -6px rgba(212, 175, 55, 0.38);
+  box-shadow: 0 0 28px -6px rgba(226, 190, 116, 0.36);
 }

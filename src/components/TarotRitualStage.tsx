@@ -146,23 +146,37 @@ export function TarotRitualStage({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center bg-[#09090B]">
-      <div className="obsidian-grain relative flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden">
-        <header className="relative z-20 flex items-center justify-between px-4 pt-4 pb-2">
+    <div className="velvet-atmosphere fixed inset-0 z-50 flex justify-center bg-[#08070B]">
+      {/* Subtle Celestial Wheel Watermark behind stage */}
+      <svg
+        viewBox="0 0 400 400"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] md:h-[580px] md:w-[580px]"
+      >
+        <circle cx="200" cy="200" r="185" fill="none" stroke="#E2BE74" strokeWidth="1" strokeDasharray="4 6" />
+        <circle cx="200" cy="200" r="142" fill="none" stroke="#F7F2E8" strokeWidth="0.8" />
+        <circle cx="200" cy="200" r="95" fill="none" stroke="#E2BE74" strokeWidth="0.8" strokeDasharray="2 4" />
+        <line x1="200" y1="15" x2="200" y2="385" stroke="#E2BE74" strokeWidth="0.6" />
+        <line x1="15" y1="200" x2="385" y2="200" stroke="#E2BE74" strokeWidth="0.6" />
+      </svg>
+
+      <div className="relative z-10 flex h-[100dvh] w-full max-w-[460px] flex-col overflow-hidden md:max-w-[640px]">
+        <header className="relative z-20 flex items-center justify-between px-4 pt-4 pb-2 md:px-6 md:pt-6">
           <div className="flex items-center gap-2.5">
             <CharacterPortrait
               character={character}
               variant="avatar"
-              className="h-9 w-9 rounded-full border border-white/15"
+              showAura={false}
+              className="h-9 w-9 rounded-full border border-[#F7F2E8]/15"
             />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
+              <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
                 {resolvedUser.symbol} {resolvedUser.name}
                 {resolvedPartner
                   ? ` × ${resolvedPartner.symbol} ${resolvedPartner.name}`
                   : ''}
               </p>
-              <p className="max-w-[230px] truncate text-xs font-semibold text-zinc-200">
+              <p className="max-w-[230px] truncate text-xs font-semibold text-[#F7F2E8] md:max-w-[420px]">
                 {resolvedScenario.title}
               </p>
             </div>
@@ -173,14 +187,14 @@ export function TarotRitualStage({
             type="button"
             onClick={onCancel}
             aria-label="Exit reading"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#141418] text-zinc-400 hover:text-white"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E8]/12 bg-[#121016] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
           >
             <X className="h-4 w-4" />
           </button>
         </header>
 
-        <section className="relative z-10 px-4 pt-3">
-          <div className="grid grid-cols-3 gap-2.5">
+        <section className="relative z-10 px-4 pt-3 md:px-6 md:pt-5">
+          <div className="grid grid-cols-3 gap-2.5 md:gap-5">
             {SPREAD_SLOTS.map((slot, idx) => {
               const drawn = drawnCards[idx]
               const isNext = !isComplete && idx === nextSlotIndex
@@ -197,8 +211,8 @@ export function TarotRitualStage({
                       drawn
                         ? ''
                         : isNext
-                          ? 'border border-dashed border-[#8B5CF6]/70 bg-[#8B5CF6]/8 shadow-[0_0_24px_-6px_rgba(139,92,246,0.5)]'
-                          : 'border border-dashed border-white/12 bg-[#141418]/60'
+                          ? 'border border-dashed border-[#E2BE74]/70 bg-[#E2BE74]/[0.06] shadow-[0_0_24px_-6px_rgba(226,190,116,0.42)]'
+                          : 'border border-dashed border-[#F7F2E8]/12 bg-[#121016]/65'
                     }`}
                   >
                     {drawn ? (
@@ -218,10 +232,10 @@ export function TarotRitualStage({
                       </motion.div>
                     ) : (
                       <div className="flex flex-col items-center gap-1 px-2">
-                        <span className="font-[var(--font-display)] text-sm font-semibold text-[#D4AF37]/70">
+                        <span className="font-[var(--font-display)] text-sm font-semibold text-[#E2BE74]/75">
                           {slot.numeral}
                         </span>
-                        <span className="text-[9px] tracking-wider text-zinc-500 uppercase">
+                        <span className="text-[9px] tracking-wider text-[#7C756C] uppercase">
                           {isNext ? copy.ritual.tapFanSlot : copy.ritual.waitingSlot}
                         </span>
                       </div>
@@ -231,13 +245,13 @@ export function TarotRitualStage({
                   <div className="min-h-[30px]">
                     <p
                       className={`text-[10px] font-bold tracking-[0.12em] uppercase ${
-                        drawn || isNext ? 'text-zinc-200' : 'text-zinc-500'
+                        drawn || isNext ? 'text-[#F7F2E8]' : 'text-[#7C756C]'
                       }`}
                     >
                       {copy.slots[slot.key]}
                     </p>
                     {displayCard && isFlipped && (
-                      <p className="mt-0.5 line-clamp-1 text-[10px] text-[#C4B5FD]">
+                      <p className="mt-0.5 line-clamp-1 text-[10px] text-[#F3DCA6]">
                         {displayCard.name}
                       </p>
                     )}
@@ -249,10 +263,10 @@ export function TarotRitualStage({
         </section>
 
         <div className="relative z-10 px-6 pt-3 text-center">
-          <p className="font-[var(--font-serif)] text-xl font-semibold text-white">
+          <p className="font-[var(--font-serif)] text-xl font-semibold text-[#F7F2E8] md:text-2xl">
             {phase === 'shuffling' ? copy.ritual.shufflingHeadline : activePrompt}
           </p>
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-[#B8B0A4]">
             {phase === 'shuffling'
               ? copy.ritual.shufflingSub(
                   character.name,
@@ -350,7 +364,7 @@ export function TarotRitualStage({
                 animate={{ opacity: 1, y: 0 }}
                 className="flex flex-col items-center gap-3 px-6 text-center"
               >
-                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#141418]/90 px-4 py-3 text-xs leading-relaxed text-zinc-300">
+                <div className="max-w-[440px] rounded-2xl border border-[#E2BE74]/28 bg-[#121016]/90 px-5 py-4 font-[var(--font-serif)] text-sm leading-relaxed italic text-[#F7F2E8]/90">
                   “{character.signature_phrase}”
                 </div>
               </motion.div>
@@ -358,14 +372,14 @@ export function TarotRitualStage({
           </AnimatePresence>
         </div>
 
-        <footer className="relative z-20 flex items-center gap-2.5 border-t border-white/8 bg-[#09090B]/92 px-4 pt-3 pb-6 backdrop-blur-xl">
+        <footer className="relative z-20 flex items-center gap-2.5 border-t border-[#F7F2E8]/[0.08] bg-[#08070B]/92 px-4 pt-3 pb-6 backdrop-blur-xl md:px-6">
           {!isComplete ? (
             <>
               <button
                 id="reshuffle-deck-btn"
                 type="button"
                 onClick={handleReshuffle}
-                className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-[#141418] px-4 py-3.5 text-xs font-semibold text-zinc-300 hover:border-white/25 hover:text-white"
+                className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#F7F2E8]/12 bg-[#121016] px-4 py-3.5 text-xs font-semibold text-[#B8B0A4] transition-colors hover:border-[#F7F2E8]/25 hover:text-[#F7F2E8]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 {copy.ritual.reshuffle}
@@ -375,9 +389,9 @@ export function TarotRitualStage({
                 type="button"
                 disabled={phase !== 'fan'}
                 onClick={handleQuickDraw}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/20 px-4 py-3.5 text-xs font-bold tracking-wider text-[#EDE9FE] uppercase transition-colors hover:bg-[#8B5CF6]/30 disabled:opacity-40"
+                className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#E2BE74]/45 bg-[#E2BE74]/12 px-4 py-3.5 text-xs font-bold tracking-wider text-[#F3DCA6] uppercase transition-colors hover:bg-[#E2BE74]/22 disabled:opacity-40"
               >
-                <Sparkles className="h-4 w-4 text-[#D4AF37]" />
+                <Sparkles className="h-4 w-4 text-[#E2BE74]" />
                 {copy.ritual.letFateDraw(3 - drawnCards.length)}
               </button>
             </>
@@ -388,7 +402,7 @@ export function TarotRitualStage({
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               onClick={() => onComplete(drawnCards)}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-4 text-sm font-bold tracking-wider text-white uppercase shadow-[0_12px_32px_-6px_rgba(139,92,246,0.8)] active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-4 text-sm font-bold tracking-wider text-[#08070B] uppercase shadow-[0_12px_32px_-8px_rgba(226,190,116,0.4)] transition-colors hover:bg-white active:scale-[0.98]"
             >
               <span>{copy.ritual.enterStoryCta}</span>
               <ArrowRight className="h-4 w-4" />

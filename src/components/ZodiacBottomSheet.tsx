@@ -25,10 +25,10 @@ interface ZodiacBottomSheetProps {
 }
 
 const ELEMENT_DOT: Record<ElementType, string> = {
-  Fire: '#E11D48',
-  Water: '#8B5CF6',
-  Air: '#94A3B8',
-  Earth: '#D4AF37',
+  Fire: '#F0445E',
+  Water: '#5EB7C9',
+  Air: '#CBD5E1',
+  Earth: '#E2BE74',
 }
 
 export function ZodiacBottomSheet({
@@ -63,7 +63,7 @@ export function ZodiacBottomSheet({
     <AnimatePresence>
       {scenario && resolvedScenario && character && (
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center"
+          className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={copy.sheet.yourSign}
@@ -74,7 +74,7 @@ export function ZodiacBottomSheet({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/75 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/80 backdrop-blur-sm"
           />
 
           <motion.div
@@ -82,28 +82,30 @@ export function ZodiacBottomSheet({
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-white/12 bg-[#141418] shadow-[0_-18px_60px_rgba(0,0,0,0.9)]"
+            className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[520px] md:rounded-[28px] md:border"
           >
             <div className="flex items-center justify-between px-5 pt-3 pb-2">
               <div className="w-8" />
-              <div className="h-1 w-10 rounded-full bg-white/20" />
+              <div className="h-1 w-10 rounded-full bg-[#F7F2E8]/20 md:hidden" />
               <button
                 id="close-zodiac-sheet"
                 type="button"
                 onClick={onClose}
                 aria-label="Close sheet"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/8 text-zinc-400 transition-colors hover:bg-white/15 hover:text-white"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:bg-[#F7F2E8]/15 hover:text-[#F7F2E8]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-5 pb-6">
-              <div className="flex items-center gap-3.5 rounded-2xl border border-white/8 bg-[#09090B]/70 p-3">
+              {/* Scenario Lead Summary (flat editorial strip with bottom hairline) */}
+              <div className="flex items-center gap-3.5 border-b border-[#F7F2E8]/[0.08] pb-4">
                 <CharacterPortrait
                   character={character}
                   variant="avatar"
-                  className="h-16 w-14 shrink-0 rounded-xl border border-white/12"
+                  showAura={false}
+                  className="h-16 w-14 shrink-0 rounded-xl border border-[#F7F2E8]/12"
                 />
                 <div className="min-w-0 flex-1">
                   <span
@@ -115,18 +117,19 @@ export function ZodiacBottomSheet({
                   >
                     {character.full_title}
                   </span>
-                  <h2 className="mt-1 font-[var(--font-serif)] text-lg leading-snug font-semibold text-white">
+                  <h2 className="mt-1 font-[var(--font-serif)] text-lg leading-snug font-semibold text-[#F7F2E8]">
                     {resolvedScenario.title}
                   </h2>
                 </div>
               </div>
 
+              {/* Your Sign Selector */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] text-zinc-200 uppercase">
+                  <label className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] text-[#F7F2E8] uppercase">
                     {copy.sheet.yourSign}
                   </label>
-                  <span className="text-[11px] font-medium text-[#D4AF37]">
+                  <span className="text-[11px] font-medium text-[#E2BE74]">
                     {userSign.symbol} {userSign.name} • {copy.elements[userSign.element]}
                   </span>
                 </div>
@@ -143,15 +146,15 @@ export function ZodiacBottomSheet({
                         onClick={() => setUserSignId(sign.id)}
                         className={`flex flex-col items-center justify-center rounded-xl border px-1.5 py-2.5 transition-all ${
                           selected
-                            ? 'border-[#8B5CF6] bg-[#8B5CF6]/20 text-white shadow-[0_0_18px_-4px_rgba(139,92,246,0.75)]'
-                            : 'border-white/8 bg-[#09090B]/60 text-zinc-400 hover:border-white/20 hover:text-zinc-200'
+                            ? 'border-[#E2BE74] bg-[#E2BE74]/14 text-[#F7F2E8] shadow-[0_0_18px_-6px_rgba(226,190,116,0.55)]'
+                            : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/65 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                         }`}
                       >
                         <span className="text-lg leading-none">{sign.symbol}</span>
                         <span className="mt-1 text-[11px] font-semibold">
                           {sign.name}
                         </span>
-                        <span className="mt-0.5 flex items-center gap-1 text-[9px] text-zinc-400">
+                        <span className="mt-0.5 flex items-center gap-1 text-[9px] text-[#7C756C]">
                           <span
                             className="h-1.5 w-1.5 rounded-full"
                             style={{ backgroundColor: ELEMENT_DOT[sign.element] }}
@@ -163,29 +166,34 @@ export function ZodiacBottomSheet({
                   })}
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-white/8 bg-[#09090B]/60 px-3.5 py-3">
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="text-[11px] font-bold text-[#FDE68A]">
-                      {userSign.archetype}
-                    </span>
-                    <span className="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/12 px-2 py-0.5 text-[9px] font-semibold text-[#FDE68A]">
-                      {copy.sheet.tarotRulerPrefix} {tarotRulerName}
-                    </span>
+                {/* Single Hairline-Divided Archetype & Blindspot Dossier */}
+                <div className="divide-y divide-[#F7F2E8]/[0.08] rounded-xl border border-[#F7F2E8]/[0.08] bg-[#08070B]/60 px-3.5">
+                  <div className="space-y-1 py-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-bold text-[#F3DCA6]">
+                        {userSign.archetype}
+                      </span>
+                      <span className="rounded-full border border-[#E2BE74]/30 bg-[#E2BE74]/12 px-2 py-0.5 text-[9px] font-semibold text-[#F3DCA6]">
+                        {copy.sheet.tarotRulerPrefix} {tarotRulerName}
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-[#B8B0A4]">
+                      {userSign.ruling_planet} • {userSign.house}
+                    </p>
                   </div>
-                  <p className="text-[10px] text-zinc-400">
-                    {userSign.ruling_planet} • {userSign.house}
-                  </p>
-                  <div className="border-t border-white/8 pt-2">
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
+
+                  <div className="py-2.5">
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
                       {copy.sheet.blindspotTitle(userSign.name)}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                    <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
                       {userSign.emotional_blindspot}
                     </p>
                   </div>
                 </div>
               </div>
 
+              {/* Optional Partner Sign Picker */}
               <div className="space-y-2.5">
                 <button
                   id="toggle-partner-sign"
@@ -200,17 +208,17 @@ export function ZodiacBottomSheet({
                   }}
                   className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-colors ${
                     showPartnerPicker
-                      ? 'border-[#E11D48]/45 bg-[#E11D48]/10 text-white'
-                      : 'border-white/10 bg-[#09090B]/50 text-zinc-300 hover:border-white/20'
+                      ? 'border-[#F43F5E]/45 bg-[#F43F5E]/10 text-[#F7F2E8]'
+                      : 'border-[#F7F2E8]/10 bg-[#08070B]/55 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                   }`}
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold">
-                    <HeartHandshake className="h-4 w-4 text-[#FB7185]" />
+                    <HeartHandshake className="h-4 w-4 text-[#F43F5E]" />
                     {partnerSign
                       ? copy.sheet.theirSignLabel(partnerSign.symbol, partnerSign.name)
                       : copy.sheet.addPartner}
                   </span>
-                  <span className="text-[11px] font-semibold text-zinc-400">
+                  <span className="text-[11px] font-semibold text-[#7C756C]">
                     {showPartnerPicker ? copy.sheet.clearBtn : copy.sheet.addBtn}
                   </span>
                 </button>
@@ -237,8 +245,8 @@ export function ZodiacBottomSheet({
                               }
                               className={`flex flex-col items-center justify-center rounded-xl border px-1.5 py-2 transition-all ${
                                 selected
-                                  ? 'border-[#E11D48] bg-[#E11D48]/20 text-white shadow-[0_0_16px_-4px_rgba(225,29,72,0.7)]'
-                                  : 'border-white/8 bg-[#09090B]/60 text-zinc-400 hover:border-white/20'
+                                  ? 'border-[#F43F5E] bg-[#F43F5E]/18 text-[#F7F2E8] shadow-[0_0_16px_-4px_rgba(244,63,94,0.65)]'
+                                  : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/65 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                               }`}
                             >
                               <span className="text-base leading-none">
@@ -253,19 +261,19 @@ export function ZodiacBottomSheet({
                       </div>
 
                       {chemistry && (
-                        <div className="mt-2.5 rounded-xl border border-[#E11D48]/30 bg-[#E11D48]/10 px-3.5 py-2.5">
+                        <div className="mt-2.5 border-t border-[#F43F5E]/25 bg-[#F43F5E]/[0.07] px-3.5 py-3 rounded-xl">
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
                               {chemistry.title}
                             </p>
                             <span
                               id="partner-aspect-badge"
-                              className="rounded-full border border-[#E11D48]/40 bg-[#09090B]/60 px-2 py-0.5 text-[9px] font-semibold text-[#FDA4AF]"
+                              className="rounded-full border border-[#F43F5E]/40 bg-[#08070B]/65 px-2 py-0.5 text-[9px] font-semibold text-[#FDA4AF]"
                             >
                               {chemistry.aspectLabel}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-zinc-200">
+                          <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
                             {chemistry.summary}
                           </p>
                         </div>
@@ -276,14 +284,14 @@ export function ZodiacBottomSheet({
               </div>
             </div>
 
-            <div className="border-t border-white/8 bg-[#141418]/95 px-5 pt-3 pb-6">
+            <div className="border-t border-[#F7F2E8]/[0.08] bg-[#121016]/95 px-5 pt-3 pb-6">
               <button
                 id="confirm-zodiac-start-draw"
                 type="button"
                 onClick={() => onConfirm(userSignId, partnerSignId)}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-3.5 text-sm font-bold tracking-wider text-white uppercase shadow-[0_10px_30px_-6px_rgba(139,92,246,0.75)] transition-transform active:scale-[0.98]"
+                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-sm font-bold tracking-wider text-[#08070B] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-all hover:bg-white active:scale-[0.98]"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-[#B4822C]" />
                 {copy.sheet.startDrawCta}
               </button>
             </div>

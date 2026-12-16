@@ -160,38 +160,50 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-center bg-[#09090B]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#08070B]"
       role="dialog"
       aria-modal="true"
       aria-label="Visual Novel Tarot Story Reader"
     >
-      <div className="relative flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden bg-[#09090B] shadow-2xl">
+      {/* Fullscreen ambient desktop backdrop */}
+      <div className="pointer-events-none absolute inset-0 hidden md:block">
+        <CharacterPortrait
+          character={character}
+          variant="story"
+          showAura={false}
+          className="h-full w-full scale-110 opacity-20 blur-2xl"
+        />
+        <div className="absolute inset-0 bg-[#08070B]/70" />
+      </div>
+
+      {/* Centered Cinema Story Frame */}
+      <div className="relative flex h-[100dvh] w-full max-w-[460px] flex-col overflow-hidden bg-[#08070B] shadow-[0_24px_80px_rgba(0,0,0,0.95)] md:my-4 md:h-[calc(100dvh-2rem)] md:rounded-[28px] md:border md:border-[#F7F2E8]/12">
         <div className="pointer-events-none absolute inset-0">
           <CharacterPortrait
             character={character}
             variant="story"
             showAura={false}
-            className="h-full w-full scale-105 opacity-35 blur-[1px]"
+            className="h-full w-full scale-105 opacity-32 blur-[1px]"
           />
-          <div className="story-vignette absolute inset-0" />
+          <div className="story-scrim absolute inset-0" />
           <div
             className="absolute inset-0"
             style={{
-              background: `radial-gradient(circle at 50% 30%, ${character.accent_hex}26, transparent 62%)`,
+              background: `radial-gradient(circle at 50% 30%, ${character.accent_hex}22, transparent 62%)`,
             }}
           />
         </div>
 
-        {/* Instagram-Story Segmented Progress Bars */}
-        <div className="relative z-30 flex gap-1.5 px-3 pt-3">
+        {/* Top Segmented Story Progress Bars */}
+        <div className="relative z-30 flex shrink-0 gap-1.5 px-3 pt-3">
           {slides.map((s, idx) => (
             <div
               key={s.id}
-              className="h-1 flex-1 overflow-hidden rounded-full bg-white/18"
+              className="h-1 flex-1 overflow-hidden rounded-full bg-[#F7F2E8]/18"
             >
               <motion.div
                 className="h-full rounded-full"
-                style={{ backgroundColor: character.accent_hex }}
+                style={{ backgroundColor: '#E2BE74' }}
                 initial={false}
                 animate={{
                   width: idx <= slideIndex ? '100%' : '0%',
@@ -204,24 +216,25 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
         </div>
 
         {/* Top Story Header */}
-        <header className="relative z-30 flex items-center justify-between px-4 pt-3 pb-2">
+        <header className="relative z-30 flex shrink-0 items-center justify-between px-4 pt-3 pb-2">
           <div className="flex items-center gap-2.5">
             <CharacterPortrait
               character={character}
               variant="avatar"
-              className="h-10 w-10 rounded-full border border-white/20"
+              showAura={false}
+              className="h-10 w-10 rounded-full border border-[#F7F2E8]/20"
             />
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-[var(--font-display)] text-xs font-bold tracking-wider text-white">
+                <span className="font-[var(--font-display)] text-xs font-bold tracking-wider text-[#F7F2E8]">
                   {character.name}
                 </span>
-                <span className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#D4AF37]">
+                <span className="rounded bg-[#F7F2E8]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#E2BE74]">
                   {userSign.symbol} {userSign.name}
                   {partnerSign ? ` × ${partnerSign.symbol}` : ''}
                 </span>
               </div>
-              <p className="text-[10px] tracking-[0.14em] text-zinc-400 uppercase">
+              <p className="text-[10px] tracking-[0.14em] text-[#B8B0A4] uppercase">
                 {copy.story.slideOf(slideIndex + 1, slides.length)}
               </p>
             </div>
@@ -235,13 +248,13 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
               onClose()
             }}
             aria-label="Close story reader"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-zinc-200 backdrop-blur-md hover:bg-white/15"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E8]/15 bg-black/55 text-[#F7F2E8] backdrop-blur-md transition-colors hover:bg-[#F7F2E8]/15"
           >
             <X className="h-4 w-4" />
           </button>
         </header>
 
-        {/* Main Tap-to-Advance Stage */}
+        {/* Scrollable Middle Tap-to-Advance Stage */}
         <div
           id="story-tap-stage"
           onClick={(e) => {
@@ -253,7 +266,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
               goNext()
             }
           }}
-          className="no-scrollbar relative z-20 flex flex-1 cursor-pointer flex-col justify-between overflow-y-auto px-4 pt-2 pb-4"
+          className="no-scrollbar relative z-20 flex min-h-0 flex-1 cursor-pointer flex-col justify-between overflow-y-auto px-4 pt-2 pb-4"
         >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -270,8 +283,8 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                 <span
                   className="rounded-full border px-3 py-1 text-[10px] font-bold tracking-[0.16em] uppercase backdrop-blur-md"
                   style={{
-                    borderColor: `${character.accent_hex}55`,
-                    backgroundColor: 'rgba(9, 9, 11, 0.72)',
+                    borderColor: `${character.accent_hex}50`,
+                    backgroundColor: 'rgba(8, 7, 11, 0.76)',
                     color: character.accent_hex,
                   }}
                 >
@@ -283,9 +296,9 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                     <CharacterPortrait
                       character={character}
                       variant="poster"
-                      className="h-[210px] w-[158px] rounded-2xl border border-white/15"
+                      className="h-[210px] w-[158px] rounded-2xl border border-[#F7F2E8]/15"
                     />
-                    <h2 className="mt-4 max-w-[340px] font-[var(--font-serif)] text-[24px] leading-[1.18] font-bold text-white">
+                    <h2 className="mt-4 max-w-[340px] font-[var(--font-serif)] text-[24px] leading-[1.18] font-bold text-[#F7F2E8]">
                       {currentSlide.headline}
                     </h2>
                   </div>
@@ -309,7 +322,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                         locale={locale}
                       />
                     </div>
-                    <p className="mt-2 text-[10px] tracking-[0.12em] text-zinc-400 uppercase">
+                    <p className="mt-2 text-[10px] tracking-[0.12em] text-[#B8B0A4] uppercase">
                       {copy.story.tapCardFlip} •{' '}
                       {currentSlide.drawnCard.card.keywords.join(' · ')}
                     </p>
@@ -320,7 +333,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                         style={{
                           borderColor: `${currentSlide.synergy.accent}55`,
                           backgroundColor: `${currentSlide.synergy.accent}1A`,
-                          color: '#F4F4F6',
+                          color: '#F7F2E8',
                         }}
                       >
                         <Sparkles
@@ -347,23 +360,25 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                             highlightHex={character.accent_hex}
                             locale={locale}
                           />
-                          <span className="mt-1.5 text-[9px] font-semibold tracking-wider text-zinc-400 uppercase">
+                          <span className="mt-1.5 text-[9px] font-semibold tracking-wider text-[#B8B0A4] uppercase">
                             {copy.slotShort[d.slot]}
                           </span>
                         </div>
                       ))}
                     </div>
 
-                    <h2 className="mt-3.5 max-w-[350px] font-[var(--font-serif)] text-[22px] leading-[1.2] font-bold text-white">
+                    <h2 className="mt-3.5 max-w-[350px] font-[var(--font-serif)] text-[22px] leading-[1.2] font-bold text-[#F7F2E8]">
                       {currentSlide.headline}
                     </h2>
                   </div>
                 )}
               </div>
 
-              {/* LOWER VISUAL NOVEL DIALOGUE BOX */}
-              <div className="space-y-2.5">
-                <div className="relative rounded-3xl border border-white/12 bg-[#141418]/92 p-4 shadow-[0_14px_40px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+              {/* LOWER EDITORIAL VISUAL NOVEL DIALOGUE PLAQUE (hairline sections, zero nested card clutter) */}
+              <div className="space-y-3">
+                <div className="relative overflow-hidden rounded-3xl border border-[#F7F2E8]/12 bg-[#121016]/92 p-4 shadow-[0_14px_40px_rgba(0,0,0,0.88)] backdrop-blur-xl">
+                  <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E2BE74]/55 to-transparent" />
+
                   <div className="mb-2 flex items-center justify-between">
                     <span
                       className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] uppercase"
@@ -372,7 +387,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       {character.full_title}
                     </span>
                     {currentSlide.drawnCard && (
-                      <span className="text-[10px] font-semibold text-[#D4AF37]">
+                      <span className="text-[10px] font-semibold text-[#E2BE74]">
                         {copy.story.cardElementBadge(
                           copy.elements[currentSlide.drawnCard.card.element],
                         )}
@@ -382,11 +397,11 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
                   {currentSlide.subInsight && currentSlide.kind === 'card' && (
                     <div className="mb-1.5 space-y-0.5">
-                      <p className="text-[11px] font-semibold text-zinc-400">
+                      <p className="text-[11px] font-semibold text-[#B8B0A4]">
                         {copy.story.positionPrefix} {currentSlide.subInsight}
                       </p>
                       {currentSlide.drawnCard && (
-                        <p className="text-[10px] font-medium text-[#FDE68A]/85">
+                        <p className="text-[10px] font-medium text-[#F3DCA6]">
                           {currentSlide.drawnCard.card.archetype} •{' '}
                           {currentSlide.drawnCard.card.astrology}
                         </p>
@@ -394,13 +409,13 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                     </div>
                   )}
 
-                  <p className="font-[var(--font-serif)] text-[17px] leading-[1.48] font-medium text-zinc-100">
+                  <p className="font-[var(--font-serif)] text-[17px] leading-[1.48] font-medium text-[#F7F2E8]">
                     {currentSlide.speakerDialogue}
                   </p>
 
                   {currentSlide.synergy && (
-                    <div className="mt-3 rounded-2xl border border-white/8 bg-[#09090B]/70 px-3 py-2.5">
-                      <p className="text-[11px] leading-relaxed text-zinc-300">
+                    <div className="mt-3 border-t border-[#F7F2E8]/10 pt-2.5">
+                      <p className="text-[11px] leading-relaxed text-[#B8B0A4]">
                         {currentSlide.synergy.explanation}
                       </p>
                     </div>
@@ -408,17 +423,17 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
                   {currentSlide.kind === 'card' && currentSlide.drawnCard && (
                     <div
-                      className="mt-2.5"
+                      className="mt-3 border-t border-[#F7F2E8]/10 pt-2.5"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button
                         id="toggle-card-lore-btn"
                         type="button"
                         onClick={() => setLoreExpanded((prev) => !prev)}
-                        className="flex w-full items-center justify-between rounded-xl border border-[#D4AF37]/25 bg-[#09090B]/60 px-3 py-2 text-[11px] font-semibold text-[#FDE68A] transition-colors hover:border-[#D4AF37]/45"
+                        className="flex w-full items-center justify-between py-1 text-[11px] font-semibold text-[#F3DCA6] transition-colors hover:text-[#E2BE74]"
                       >
                         <span className="flex items-center gap-1.5">
-                          <BookOpen className="h-3.5 w-3.5 text-[#D4AF37]" />
+                          <BookOpen className="h-3.5 w-3.5 text-[#E2BE74]" />
                           {loreExpanded
                             ? copy.story.loreToggleClose
                             : copy.story.loreToggleOpen}
@@ -438,28 +453,28 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                             exit={{ opacity: 0, height: 0 }}
                             className="overflow-hidden"
                           >
-                            <div className="mt-2 space-y-2 rounded-2xl border border-white/10 bg-[#09090B]/85 p-3 text-[11px] leading-relaxed">
+                            <div className="mt-2 space-y-2 border-l-2 border-[#E2BE74]/40 pl-3 text-[11px] leading-relaxed">
                               <div>
-                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
                                   {copy.story.symbolismLabel}
                                 </p>
-                                <p className="mt-0.5 text-zinc-300">
+                                <p className="mt-0.5 text-[#F7F2E8]/90">
                                   {currentSlide.drawnCard.card.symbolism}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#FDE68A] uppercase">
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
                                   {copy.story.adviceLabel}
                                 </p>
-                                <p className="mt-0.5 text-zinc-200">
+                                <p className="mt-0.5 text-[#F7F2E8]">
                                   {currentSlide.drawnCard.card.advice}
                                 </p>
                               </div>
                               <div>
-                                <p className="text-[9px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
+                                <p className="text-[9px] font-bold tracking-[0.14em] text-[#5EB7C9] uppercase">
                                   {copy.story.timingLabel}
                                 </p>
-                                <p className="mt-0.5 text-zinc-300">
+                                <p className="mt-0.5 text-[#F7F2E8]/90">
                                   {currentSlide.drawnCard.card.timing}
                                 </p>
                               </div>
@@ -471,22 +486,22 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                   )}
 
                   {currentSlide.blindspotNote && (
-                    <div className="mt-3 rounded-2xl border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-3 py-2.5">
-                      <p className="text-[11px] leading-relaxed text-[#DDD6FE]">
+                    <div className="mt-3 border-t border-[#E2BE74]/22 pt-2.5">
+                      <p className="text-[11px] leading-relaxed text-[#F3DCA6]">
                         {currentSlide.blindspotNote}
                       </p>
                     </div>
                   )}
 
                   {currentSlide.subInsight && currentSlide.kind !== 'card' && (
-                    <p className="mt-2.5 border-t border-white/8 pt-2.5 text-xs italic text-zinc-400">
+                    <p className="mt-2.5 border-t border-[#F7F2E8]/10 pt-2.5 text-xs italic text-[#B8B0A4]">
                       {currentSlide.subInsight}
                     </p>
                   )}
                 </div>
 
                 {/* Final Slide Actions + Anonymous Self-Reasoning Feedback */}
-                {isLast ? (
+                {isLast && (
                   <div
                     className="space-y-2.5 pt-1"
                     onClick={(e) => e.stopPropagation()}
@@ -500,7 +515,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       id="share-card-result-btn"
                       type="button"
                       onClick={handleShareCopy}
-                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#E11D48] px-5 py-3.5 text-xs font-bold tracking-[0.14em] text-white uppercase shadow-[0_12px_30px_-6px_rgba(139,92,246,0.75)] active:scale-[0.98]"
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-xs font-bold tracking-[0.14em] text-[#08070B] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-colors hover:bg-white active:scale-[0.98]"
                     >
                       {copied ? (
                         <>
@@ -516,12 +531,12 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                     </button>
 
                     {/* Optional Anonymous Signal Box feeding the Daily Self-Reasoning Loop */}
-                    <div className="rounded-2xl border border-white/10 bg-[#141418]/90 p-3">
+                    <div className="rounded-2xl border border-[#F7F2E8]/10 bg-[#121016]/90 p-3">
                       <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-semibold text-zinc-200">
+                        <p className="text-[11px] font-semibold text-[#F7F2E8]">
                           {copy.story.feedbackTitle}
                         </p>
-                        <span className="text-[9px] text-zinc-500">
+                        <span className="text-[9px] text-[#7C756C]">
                           {copy.story.feedbackSubtitle}
                         </span>
                       </div>
@@ -543,8 +558,8 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                               onClick={() => handleSelectFeedback(ratingKey)}
                               className={`flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-all ${
                                 active
-                                  ? 'border-[#8B5CF6] bg-[#8B5CF6]/25 text-white'
-                                  : 'border-white/10 bg-[#09090B]/70 text-zinc-300 hover:border-white/25'
+                                  ? 'border-[#E2BE74] bg-[#E2BE74]/18 text-[#F7F2E8]'
+                                  : 'border-[#F7F2E8]/10 bg-[#08070B]/70 text-[#B8B0A4] hover:border-[#F7F2E8]/25'
                               }`}
                             >
                               <span>{emoji}</span>
@@ -555,7 +570,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       </div>
 
                       {feedbackSent && (
-                        <div className="mt-2.5 space-y-2 border-t border-white/8 pt-2">
+                        <div className="mt-2.5 space-y-2 border-t border-[#F7F2E8]/[0.08] pt-2">
                           <input
                             id="feedback-note-input"
                             type="text"
@@ -575,7 +590,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                               }
                             }}
                             placeholder={copy.story.feedbackNotePlaceholder}
-                            className="w-full rounded-xl border border-white/10 bg-[#09090B] px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:border-[#8B5CF6]/60 focus:outline-none"
+                            className="w-full rounded-xl border border-[#F7F2E8]/10 bg-[#08070B] px-3 py-2 text-xs text-[#F7F2E8] placeholder:text-[#7C756C] focus:border-[#E2BE74]/60 focus:outline-none"
                           />
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[10px] text-emerald-400">
@@ -587,7 +602,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                                 href={githubSignalUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D4AF37]/35 bg-[#D4AF37]/12 px-2.5 py-1 text-[10px] font-semibold text-[#FDE68A] hover:bg-[#D4AF37]/20"
+                                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#E2BE74]/35 bg-[#E2BE74]/12 px-2.5 py-1 text-[10px] font-semibold text-[#F3DCA6] hover:bg-[#E2BE74]/20"
                               >
                                 <span>{copy.story.feedbackSendGithub}</span>
                                 <ExternalLink className="h-3 w-3" />
@@ -605,8 +620,9 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                         onClick={() => {
                           setDirection(-1)
                           setSlideIndex(0)
+                          setLoreExpanded(false)
                         }}
-                        className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-[#141418] py-3 text-xs font-semibold text-zinc-300 hover:text-white"
+                        className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-[#F7F2E8]/12 bg-[#121016] py-3 text-xs font-semibold text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                       >
                         <RotateCcw className="h-3.5 w-3.5" />
                         {copy.story.replayCta}
@@ -615,50 +631,53 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                         id="finish-story-btn"
                         type="button"
                         onClick={onClose}
-                        className="flex flex-1 items-center justify-center rounded-2xl border border-[#D4AF37]/35 bg-[#D4AF37]/12 py-3 text-xs font-semibold text-[#FDE68A] hover:bg-[#D4AF37]/20"
+                        className="flex flex-1 items-center justify-center rounded-2xl border border-[#E2BE74]/35 bg-[#E2BE74]/12 py-3 text-xs font-semibold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/22"
                       >
                         {copy.story.backToDiscoverCta}
                       </button>
                     </div>
-                  </div>
-                ) : (
-                  <div className="flex items-center justify-between px-1 pt-0.5">
-                    <button
-                      id="story-prev-btn"
-                      type="button"
-                      disabled={isFirst}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        goPrev()
-                      }}
-                      className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white disabled:opacity-25"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                      {copy.story.backBtn}
-                    </button>
-
-                    <span className="text-[10px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
-                      {copy.story.tapRightHint}
-                    </span>
-
-                    <button
-                      id="story-next-btn"
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        goNext()
-                      }}
-                      className="flex items-center gap-1 rounded-full border border-white/12 bg-white/8 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
-                    >
-                      {copy.story.nextBtn}
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
                   </div>
                 )}
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
+
+        {/* Pinned Bottom Slide Navigation Footer (always visible inside viewport even when Lore drawer expands) */}
+        {!isLast && (
+          <footer className="relative z-30 flex shrink-0 items-center justify-between border-t border-[#F7F2E8]/[0.08] bg-[#08070B]/92 px-4 py-3 backdrop-blur-xl">
+            <button
+              id="story-prev-btn"
+              type="button"
+              disabled={isFirst}
+              onClick={(e) => {
+                e.stopPropagation()
+                goPrev()
+              }}
+              className="flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-[#B8B0A4] transition-colors hover:text-[#F7F2E8] disabled:opacity-25"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              {copy.story.backBtn}
+            </button>
+
+            <span className="text-[10px] font-semibold tracking-[0.14em] text-[#7C756C] uppercase">
+              {copy.story.tapRightHint}
+            </span>
+
+            <button
+              id="story-next-btn"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation()
+                goNext()
+              }}
+              className="flex items-center gap-1 rounded-full bg-[#F7F2E8] px-3.5 py-1.5 text-xs font-bold text-[#08070B] transition-colors hover:bg-white"
+            >
+              {copy.story.nextBtn}
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </footer>
+        )}
       </div>
     </div>
   )

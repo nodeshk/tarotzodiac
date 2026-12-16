@@ -8,14 +8,14 @@
     "speaking_tone": "Velvet-sharp, razor-perceptive, unapologetically direct yet deeply hypnotic.",
     "signature_phrase": "Silence is never empty. It is simply the loudest thing they were too afraid to send.",
     "accent_color": "violet",
-    "accent_hex": "#8B5CF6",
-    "badge_bg": "rgba(139, 92, 246, 0.16)",
+    "accent_hex": "#D4D8E4",
+    "badge_bg": "rgba(212, 216, 228, 0.14)",
     "portrait_image": "./images/characters/vespera.jpg",
     "portrait_svg_theme": {
-      "primaryColor": "#8B5CF6",
+      "primaryColor": "#D4D8E4",
       "secondaryColor": "#E11D48",
       "hairColor": "#14121D",
-      "eyeColor": "#C4B5FD",
+      "eyeColor": "#E2E8F0",
       "motif": "moon-veil"
     },
     "voice_openers": [
@@ -71,8 +71,8 @@
     "speaking_tone": "Composed, strategic, fiercely observant — like a midnight tactician of destiny.",
     "signature_phrase": "Chemistry is easy. Timing and elemental alignment decide who stays when the high fades.",
     "accent_color": "gold",
-    "accent_hex": "#D4AF37",
-    "badge_bg": "rgba(212, 175, 55, 0.16)",
+    "accent_hex": "#E2BE74",
+    "badge_bg": "rgba(226, 190, 116, 0.16)",
     "portrait_image": "./images/characters/kael.jpg",
     "portrait_svg_theme": {
       "primaryColor": "#D4AF37",
@@ -134,8 +134,8 @@
     "speaking_tone": "Intimate, poetic, fiercely empathetic — speaks like someone who can feel your pulse through the screen.",
     "signature_phrase": "Even when two people stop speaking, the thread between them still trembles at 2 a.m.",
     "accent_color": "crimson",
-    "accent_hex": "#E11D48",
-    "badge_bg": "rgba(225, 29, 72, 0.16)",
+    "accent_hex": "#F43F5E",
+    "badge_bg": "rgba(244, 63, 94, 0.16)",
     "portrait_image": "./images/characters/sora.jpg",
     "portrait_svg_theme": {
       "primaryColor": "#E11D48",

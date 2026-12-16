@@ -45,10 +45,10 @@ const SUIT_FILTERS: SuitFilter[] = [
 ]
 
 const ELEMENT_COLOR: Record<ElementType, string> = {
-  Fire: '#E11D48',
-  Water: '#8B5CF6',
-  Air: '#94A3B8',
-  Earth: '#D4AF37',
+  Fire: '#F0445E',
+  Water: '#5EB7C9',
+  Air: '#CBD5E1',
+  Earth: '#E2BE74',
 }
 
 export function WikiView({ locale, userSign }: WikiViewProps) {
@@ -110,21 +110,23 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
     : []
 
   return (
-    <div className="space-y-4 px-4 pt-5 pb-28">
+    <div className="space-y-5 px-4 pt-5 pb-28 md:px-6 md:pt-8 md:pb-16">
       {/* Header */}
       <header className="space-y-1">
-        <p className="text-[10px] font-bold tracking-[0.2em] text-[#D4AF37] uppercase">
+        <p className="text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase">
           {copy.wiki.eyebrow}
         </p>
-        <h1 className="font-[var(--font-display)] text-2xl font-bold text-white">
+        <h1 className="font-[var(--font-display)] text-2xl font-bold text-[#F7F2E8] md:text-3xl">
           {copy.wiki.title}
         </h1>
-        <p className="text-xs leading-relaxed text-zinc-400">{copy.wiki.subtitle}</p>
+        <p className="max-w-[680px] text-xs leading-relaxed text-[#B8B0A4] md:text-sm">
+          {copy.wiki.subtitle}
+        </p>
       </header>
 
       {/* Segmented Sub-Tabs: 78 Tarot Arcana vs 12 Zodiac Signs */}
       <div
-        className="grid grid-cols-2 gap-1.5 rounded-2xl border border-white/10 bg-[#141418] p-1"
+        className="grid max-w-[440px] grid-cols-2 gap-1.5 rounded-2xl border border-[#F7F2E8]/10 bg-[#121016] p-1"
         role="tablist"
         aria-label="Wiki section tabs"
       >
@@ -134,13 +136,17 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'tarot'}
           onClick={() => setSubTab('tarot')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
             subTab === 'tarot'
-              ? 'bg-gradient-to-r from-[#8B5CF6]/30 to-[#E11D48]/25 text-white ring-1 ring-[#8B5CF6]/55'
-              : 'text-zinc-400 hover:text-zinc-200'
+              ? 'bg-[#F7F2E8] text-[#08070B]'
+              : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
           }`}
         >
-          <BookOpen className="h-3.5 w-3.5 text-[#D4AF37]" />
+          <BookOpen
+            className={`h-3.5 w-3.5 ${
+              subTab === 'tarot' ? 'text-[#B4822C]' : 'text-[#E2BE74]'
+            }`}
+          />
           <span>{copy.wiki.tarotTab}</span>
         </button>
 
@@ -150,36 +156,40 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'zodiac'}
           onClick={() => setSubTab('zodiac')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-all ${
+          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
             subTab === 'zodiac'
-              ? 'bg-gradient-to-r from-[#8B5CF6]/30 to-[#E11D48]/25 text-white ring-1 ring-[#8B5CF6]/55'
-              : 'text-zinc-400 hover:text-zinc-200'
+              ? 'bg-[#F7F2E8] text-[#08070B]'
+              : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
           }`}
         >
-          <Stars className="h-3.5 w-3.5 text-[#C4B5FD]" />
+          <Stars
+            className={`h-3.5 w-3.5 ${
+              subTab === 'zodiac' ? 'text-[#B4822C]' : 'text-[#E2BE74]'
+            }`}
+          />
           <span>{copy.wiki.zodiacTab}</span>
         </button>
       </div>
 
       {subTab === 'tarot' ? (
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           {/* Search Input */}
-          <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <div className="relative max-w-[520px]">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7C756C]" />
             <input
               id="wiki-tarot-search"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={copy.wiki.searchPlaceholder}
-              className="w-full rounded-2xl border border-white/10 bg-[#141418] py-2.5 pr-9 pl-10 text-xs text-white placeholder:text-zinc-500 focus:border-[#8B5CF6]/60 focus:outline-none"
+              className="w-full rounded-2xl border border-[#F7F2E8]/10 bg-[#121016] py-2.5 pr-9 pl-10 text-xs text-[#F7F2E8] placeholder:text-[#7C756C] focus:border-[#E2BE74]/60 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 hover:text-white"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#B8B0A4] hover:text-[#F7F2E8]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -199,26 +209,26 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                   onClick={() => setSuitFilter(suit)}
                   className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all ${
                     active
-                      ? 'border-[#D4AF37]/60 bg-[#D4AF37]/18 text-[#FDE68A]'
-                      : 'border-white/10 bg-[#141418] text-zinc-400 hover:text-zinc-200'
+                      ? 'border-[#E2BE74]/65 bg-[#E2BE74]/16 text-[#F3DCA6]'
+                      : 'border-[#F7F2E8]/10 bg-[#121016] text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                   }`}
                 >
                   {label}
                 </button>
               )
             })}
-            <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-zinc-500">
+            <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-[#7C756C]">
               {copy.wiki.cardsCount(filteredCards.length)}
             </span>
           </div>
 
-          {/* Card List */}
+          {/* Collector's Card Gallery Grid */}
           {filteredCards.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/12 bg-[#141418]/70 px-5 py-10 text-center text-xs text-zinc-400">
+            <div className="rounded-2xl border border-dashed border-[#F7F2E8]/12 bg-[#121016]/70 px-5 py-10 text-center text-xs text-[#B8B0A4]">
               {copy.wiki.emptySearch}
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
               {filteredCards.map((rawCard) => {
                 const card = resolveTarotCard(rawCard, locale)
                 const elColor = ELEMENT_COLOR[rawCard.element]
@@ -228,48 +238,33 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     id={`wiki-card-${rawCard.id}`}
                     type="button"
                     onClick={() => openTarotCard(rawCard.id)}
-                    className="flex w-full items-center gap-3 rounded-2xl border border-white/8 bg-[#141418] p-3 text-left transition-all hover:border-white/20 active:scale-[0.99]"
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#E2BE74]/40"
                   >
-                    <div
-                      className="flex h-12 w-10 shrink-0 flex-col items-center justify-center rounded-xl border bg-[#09090B]"
-                      style={{ borderColor: `${elColor}55` }}
-                    >
-                      <span className="font-[var(--font-display)] text-[11px] font-bold text-[#D4AF37]">
-                        {rawCard.roman}
-                      </span>
-                      <span
-                        className="mt-0.5 h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: elColor }}
-                      />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h2 className="truncate font-[var(--font-serif)] text-[17px] font-semibold text-white">
-                          {card.name}
-                        </h2>
-                        <span
-                          className="shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
-                          style={{
-                            backgroundColor: `${elColor}1F`,
-                            color: elColor,
-                          }}
-                        >
-                          {copy.elements[rawCard.element]}
+                    <div>
+                      <div className="flex items-center justify-between border-b border-[#F7F2E8]/[0.07] pb-2">
+                        <span className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] text-[#E2BE74]">
+                          {rawCard.roman}
+                        </span>
+                        <span className="flex items-center gap-1 text-[9px] font-semibold tracking-wider text-[#B8B0A4] uppercase">
+                          <span
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{ backgroundColor: elColor }}
+                          />
+                          {copy.suits[rawCard.suit]}
                         </span>
                       </div>
 
-                      <p className="mt-0.5 truncate text-[11px] font-medium text-[#C4B5FD]">
+                      <h2 className="mt-2.5 font-[var(--font-serif)] text-[16px] leading-snug font-bold text-[#F7F2E8] md:text-[17px]">
+                        {card.name}
+                      </h2>
+                      <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-[#F3DCA6]">
                         {card.archetype}
                       </p>
-
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-zinc-400">
-                        <span className="rounded bg-white/6 px-1.5 py-0.5 text-[#FDE68A]/90">
-                          {card.astrology}
-                        </span>
-                        <span>• {copy.suits[rawCard.suit]}</span>
-                      </div>
                     </div>
+
+                    <p className="mt-3 truncate border-t border-[#F7F2E8]/[0.06] pt-2 text-[10px] text-[#7C756C]">
+                      {card.astrology}
+                    </p>
                   </button>
                 )
               })}
@@ -277,8 +272,8 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           )}
         </div>
       ) : (
-        /* 12 Zodiac Signs Grid */
-        <div className="grid grid-cols-2 gap-3">
+        /* 12 Zodiac Signs Celestial Medallion Grid */
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
           {ZODIAC_SIGNS.map((rawSign) => {
             const sign = resolveZodiac(rawSign, locale)
             const elColor = ELEMENT_COLOR[rawSign.element]
@@ -290,21 +285,29 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                 id={`wiki-sign-${rawSign.id}`}
                 type="button"
                 onClick={() => openZodiacSign(rawSign.id)}
-                className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-all hover:border-white/25 active:scale-[0.98] ${
+                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#E2BE74]/40 ${
                   isUserSign
-                    ? 'border-[#8B5CF6]/55 bg-[#141418] shadow-[0_0_22px_-8px_rgba(139,92,246,0.55)]'
-                    : 'border-white/10 bg-[#141418]'
+                    ? 'border-[#E2BE74]/60 bg-[#17131D] shadow-[0_0_24px_-8px_rgba(226,190,116,0.45)]'
+                    : 'border-[#F7F2E8]/[0.09] bg-[#121016]'
                 }`}
               >
-                <div>
+                {/* Background Zodiac Glyph Watermark */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-2 -bottom-3 text-[72px] leading-none text-[#F7F2E8] opacity-[0.05] select-none"
+                >
+                  {rawSign.symbol}
+                </span>
+
+                <div className="relative z-10">
                   <div className="flex items-start justify-between">
-                    <span className="text-2xl leading-none text-white">
+                    <span className="text-2xl leading-none text-[#F7F2E8]">
                       {rawSign.symbol}
                     </span>
                     <span
                       className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
                       style={{
-                        backgroundColor: `${elColor}22`,
+                        backgroundColor: `${elColor}1D`,
                         color: elColor,
                       }}
                     >
@@ -312,16 +315,16 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     </span>
                   </div>
 
-                  <h2 className="mt-2.5 font-[var(--font-display)] text-sm font-bold text-white">
+                  <h2 className="mt-2.5 font-[var(--font-display)] text-sm font-bold text-[#F7F2E8]">
                     {sign.name}
                   </h2>
-                  <p className="text-[10px] text-zinc-400">{sign.dates}</p>
-                  <p className="mt-1.5 line-clamp-1 text-[11px] font-semibold text-[#C4B5FD]">
+                  <p className="text-[10px] text-[#B8B0A4]">{sign.dates}</p>
+                  <p className="mt-1.5 line-clamp-1 text-[11px] font-semibold text-[#E2BE74]">
                     {sign.archetype}
                   </p>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between border-t border-white/8 pt-2 text-[10px] text-zinc-400">
+                <div className="relative z-10 mt-3 flex items-center justify-between border-t border-[#F7F2E8]/[0.08] pt-2 text-[10px] text-[#7C756C]">
                   <span>{sign.ruling_planet}</span>
                   <span>{copy.modalities[rawSign.modality]}</span>
                 </div>
@@ -331,11 +334,11 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
         </div>
       )}
 
-      {/* TAROT CARD WIKI DETAIL SHEET */}
+      {/* TAROT CARD WIKI DETAIL SHEET (Editorial hairline dossier) */}
       <AnimatePresence>
         {activeRawCard && activeCard && (
           <div
-            className="fixed inset-0 z-50 flex items-end justify-center"
+            className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activeCard.name}
@@ -345,7 +348,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedCardId(null)}
-              className="absolute inset-0 bg-black/78 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             />
 
             <motion.div
@@ -353,17 +356,17 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-white/12 bg-[#141418] shadow-[0_-18px_60px_rgba(0,0,0,0.92)]"
+              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">
                 <div className="w-8" />
-                <div className="h-1 w-10 rounded-full bg-white/20" />
+                <div className="h-1 w-10 rounded-full bg-[#F7F2E8]/20 md:hidden" />
                 <button
                   id="close-wiki-card-sheet"
                   type="button"
                   onClick={() => setSelectedCardId(null)}
                   aria-label="Close card detail"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/8 text-zinc-400 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -386,9 +389,9 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     id="wiki-toggle-reversed"
                     type="button"
                     onClick={() => setPreviewReversed((r) => !r)}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#09090B] px-3.5 py-1.5 text-[11px] font-semibold text-zinc-200 hover:border-[#8B5CF6]/55"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#E2BE74]/35 bg-[#08070B] px-3.5 py-1.5 text-[11px] font-semibold text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/65"
                   >
-                    <RefreshCw className="h-3 w-3 text-[#C4B5FD]" />
+                    <RefreshCw className="h-3 w-3 text-[#E2BE74]" />
                     <span>
                       {previewReversed
                         ? copy.wiki.reversedBtn
@@ -396,130 +399,133 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     </span>
                   </button>
 
-                  <h2 className="mt-3 font-[var(--font-serif)] text-2xl font-bold text-white">
+                  <h2 className="mt-3 font-[var(--font-serif)] text-2xl font-bold text-[#F7F2E8]">
                     {activeCard.name}
                   </h2>
-                  <p className="text-xs font-semibold text-[#C4B5FD]">
+                  <p className="text-xs font-semibold text-[#F3DCA6]">
                     {activeCard.archetype}
                   </p>
-                  <p className="mt-1 text-[11px] text-zinc-400">
+                  <p className="mt-1 text-[11px] text-[#7C756C]">
                     {activeCard.keywords.join(' · ')}
                   </p>
                 </div>
 
-                {/* Astrology & Zodiac Affinity Pills */}
-                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#09090B]/75 p-3.5 space-y-2.5">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
-                      {copy.wiki.astrologyLabel}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-white">
-                      {activeCard.astrology} · {copy.suits[activeRawCard.suit]} ·{' '}
-                      {copy.elements[activeRawCard.element]}
-                    </p>
-                  </div>
+                {/* Hairline-Divided Editorial Card Lore Sections */}
+                <div className="divide-y divide-[#F7F2E8]/[0.08] border-t border-[#F7F2E8]/[0.08]">
+                  {/* Astrology & Zodiac Affinity Pills */}
+                  <div className="space-y-2.5 py-4">
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
+                        {copy.wiki.astrologyLabel}
+                      </p>
+                      <p className="mt-1 text-xs font-semibold text-[#F7F2E8]">
+                        {activeCard.astrology} · {copy.suits[activeRawCard.suit]} ·{' '}
+                        {copy.elements[activeRawCard.element]}
+                      </p>
+                    </div>
 
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                      {copy.wiki.zodiacAffinityLabel}
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {activeRawCard.zodiac_affinity.map((signId) => {
-                        const rawZ = getZodiacById(signId)
-                        if (!rawZ) return null
-                        const z = resolveZodiac(rawZ, locale)
-                        return (
-                          <button
-                            key={signId}
-                            id={`wiki-affinity-sign-${signId}`}
-                            type="button"
-                            onClick={() => openZodiacSign(signId)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 px-3 py-1 text-[11px] font-semibold text-[#EDE9FE] hover:bg-[#8B5CF6]/28"
-                          >
-                            <span>{rawZ.symbol}</span>
-                            <span>{z.name}</span>
-                          </button>
-                        )
-                      })}
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                        {copy.wiki.zodiacAffinityLabel}
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {activeRawCard.zodiac_affinity.map((signId) => {
+                          const rawZ = getZodiacById(signId)
+                          if (!rawZ) return null
+                          const z = resolveZodiac(rawZ, locale)
+                          return (
+                            <button
+                              key={signId}
+                              id={`wiki-affinity-sign-${signId}`}
+                              type="button"
+                              onClick={() => openZodiacSign(signId)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#E2BE74]/40 bg-[#E2BE74]/12 px-3 py-1 text-[11px] font-semibold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
+                            >
+                              <span>{rawZ.symbol}</span>
+                              <span>{z.name}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Iconography & Symbolism */}
-                <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
-                    <Eye className="h-3.5 w-3.5" />
-                    {copy.wiki.symbolismLabel}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
-                    {activeCard.symbolism}
-                  </p>
-                </div>
-
-                {/* Upright & Reversed Love Meanings */}
-                <div className="space-y-2.5">
-                  <div
-                    className={`rounded-2xl border p-3.5 ${
-                      !previewReversed
-                        ? 'border-[#8B5CF6]/55 bg-[#8B5CF6]/12'
-                        : 'border-white/10 bg-[#09090B]/65'
-                    }`}
-                  >
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#DDD6FE] uppercase">
-                      {copy.wiki.uprightLabel}
+                  {/* Iconography & Symbolism */}
+                  <div className="py-4">
+                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
+                      <Eye className="h-3.5 w-3.5 text-[#E2BE74]" />
+                      {copy.wiki.symbolismLabel}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                      {activeCard.upright_love}
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      {activeCard.symbolism}
                     </p>
                   </div>
 
-                  <div
-                    className={`rounded-2xl border p-3.5 ${
-                      previewReversed
-                        ? 'border-[#E11D48]/55 bg-[#E11D48]/12'
-                        : 'border-white/10 bg-[#09090B]/65'
-                    }`}
-                  >
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
-                      {copy.wiki.reversedLabel}
+                  {/* Upright & Reversed Love Meanings */}
+                  <div className="space-y-3 py-4">
+                    <div
+                      className={`border-l-2 pl-3 ${
+                        !previewReversed
+                          ? 'border-[#E2BE74]'
+                          : 'border-[#F7F2E8]/15 opacity-75'
+                      }`}
+                    >
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
+                        {copy.wiki.uprightLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeCard.upright_love}
+                      </p>
+                    </div>
+
+                    <div
+                      className={`border-l-2 pl-3 ${
+                        previewReversed
+                          ? 'border-[#F43F5E]'
+                          : 'border-[#F7F2E8]/15 opacity-75'
+                      }`}
+                    >
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
+                        {copy.wiki.reversedLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeCard.reversed_love}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Oracle Advice & Timing */}
+                  <div className="space-y-3 py-4">
+                    <div>
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
+                        <Sparkles className="h-3.5 w-3.5 text-[#E2BE74]" />
+                        {copy.wiki.adviceLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeCard.advice}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#5EB7C9] uppercase">
+                        <Clock className="h-3.5 w-3.5" />
+                        {copy.wiki.timingLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeCard.timing}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Guide Story Whisper */}
+                  <div className="pt-4">
+                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                      {copy.wiki.dialogueLabel}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                      {activeCard.reversed_love}
+                    <p className="mt-1.5 font-[var(--font-serif)] text-[17px] leading-snug italic text-[#F7F2E8]">
+                      “{activeCard.story_dialogue}”
                     </p>
                   </div>
-                </div>
-
-                {/* Oracle Advice & Timing */}
-                <div className="grid grid-cols-1 gap-2.5">
-                  <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#FDE68A] uppercase">
-                      <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
-                      {copy.wiki.adviceLabel}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
-                      {activeCard.advice}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
-                      <Clock className="h-3.5 w-3.5" />
-                      {copy.wiki.timingLabel}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
-                      {activeCard.timing}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Guide Story Whisper */}
-                <div className="rounded-2xl border border-white/8 bg-[#09090B]/55 p-3.5">
-                  <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                    {copy.wiki.dialogueLabel}
-                  </p>
-                  <p className="mt-1.5 font-[var(--font-serif)] text-[17px] leading-snug italic text-zinc-100">
-                    “{activeCard.story_dialogue}”
-                  </p>
                 </div>
               </div>
             </motion.div>
@@ -527,11 +533,11 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
         )}
       </AnimatePresence>
 
-      {/* ZODIAC SIGN DOSSIER SHEET */}
+      {/* ZODIAC SIGN DOSSIER SHEET (Editorial hairline dossier) */}
       <AnimatePresence>
         {activeRawSign && activeSign && (
           <div
-            className="fixed inset-0 z-50 flex items-end justify-center"
+            className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={activeSign.name}
@@ -541,7 +547,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedSignId(null)}
-              className="absolute inset-0 bg-black/78 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             />
 
             <motion.div
@@ -549,41 +555,41 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-white/12 bg-[#141418] shadow-[0_-18px_60px_rgba(0,0,0,0.92)]"
+              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">
                 <div className="w-8" />
-                <div className="h-1 w-10 rounded-full bg-white/20" />
+                <div className="h-1 w-10 rounded-full bg-[#F7F2E8]/20 md:hidden" />
                 <button
                   id="close-wiki-sign-sheet"
                   type="button"
                   onClick={() => setSelectedSignId(null)}
                   aria-label="Close sign dossier"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/8 text-zinc-400 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="no-scrollbar flex-1 space-y-3.5 overflow-y-auto px-5 pb-8">
+              <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-8">
                 {/* Sign Header */}
-                <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#09090B]/75 p-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/15 text-3xl text-white">
+                <div className="flex items-center gap-3.5 pb-1">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#E2BE74]/40 bg-[#E2BE74]/12 text-3xl text-[#F7F2E8]">
                     {activeRawSign.symbol}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-[var(--font-display)] text-xl font-bold text-white">
+                      <h2 className="font-[var(--font-display)] text-xl font-bold text-[#F7F2E8]">
                         {activeSign.name}
                       </h2>
-                      <span className="text-[11px] font-medium text-[#D4AF37]">
+                      <span className="text-[11px] font-medium text-[#E2BE74]">
                         {activeSign.dates}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs font-semibold text-[#C4B5FD]">
+                    <p className="mt-0.5 text-xs font-semibold text-[#F3DCA6]">
                       {activeSign.archetype}
                     </p>
-                    <p className="mt-1 text-[11px] text-zinc-400">
+                    <p className="mt-1 text-[11px] text-[#B8B0A4]">
                       {copy.elements[activeRawSign.element]} ·{' '}
                       {copy.modalities[activeRawSign.modality]} ·{' '}
                       {copy.wiki.rulingPlanetLabel}: {activeSign.ruling_planet} ·{' '}
@@ -592,184 +598,187 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                   </div>
                 </div>
 
-                {/* House & Canonical Tarot Ruler */}
-                <div className="rounded-2xl border border-[#D4AF37]/25 bg-[#09090B]/75 p-3.5 space-y-2.5">
-                  <div>
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#D4AF37] uppercase">
-                      <Compass className="h-3.5 w-3.5" />
-                      {copy.wiki.houseLabel} #{activeRawSign.house_number}
-                    </p>
-                    <p className="mt-1 text-xs font-medium text-zinc-200">
-                      {activeSign.house}
-                    </p>
+                {/* Hairline-Divided Zodiac Dossier Sections */}
+                <div className="divide-y divide-[#F7F2E8]/[0.08] border-t border-[#F7F2E8]/[0.08]">
+                  {/* House & Canonical Tarot Ruler */}
+                  <div className="space-y-3 py-4">
+                    <div>
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
+                        <Compass className="h-3.5 w-3.5" />
+                        {copy.wiki.houseLabel} #{activeRawSign.house_number}
+                      </p>
+                      <p className="mt-1 text-xs font-medium text-[#F7F2E8]/90">
+                        {activeSign.house}
+                      </p>
+                    </div>
+
+                    {activeSignRulerCard && (
+                      <div>
+                        <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                          {copy.wiki.tarotRulerLabel}
+                        </p>
+                        <button
+                          id={`wiki-sign-ruler-${activeSignRulerCard.id}`}
+                          type="button"
+                          onClick={() => openTarotCard(activeSignRulerCard.id)}
+                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#E2BE74]/45 bg-[#E2BE74]/14 px-3 py-1.5 text-xs font-bold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
+                        >
+                          <Sparkles className="h-3.5 w-3.5 text-[#E2BE74]" />
+                          <span>
+                            {resolveTarotCard(activeSignRulerCard, locale).name}
+                          </span>
+                        </button>
+                      </div>
+                    )}
+
+                    {activeSignDecanCards.length > 1 && (
+                      <div>
+                        <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                          {copy.wiki.decanCardsLabel}
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {activeSignDecanCards
+                            .filter((c) => c.id !== activeRawSign.tarot_card_id)
+                            .map((c) => {
+                              const locC = resolveTarotCard(c, locale)
+                              return (
+                                <button
+                                  key={c.id}
+                                  type="button"
+                                  onClick={() => openTarotCard(c.id)}
+                                  className="rounded-lg border border-[#F7F2E8]/10 bg-[#08070B]/70 px-2.5 py-1 text-[11px] font-medium text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45"
+                                >
+                                  {locC.name}
+                                </button>
+                              )
+                            })}
+                        </div>
+                      </div>
+                    )}
                   </div>
 
-                  {activeSignRulerCard && (
+                  {/* Attachment, Love Language & Magnetism */}
+                  <div className="space-y-3 py-4">
                     <div>
-                      <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                        {copy.wiki.tarotRulerLabel}
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
+                        <Heart className="h-3.5 w-3.5 text-[#F43F5E]" />
+                        {copy.wiki.attachmentLabel}
                       </p>
-                      <button
-                        id={`wiki-sign-ruler-${activeSignRulerCard.id}`}
-                        type="button"
-                        onClick={() => openTarotCard(activeSignRulerCard.id)}
-                        className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/45 bg-[#D4AF37]/15 px-3 py-1.5 text-xs font-bold text-[#FDE68A] hover:bg-[#D4AF37]/25"
-                      >
-                        <Sparkles className="h-3.5 w-3.5" />
-                        <span>
-                          {resolveTarotCard(activeSignRulerCard, locale).name}
-                        </span>
-                      </button>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeSign.attachment_tendency}
+                      </p>
                     </div>
-                  )}
 
-                  {activeSignDecanCards.length > 1 && (
                     <div>
-                      <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                        {copy.wiki.decanCardsLabel}
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
+                        {copy.wiki.loveLanguageLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeSign.love_language}
+                      </p>
+                    </div>
+
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
+                        {copy.wiki.magneticTraitLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                        {activeSign.magnetic_trait}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Blindspot & Shadow */}
+                  <div className="space-y-3 py-4">
+                    <div className="border-l-2 border-[#E2BE74]/60 pl-3">
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
+                        {copy.wiki.blindspotLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                        {activeSign.emotional_blindspot}
+                      </p>
+                    </div>
+                    <div className="border-l-2 border-[#F7F2E8]/20 pl-3">
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
+                        {copy.wiki.loveShadowLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#B8B0A4]">
+                        {activeSign.love_shadow}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Red Flag vs Green Flag */}
+                  <div className="space-y-3 py-4">
+                    <div className="border-l-2 border-[#F43F5E] pl-3">
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
+                        <AlertTriangle className="h-3.5 w-3.5" />
+                        {copy.wiki.redFlagLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                        {activeSign.red_flag_trigger}
+                      </p>
+                    </div>
+
+                    <div className="border-l-2 border-emerald-400 pl-3">
+                      <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        {copy.wiki.greenFlagLabel}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                        {activeSign.green_flag_key}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Best & Karmic Matches */}
+                  <div className="space-y-3 pt-4">
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                        {copy.wiki.bestMatchesLabel}
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {activeSignDecanCards
-                          .filter((c) => c.id !== activeRawSign.tarot_card_id)
-                          .map((c) => {
-                            const locC = resolveTarotCard(c, locale)
-                            return (
-                              <button
-                                key={c.id}
-                                type="button"
-                                onClick={() => openTarotCard(c.id)}
-                                className="rounded-lg border border-white/10 bg-[#141418] px-2.5 py-1 text-[11px] font-medium text-zinc-200 hover:border-[#8B5CF6]/50 hover:text-white"
-                              >
-                                {locC.name}
-                              </button>
-                            )
-                          })}
+                        {activeRawSign.best_matches.map((matchId) => {
+                          const m = getZodiacById(matchId)
+                          if (!m) return null
+                          const locM = resolveZodiac(m, locale)
+                          return (
+                            <button
+                              key={matchId}
+                              type="button"
+                              onClick={() => openZodiacSign(matchId)}
+                              className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/22"
+                            >
+                              <span>{m.symbol}</span>
+                              <span>{locM.name}</span>
+                            </button>
+                          )
+                        })}
                       </div>
                     </div>
-                  )}
-                </div>
 
-                {/* Attachment, Love Language & Magnetism */}
-                <div className="space-y-2.5">
-                  <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#C4B5FD] uppercase">
-                      <Heart className="h-3.5 w-3.5 text-[#FB7185]" />
-                      {copy.wiki.attachmentLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                      {activeSign.attachment_tendency}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDE68A] uppercase">
-                      {copy.wiki.loveLanguageLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                      {activeSign.love_language}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5">
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                      {copy.wiki.magneticTraitLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-200">
-                      {activeSign.magnetic_trait}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Blindspot & Shadow */}
-                <div className="rounded-2xl border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 p-3.5 space-y-2">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-[#DDD6FE] uppercase">
-                      {copy.wiki.blindspotLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-100">
-                      {activeSign.emotional_blindspot}
-                    </p>
-                  </div>
-                  <div className="border-t border-white/10 pt-2">
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                      {copy.wiki.loveShadowLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
-                      {activeSign.love_shadow}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Red Flag vs Green Flag */}
-                <div className="grid grid-cols-1 gap-2.5">
-                  <div className="rounded-2xl border border-[#E11D48]/35 bg-[#E11D48]/10 p-3.5">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                      {copy.wiki.redFlagLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-100">
-                      {activeSign.red_flag_trigger}
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-3.5">
-                    <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      {copy.wiki.greenFlagLabel}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-100">
-                      {activeSign.green_flag_key}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Best & Karmic Matches */}
-                <div className="rounded-2xl border border-white/10 bg-[#09090B]/70 p-3.5 space-y-2.5">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                      {copy.wiki.bestMatchesLabel}
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {activeRawSign.best_matches.map((matchId) => {
-                        const m = getZodiacById(matchId)
-                        if (!m) return null
-                        const locM = resolveZodiac(m, locale)
-                        return (
-                          <button
-                            key={matchId}
-                            type="button"
-                            onClick={() => openZodiacSign(matchId)}
-                            className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 hover:bg-emerald-500/22"
-                          >
-                            <span>{m.symbol}</span>
-                            <span>{locM.name}</span>
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.14em] text-zinc-400 uppercase">
-                      {copy.wiki.karmicMatchesLabel}
-                    </p>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {activeRawSign.karmic_matches.map((matchId) => {
-                        const m = getZodiacById(matchId)
-                        if (!m) return null
-                        const locM = resolveZodiac(m, locale)
-                        return (
-                          <button
-                            key={matchId}
-                            type="button"
-                            onClick={() => openZodiacSign(matchId)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#E11D48]/35 bg-[#E11D48]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FDA4AF] hover:bg-[#E11D48]/22"
-                          >
-                            <span>{m.symbol}</span>
-                            <span>{locM.name}</span>
-                          </button>
-                        )
-                      })}
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.14em] text-[#7C756C] uppercase">
+                        {copy.wiki.karmicMatchesLabel}
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {activeRawSign.karmic_matches.map((matchId) => {
+                          const m = getZodiacById(matchId)
+                          if (!m) return null
+                          const locM = resolveZodiac(m, locale)
+                          return (
+                            <button
+                              key={matchId}
+                              type="button"
+                              onClick={() => openZodiacSign(matchId)}
+                              className="inline-flex items-center gap-1 rounded-full border border-[#F43F5E]/35 bg-[#F43F5E]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FDA4AF] transition-colors hover:bg-[#F43F5E]/22"
+                            >
+                              <span>{m.symbol}</span>
+                              <span>{locM.name}</span>
+                            </button>
+                          )
+                        })}
+                      </div>
                     </div>
                   </div>
                 </div>

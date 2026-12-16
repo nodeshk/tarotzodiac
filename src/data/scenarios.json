@@ -12,7 +12,7 @@
     "is_featured": true,
     "shelf_tag": "trending",
     "hook_question": "Did they truly move on, or are they rehearsing a text they haven't dared to send?",
-    "poster_accent": "#8B5CF6",
+    "poster_accent": "#D4D8E4",
     "slot_prompts": {
       "you": "The lingering aura you still project into their memory",
       "their_hidden_emotion": "What hits them the second the room goes quiet",
@@ -55,7 +55,7 @@
     "intensity": 5,
     "shelf_tag": "trending",
     "hook_question": "Are they slowly falling for you, or just keeping you warm until it's convenient?",
-    "poster_accent": "#D4AF37",
+    "poster_accent": "#E2BE74",
     "slot_prompts": {
       "you": "The unspoken expectation shaping how you show up",
       "their_hidden_emotion": "What they truly want from you behind the casual act",
@@ -98,7 +98,7 @@
     "intensity": 4,
     "shelf_tag": "trending",
     "hook_question": "Is their sudden distance a lack of feelings — or panic because it felt too real?",
-    "poster_accent": "#E11D48",
+    "poster_accent": "#F43F5E",
     "slot_prompts": {
       "you": "How your energy unintentionally triggers their walls",
       "their_hidden_emotion": "The exact fear flashing through them after intimacy",
@@ -141,7 +141,7 @@
     "intensity": 4,
     "shelf_tag": "secret",
     "hook_question": "Is the tension in your head, or are they holding back a confession?",
-    "poster_accent": "#E11D48",
+    "poster_accent": "#F43F5E",
     "slot_prompts": {
       "you": "The magnetic signal you're giving off without realizing",
       "their_hidden_emotion": "What they feel when your name lights up their screen",
@@ -184,7 +184,7 @@
     "intensity": 5,
     "shelf_tag": "reunion",
     "hook_question": "Is a reunion actually written in this cycle, or is nostalgia pulling the strings?",
-    "poster_accent": "#D4AF37",
+    "poster_accent": "#E2BE74",
     "slot_prompts": {
       "you": "Your current karmic leverage in the silence",
       "their_hidden_emotion": "The battle between their ego and their regret",
@@ -227,7 +227,7 @@
     "intensity": 5,
     "shelf_tag": "secret",
     "hook_question": "Are you competing with another person — or with their own unresolved ghost?",
-    "poster_accent": "#8B5CF6",
+    "poster_accent": "#D4D8E4",
     "slot_prompts": {
       "you": "Where your intuition is dead right — and where fear exaggerates",
       "their_hidden_emotion": "What truly occupies their divided attention",
@@ -270,7 +270,7 @@
     "intensity": 4,
     "shelf_tag": "compatibility",
     "hook_question": "Why does this connection feel impossible to walk away from even when it hurts?",
-    "poster_accent": "#D4AF37",
+    "poster_accent": "#E2BE74",
     "slot_prompts": {
       "you": "The soul lesson you signed up to learn through them",
       "their_hidden_emotion": "How deeply they recognize the tie between you",
@@ -313,7 +313,7 @@
     "intensity": 4,
     "shelf_tag": "reunion",
     "hook_question": "Did losing you actually wake them up — or do they just miss how you loved them?",
-    "poster_accent": "#8B5CF6",
+    "poster_accent": "#D4D8E4",
     "slot_prompts": {
       "you": "The boundary your future self is begging you to keep",
       "their_hidden_emotion": "Remorse for hurting you vs. fear of being alone",
@@ -356,7 +356,7 @@
     "intensity": 4,
     "shelf_tag": "situationship",
     "hook_question": "Should you give them grace, or are you watching an exit in slow motion?",
-    "poster_accent": "#8B5CF6",
+    "poster_accent": "#D4D8E4",
     "slot_prompts": {
       "you": "How your silence vs. chasing shifts the power dynamic",
       "their_hidden_emotion": "The honest reason behind the sudden drop in effort",
@@ -399,7 +399,7 @@
     "intensity": 4,
     "shelf_tag": "compatibility",
     "hook_question": "Can this electric pull become a home, or was it only built for the spark?",
-    "poster_accent": "#E11D48",
+    "poster_accent": "#F43F5E",
     "slot_prompts": {
       "you": "What your heart is secretly hoping they notice",
       "their_hidden_emotion": "How they view you in the daylight, not just at midnight",
@@ -442,7 +442,7 @@
     "intensity": 4,
     "shelf_tag": "situationship",
     "hook_question": "Will asking for clarity bring them closer — or expose what you were afraid to hear?",
-    "poster_accent": "#E11D48",
+    "poster_accent": "#F43F5E",
     "slot_prompts": {
       "you": "The courage and clarity you bring to the table",
       "their_hidden_emotion": "Their split-second gut reaction to exclusivity",
@@ -485,7 +485,7 @@
     "intensity": 3,
     "shelf_tag": "compatibility",
     "hook_question": "Why does one of you always lean in the moment the other steps back?",
-    "poster_accent": "#D4AF37",
+    "poster_accent": "#E2BE74",
     "slot_prompts": {
       "you": "Your unconscious leverage — and where you give it away",
       "their_hidden_emotion": "What makes them secretly obsessed with your energy",
