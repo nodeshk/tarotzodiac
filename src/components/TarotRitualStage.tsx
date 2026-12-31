@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, RefreshCw, Sparkles, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -41,6 +41,7 @@ export function TarotRitualStage({
   onComplete,
 }: TarotRitualStageProps) {
   const copy = UI_COPY[locale]
+  const reduceMotion = useReducedMotion()
   const character = resolveCharacter(getCharacterById(scenario.character_id), locale)
   const resolvedScenario = resolveScenario(scenario, locale)
   const resolvedUser = resolveZodiac(userSign, locale)
@@ -177,10 +178,9 @@ export function TarotRitualStage({
 
   return (
     <div
-      className="c-bg fixed inset-0 z-50 flex justify-center bg-[#0A1128]"
+      className="c-bg fixed inset-0 z-50 flex justify-center overflow-hidden bg-[#0A1128]"
       style={backgroundStyle('ritual')}
     >
-      {/* Subtle Celestial Wheel Watermark behind stage */}
       <svg
         viewBox="0 0 400 400"
         aria-hidden="true"
@@ -193,17 +193,20 @@ export function TarotRitualStage({
         <line x1="15" y1="200" x2="385" y2="200" stroke="#E2BE74" strokeWidth="0.6" />
       </svg>
 
-      <div className="relative z-10 flex h-[100dvh] w-full max-w-[460px] flex-col overflow-hidden md:max-w-[640px]">
-        <header className="relative z-20 flex items-center justify-between px-4 pt-4 pb-2 md:px-6 md:pt-6">
-          <div className="flex items-center gap-2.5">
+      {/* Layout v2: header + slots top (~20%), prompt, hero fan centre
+          (flex-1, ~55%), actions pinned bottom with safe-area. The middle
+          scrolls instead of clipping at 200% text / short landscape. */}
+      <div className="relative z-10 flex h-dvh w-full max-w-[460px] flex-col md:max-w-[640px]">
+        <header className="relative z-20 flex shrink-0 items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1 md:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
             <CharacterPortrait
               character={character}
               variant="avatar"
               showAura={false}
-              className="h-9 w-9 rounded-full border border-[#F7F2E8]/15"
+              className="h-10 w-10 shrink-0 rounded-full border border-[#F7F2E8]/15"
             />
             <div className="min-w-0">
-              <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
+              <p className="truncate text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
                 <ZodiacIcon signId={resolvedUser.id} fallbackSymbol={resolvedUser.symbol} className="mr-1 inline-block h-4 w-4 align-[-3px]" />
                 {resolvedUser.name}
                 {resolvedPartner ? (
@@ -216,7 +219,7 @@ export function TarotRitualStage({
                   ''
                 )}
               </p>
-              <p className="max-w-[230px] truncate text-xs font-semibold text-[#F7F2E8] md:max-w-[420px]">
+              <p className="truncate text-xs font-semibold text-[#F7F2E8]">
                 {resolvedScenario.title}
               </p>
             </div>
@@ -227,202 +230,235 @@ export function TarotRitualStage({
             type="button"
             onClick={onCancel}
             aria-label="Exit reading"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F2E8]/12 bg-[#121016] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
+            className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full border border-[#F7F2E8]/12 bg-[#121016] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </header>
 
-        <section className="relative z-10 px-4 pt-3 md:px-6 md:pt-5">
-          <div className="grid grid-cols-3 gap-2.5 md:gap-5">
-            {SPREAD_SLOTS.map((slot, idx) => {
-              const drawn = drawnCards[idx]
-              const isNext = !isComplete && idx === nextSlotIndex
-              const isFlipped = flippedSlots[idx]
-              const displayCard = drawn ? resolveTarotCard(drawn.card, locale) : null
+        <div className="no-scrollbar relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+          {/* Spread slots — top band, fluid so 320px never overflows */}
+          <section aria-label={copy.ritual.tapFanSub} className="shrink-0 px-4 pt-2 md:px-6">
+            <div className="mx-auto grid max-w-[392px] grid-cols-3 gap-2.5 md:gap-5">
+              {SPREAD_SLOTS.map((slot, idx) => {
+                const drawn = drawnCards[idx]
+                const isNext = !isComplete && idx === nextSlotIndex
+                const isFlipped = flippedSlots[idx]
+                const displayCard = drawn ? resolveTarotCard(drawn.card, locale) : null
 
-              return (
-                <div
-                  key={slot.key}
-                  className="flex flex-col items-center gap-2 text-center"
-                >
-                  <div
-                    className={`relative flex h-[156px] w-[100px] items-center justify-center rounded-xl transition-all ${
-                      drawn
-                        ? ''
-                        : isNext
-                          ? 'border border-dashed border-[#E2BE74]/70 bg-[#E2BE74]/[0.06] shadow-[0_0_24px_-6px_rgba(226,190,116,0.42)]'
-                          : 'border border-dashed border-[#F7F2E8]/12 bg-[#121016]/65'
-                    }`}
-                  >
-                    {drawn ? (
-                      <motion.div
-                        initial={{ y: 42, scale: 0.85, opacity: 0 }}
-                        animate={{ y: 0, scale: 1, opacity: 1 }}
-                        transition={{ type: 'spring', stiffness: 270, damping: 23, mass: 0.95 }}
-                      >
-                        <TarotCardVisual
-                          card={drawn.card}
-                          isFlipped={isFlipped}
-                          reversed={drawn.reversed}
-                          size="sm"
-                          highlightHex={character.accent_hex}
-                          locale={locale}
-                        />
-                      </motion.div>
-                    ) : (
-                      <div className="flex flex-col items-center gap-1 px-2">
-                        <span className="font-[var(--font-display)] text-sm font-semibold text-[#E2BE74]/75">
-                          {slot.numeral}
-                        </span>
-                        <span className="text-[9px] tracking-wider text-[#7C756C] uppercase">
-                          {isNext ? copy.ritual.tapFanSlot : copy.ritual.waitingSlot}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="min-h-[30px]">
-                    <p
-                      className={`text-[10px] font-bold tracking-[0.12em] uppercase ${
-                        drawn || isNext ? 'text-[#F7F2E8]' : 'text-[#7C756C]'
+                return (
+                  <div key={slot.key} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
+                    <div
+                      className={`relative flex aspect-[5/8] w-full max-w-[94px] items-center justify-center rounded-xl transition-all [@media(max-height:640px)]:max-w-[64px] ${
+                        drawn
+                          ? ''
+                          : isNext
+                            ? 'border border-dashed border-[#E2BE74]/70 bg-[#E2BE74]/[0.06] shadow-[0_0_24px_-6px_rgba(226,190,116,0.42)]'
+                            : 'border border-dashed border-[#F7F2E8]/12 bg-[#121016]/65'
                       }`}
                     >
-                      {copy.slots[slot.key]}
-                    </p>
-                    {displayCard && isFlipped && (
-                      <p className="mt-0.5 line-clamp-1 text-[10px] text-[#F3DCA6]">
-                        {displayCard.name}
+                      {drawn ? (
+                        <motion.div
+                          className="w-full"
+                          initial={reduceMotion ? false : { y: 42, scale: 0.85, opacity: 0 }}
+                          animate={{ y: 0, scale: 1, opacity: 1 }}
+                          transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 270, damping: 23, mass: 0.95 }}
+                        >
+                          <TarotCardVisual
+                            card={drawn.card}
+                            isFlipped={isFlipped}
+                            reversed={drawn.reversed}
+                            size="sm"
+                            fluid
+                            highlightHex={character.accent_hex}
+                            locale={locale}
+                          />
+                        </motion.div>
+                      ) : (
+                        <div className="flex flex-col items-center gap-1 px-1.5">
+                          <span className="font-[var(--font-display)] text-base font-semibold text-[#E2BE74]/75">
+                            {slot.numeral}
+                          </span>
+                          <span className="text-[9px] leading-tight tracking-wider break-words text-[#7C756C] uppercase">
+                            {isNext ? copy.ritual.tapFanSlot : copy.ritual.waitingSlot}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="min-h-[30px] w-full min-w-0">
+                      <p
+                        className={`text-[10px] leading-tight font-bold tracking-[0.1em] break-words uppercase ${
+                          drawn || isNext ? 'text-[#F7F2E8]' : 'text-[#7C756C]'
+                        }`}
+                      >
+                        {copy.slots[slot.key]}
                       </p>
-                    )}
+                      {displayCard && isFlipped && (
+                        <p className="mt-0.5 line-clamp-2 text-[10px] leading-tight text-[#F3DCA6]">
+                          {displayCard.name}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        <div className="relative z-10 px-6 pt-3 text-center">
-          <p className="font-[var(--font-serif)] text-xl font-semibold text-[#F7F2E8] md:text-2xl">
-            {phase === 'shuffling' ? copy.ritual.shufflingHeadline : activePrompt}
-          </p>
-          <p className="mt-1 text-xs text-[#B8B0A4]">
-            {phase === 'shuffling'
-              ? copy.ritual.shufflingSub(
-                  character.name,
-                  copy.elements[userSign.element],
                 )
-              : isComplete
-                ? copy.ritual.readySub(character.name)
-                : copy.ritual.tapFanSub}
-          </p>
-        </div>
+              })}
+            </div>
+          </section>
 
-        <div className="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-2">
-          <AnimatePresence mode="wait">
-            {phase === 'shuffling' ? (
-              <motion.div
-                key="shuffling-stack"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                className="relative flex h-[180px] w-[140px] items-center justify-center"
-              >
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute"
-                    animate={{
-                      x: [0, i % 2 === 0 ? -56 : 56, 0],
-                      rotate: [0, i % 2 === 0 ? -14 : 14, 0],
-                      y: [0, (i - 2.5) * 4, 0],
-                    }}
-                    transition={{
-                      duration: 0.62,
-                      repeat: Infinity,
-                      repeatType: 'mirror',
-                      delay: i * 0.06,
-                      ease: 'easeInOut',
-                    }}
-                  >
-                    <TarotCardVisual isFlipped={false} size="sm" locale={locale} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            ) : !isComplete ? (
-              <motion.div
-                key="tarot-fan"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 18 }}
-                className="relative flex h-[215px] w-full items-end justify-center pb-5"
-              >
-                {fanCards.map((card, idx) => {
-                  const isPicked = pickedIndices.includes(idx)
-                  const center = (FAN_COUNT - 1) / 2
-                  const offset = idx - center
-                  const angle = offset * 6.8
-                  const xShift = offset * 34
-                  const yArc = Math.abs(offset) * Math.abs(offset) * 1.9
-
-                  return (
-                    <motion.button
-                      key={card.id}
-                      id={`fan-card-${idx}`}
-                      type="button"
-                      disabled={isPicked}
-                      onClick={() => handlePickFanCard(idx)}
-                      aria-label={`Draw tarot card ${idx + 1}`}
-                      initial={{ opacity: 0, y: 40, rotate: 0, x: 0 }}
-                      animate={{
-                        opacity: isPicked ? 0 : 1,
-                        x: xShift,
-                        y: isPicked ? -90 : yArc,
-                        rotate: angle,
-                        scale: isPicked ? 0.78 : 1,
-                      }}
-                      whileHover={isPicked ? undefined : { y: yArc - 22, scale: 1.08 }}
-                      whileTap={isPicked ? undefined : { scale: 0.96 }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 280,
-                        damping: 24,
-                        mass: 0.9,
-                        delay: idx * 0.025,
-                      }}
-                      style={{ zIndex: idx + 1 }}
-                      className="absolute origin-bottom focus:outline-none"
-                    >
-                      <TarotCardVisual isFlipped={false} size="xs" locale={locale} />
-                    </motion.button>
+          {/* Instruction directly above the fan */}
+          <div className="shrink-0 px-5 pt-2 text-center md:px-6">
+            <p className="font-[var(--font-serif)] text-[clamp(1.15rem,5.5vw,1.5rem)] leading-snug font-semibold break-words text-[#F7F2E8]">
+              {phase === 'shuffling' ? copy.ritual.shufflingHeadline : activePrompt}
+            </p>
+            <p className="mx-auto mt-1 max-w-[420px] text-xs leading-relaxed break-words text-[#B8B0A4]">
+              {phase === 'shuffling'
+                ? copy.ritual.shufflingSub(
+                    character.name,
+                    copy.elements[userSign.element],
                   )
-                })}
-              </motion.div>
-            ) : (
-              <motion.div
-                key="spread-ready"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col items-center gap-3 px-6 text-center"
-              >
-                <div className="max-w-[440px] rounded-2xl border border-[#E2BE74]/28 bg-[#121016]/90 px-5 py-4 font-[var(--font-serif)] text-sm leading-relaxed italic text-[#F7F2E8]/90">
-                  “{character.signature_phrase}”
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                : isComplete
+                  ? copy.ritual.readySub(character.name)
+                  : copy.ritual.tapFanSub}
+            </p>
+          </div>
+
+          {/* Hero fan — centre stage. Card/step are CSS vars so the arc is
+              Reel-v3 scale at 390px yet fully inside 320px: card 115px +
+              8×20px step = 275px span. Buttons are card-sized (>44px). */}
+          <div className="relative flex min-h-[280px] flex-1 flex-col items-center justify-center overflow-hidden px-2 [@media(max-height:640px)]:min-h-[230px]">
+            <AnimatePresence mode="wait">
+              {phase === 'shuffling' ? (
+                <motion.div
+                  key="shuffling-stack"
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.92 }}
+                  className="relative flex h-[min(46dvh,280px)] w-[min(38vw,168px)] items-center justify-center"
+                >
+                  {[0, 1, 2, 3, 4, 5].map((i) => (
+                    <motion.div
+                      key={i}
+                      className="absolute w-full"
+                      animate={
+                        reduceMotion
+                          ? { x: (i - 2.5) * 7, rotate: (i - 2.5) * 3, y: 0 }
+                          : {
+                              x: [0, i % 2 === 0 ? -56 : 56, 0],
+                              rotate: [0, i % 2 === 0 ? -14 : 14, 0],
+                              y: [0, (i - 2.5) * 4, 0],
+                            }
+                      }
+                      transition={
+                        reduceMotion
+                          ? { duration: 0 }
+                          : {
+                              duration: 0.62,
+                              repeat: Infinity,
+                              repeatType: 'mirror',
+                              delay: i * 0.06,
+                              ease: 'easeInOut',
+                            }
+                      }
+                    >
+                      <TarotCardVisual isFlipped={false} size="md" fluid locale={locale} />
+                    </motion.div>
+                  ))}
+                </motion.div>
+              ) : !isComplete ? (
+                <motion.div
+                  key="tarot-fan"
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
+                  className="relative h-[calc(var(--fan-card)*1.6+64px)] w-full shrink-0 [--fan-card:clamp(112px,40vw,168px)] [--fan-step:clamp(18px,6vw,30px)] md:[--fan-card:184px] md:[--fan-step:38px] [@media(max-height:640px)]:[--fan-card:clamp(88px,29vw,120px)]"
+                >
+                  {fanCards.map((card, idx) => {
+                    const isPicked = pickedIndices.includes(idx)
+                    const center = (FAN_COUNT - 1) / 2
+                    const offset = idx - center
+                    const angle = offset * 3
+                    const yArc = Math.abs(offset) * Math.abs(offset) * 1.5
+
+                    return (
+                      <div
+                        key={card.id}
+                        className="absolute bottom-8 w-[var(--fan-card)]"
+                        style={{
+                          left: `calc(50% - var(--fan-card) / 2 + ${offset} * var(--fan-step))`,
+                          zIndex: idx + 1,
+                        }}
+                      >
+                        <motion.button
+                          id={`fan-card-${idx}`}
+                          type="button"
+                          disabled={isPicked}
+                          onClick={() => handlePickFanCard(idx)}
+                          aria-label={`Draw tarot card ${idx + 1}`}
+                          initial={reduceMotion ? false : { opacity: 0, y: 40, rotate: 0 }}
+                          animate={{
+                            opacity: isPicked ? 0 : 1,
+                            y: isPicked ? -90 : yArc,
+                            rotate: angle,
+                            scale: isPicked ? 0.78 : 1,
+                          }}
+                          whileHover={isPicked || reduceMotion ? undefined : { y: yArc - 18, scale: 1.06 }}
+                          whileTap={isPicked ? undefined : { scale: 0.96 }}
+                          transition={
+                            reduceMotion
+                              ? { duration: 0 }
+                              : {
+                                  type: 'spring',
+                                  stiffness: 280,
+                                  damping: 24,
+                                  mass: 0.9,
+                                  delay: idx * 0.025,
+                                }
+                          }
+                          className="block w-full origin-center touch-manipulation rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2BE74] disabled:pointer-events-none"
+                        >
+                          <TarotCardVisual isFlipped={false} size="md" fluid locale={locale} />
+                        </motion.button>
+                      </div>
+                    )
+                  })}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="spread-ready"
+                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex flex-col items-center gap-3 px-6 py-4 text-center"
+                >
+                  <div className="max-w-[440px] rounded-2xl border border-[#E2BE74]/28 bg-[#121016]/90 px-5 py-4 font-[var(--font-serif)] text-[clamp(0.95rem,4vw,1.05rem)] leading-relaxed break-words italic text-[#F7F2E8]/90">
+                    “{character.signature_phrase}”
+                  </div>
+                  <div className="flex max-w-[440px] flex-wrap justify-center gap-1.5">
+                    {drawnCards.map((d) => (
+                      <span
+                        key={d.slot}
+                        className="rounded-full border border-[#E2BE74]/30 bg-[#0A1128]/80 px-3 py-1.5 text-[11px] font-semibold break-words text-[#F3DCA6]"
+                      >
+                        {copy.slotShort[d.slot]} · {resolveTarotCard(d.card, locale).name}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
 
-        <footer className="relative z-20 flex items-center gap-2.5 border-t border-[#F7F2E8]/[0.08] bg-[#08070B]/92 px-4 pt-3 pb-6 backdrop-blur-xl md:px-6">
+        <footer className="relative z-20 flex shrink-0 flex-wrap items-stretch gap-2.5 border-t border-[#F7F2E8]/[0.08] bg-[#08070B]/92 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:px-6">
           {!isComplete ? (
             <>
               <button
                 id="reshuffle-deck-btn"
                 type="button"
                 onClick={handleReshuffle}
-                className="flex items-center justify-center gap-1.5 rounded-2xl border border-[#F7F2E8]/12 bg-[#121016] px-4 py-3.5 text-xs font-semibold text-[#B8B0A4] transition-colors hover:border-[#F7F2E8]/25 hover:text-[#F7F2E8]"
+                className="flex min-h-[52px] touch-manipulation items-center justify-center gap-1.5 rounded-2xl border border-[#F7F2E8]/12 bg-[#121016] px-4 py-3 text-xs font-semibold break-words text-[#B8B0A4] transition-colors hover:border-[#F7F2E8]/25 hover:text-[#F7F2E8]"
               >
-                <RefreshCw className="h-3.5 w-3.5" />
+                <RefreshCw className="h-4 w-4 shrink-0" />
                 {copy.ritual.reshuffle}
               </button>
               <button
@@ -430,9 +466,9 @@ export function TarotRitualStage({
                 type="button"
                 disabled={phase !== 'fan'}
                 onClick={handleQuickDraw}
-                className="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#E2BE74]/45 bg-[#E2BE74]/12 px-4 py-3.5 text-xs font-bold tracking-wider text-[#F3DCA6] uppercase transition-colors hover:bg-[#E2BE74]/22 disabled:opacity-40"
+                className="flex min-h-[52px] min-w-0 flex-1 touch-manipulation items-center justify-center gap-2 rounded-2xl border border-[#E2BE74]/45 bg-[#E2BE74]/12 px-4 py-3 text-center text-xs leading-snug font-bold tracking-wider break-words text-[#F3DCA6] uppercase transition-colors hover:bg-[#E2BE74]/22 disabled:opacity-40"
               >
-                <Sparkles className="h-4 w-4 text-[#E2BE74]" />
+                <Sparkles className="h-4 w-4 shrink-0 text-[#E2BE74]" />
                 {copy.ritual.letFateDraw(3 - drawnCards.length)}
               </button>
             </>
@@ -440,13 +476,13 @@ export function TarotRitualStage({
             <motion.button
               id="enter-story-reader-btn"
               type="button"
-              initial={{ scale: 0.96, opacity: 0 }}
+              initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               onClick={() => onComplete(drawnCards)}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-4 text-sm font-bold tracking-wider text-[#08070B] uppercase shadow-[0_12px_32px_-8px_rgba(226,190,116,0.4)] transition-colors hover:bg-white active:scale-[0.98]"
+              className="flex min-h-[56px] w-full touch-manipulation items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-4 text-center text-sm leading-snug font-bold tracking-wider break-words text-[#08070B] uppercase shadow-[0_12px_32px_-8px_rgba(226,190,116,0.4)] transition-colors hover:bg-white active:scale-[0.98]"
             >
               <span>{copy.ritual.enterStoryCta}</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </motion.button>
           )}
         </footer>

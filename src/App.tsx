@@ -255,7 +255,7 @@ export default function App() {
   }
 
   return (
-    <div className="velvet-atmosphere relative min-h-[100dvh] w-full bg-[#0A1128] text-[#FFF6E0]">
+    <div className="velvet-atmosphere relative min-h-[100dvh] w-full min-w-0 overflow-x-clip bg-[#0A1128] text-[#FFF6E0]">
       {/* Subtle full-bleed film grain atmosphere */}
       <div className="velvet-noise pointer-events-none fixed inset-0 z-0" />
       <Starfield className="pointer-events-none fixed inset-0 z-0 h-full w-full opacity-70" />
@@ -271,7 +271,7 @@ export default function App() {
         onChangeUserSign={handleChangeUserSign}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-[1160px]">
+      <main className="tz-content-bottom relative z-10 mx-auto w-full min-w-0 max-w-[1160px]">
         <motion.div
           key={activeTab}
           initial={{ opacity: 0, y: 10 }}

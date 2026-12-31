@@ -30,10 +30,10 @@ export function BottomNav({
   ]
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-4 md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pr-[max(0.75rem,env(safe-area-inset-right,0px))] pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pl-[max(0.75rem,env(safe-area-inset-left,0px))] lg:hidden">
       <nav
         aria-label="Primary navigation"
-        className="liquid-glass pointer-events-auto flex w-full max-w-[404px] items-center justify-between rounded-full border border-[#F7F2E8]/12 px-1.5 py-1.5"
+        className="liquid-glass pointer-events-auto flex min-h-[56px] w-full min-w-0 max-w-[404px] items-stretch justify-between rounded-full border border-[#F7F2E8]/12 px-1.5 py-1.5"
       >
         {navItems.map((item) => {
           const Icon = item.icon
@@ -46,7 +46,7 @@ export function BottomNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              className={`relative flex flex-1 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-[11px] font-semibold transition-colors ${
+              className={`relative flex min-h-[44px] min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-1.5 py-2 text-[0.6875rem] leading-tight font-semibold transition-colors min-[430px]:px-2 ${
                 isActive ? 'text-[#F7F2E8]' : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
               }`}
             >
@@ -57,9 +57,9 @@ export function BottomNav({
                   className="absolute inset-0 rounded-full border border-[#E2BE74]/35 bg-[#E2BE74]/16"
                 />
               )}
-              <span className="relative z-10 flex items-center gap-1 whitespace-nowrap">
-                <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#E2BE74]' : ''}`} />
-                <span>{item.label}</span>
+              <span className="relative z-10 flex min-w-0 flex-col items-center justify-center gap-0.5 text-center">
+                <Icon className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-[#E2BE74]' : ''}`} />
+                <span className="min-w-0 leading-tight break-words">{item.label}</span>
                 {item.id === 'saved' && savedCount > 0 && (
                   <motion.span
                     key={savedCount}

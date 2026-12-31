@@ -307,3 +307,92 @@
     -webkit-backdrop-filter: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Layout v2 Part A: header / nav / home responsive fixes              */
+/* ------------------------------------------------------------------ */
+:root {
+  --tz-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --tz-bottom-nav-height: 56px;
+}
+
+html,
+body {
+  /* Belt-and-braces against 320/768 horizontal overflow; rails scroll
+     inside their own containers, the page itself never does. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+@supports not (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Page bottom clearance for the floating bottom nav (56px + safe area
+   + breathing room) below lg; desktop has no bottom nav. */
+.tz-content-bottom {
+  padding-bottom: calc(
+    var(--tz-bottom-nav-height) + var(--tz-safe-bottom) + 40px
+  );
+}
+@media (min-width: 1024px) {
+  .tz-content-bottom {
+    padding-bottom: 64px;
+  }
+}
+
+/* Horizontal rails (category, shelves, guides): proximity snap so a
+   peeked card never traps the scroll, contained overscroll, and a
+   right-edge fade as the scroll affordance. End padding on the rail
+   lets the last item scroll clear of the fade. */
+.tz-rail {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.tz-rail > * {
+  scroll-snap-align: start;
+}
+.tz-rail-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 32px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-rail {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hero portrait crop: CharacterPortrait hardcodes object-top, so the
+   focal point is set here. Phone 4:5 keeps the face centred with the
+   chin clear of the text scrim; desktop split puts the art in the
+   right column (face in the right third) and the shallow 21:9 crop
+   is anchored near the top of the head so the chin is never cut. */
+.hero-portrait img {
+  object-position: 50% 16%;
+}
+@media (min-width: 640px) {
+  .hero-portrait img {
+    object-position: 50% 20%;
+  }
+}
+@media (min-width: 768px) {
+  /* Split hero: art column is near-portrait, most of the face fits. */
+  .hero-portrait img {
+    object-position: 62% 18%;
+  }
+}
+@media (min-width: 1024px) {
+  /* 21:9 hero crops ~45% of the portrait height; anchor the window
+     lower (32%) so eyes/mouth/chin sit inside it, hair crops instead. */
+  .hero-portrait img {
+    object-position: 68% 32%;
+  }
+}

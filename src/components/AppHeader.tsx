@@ -49,19 +49,19 @@ export function AppHeader({
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-[#F7F2E8]/[0.07] bg-[#0A1128]/85 backdrop-blur-2xl">
-        <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-2 px-4 md:h-16 md:px-6">
+        <div className="mx-auto flex min-h-[64px] w-full min-w-0 max-w-[1160px] items-center justify-between gap-1.5 px-[12px] py-[8px] min-[430px]:gap-2 min-[430px]:px-[16px] md:px-[24px]">
           {/* Brand Wordmark */}
           <button
             id="header-brand-home-btn"
             type="button"
             onClick={() => onSelectTab('discover')}
             aria-label="TarotZodiac Discover"
-            className="flex shrink-0 items-center gap-2 text-left transition-opacity hover:opacity-90"
+            className="flex min-h-[44px] min-w-0 shrink items-center gap-1.5 text-left transition-opacity hover:opacity-90 min-[430px]:gap-2"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2BE74]/35 bg-[#121016]">
+            <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2BE74]/35 bg-[#121016] sm:flex">
               <Moon className="h-3.5 w-3.5 text-[#E2BE74]" />
             </span>
-            <span className="font-[var(--font-display)] text-[13.5px] font-bold tracking-[0.18em] text-[#F7F2E8] sm:text-[15px] sm:tracking-[0.2em]">
+            <span className="min-w-0 truncate font-[var(--font-display)] text-[11px] leading-none font-bold tracking-[0.1em] text-[#F7F2E8] min-[430px]:text-[13.5px] min-[430px]:tracking-[0.18em] sm:text-[15px] sm:tracking-[0.2em]">
               TAROTZODIAC
             </span>
           </button>
@@ -69,7 +69,7 @@ export function AppHeader({
           {/* Desktop Integrated Navigation */}
           <nav
             aria-label="Desktop navigation"
-            className="hidden items-center gap-1 md:flex"
+            className="hidden min-w-0 items-center gap-1 lg:flex"
           >
             {navItems.map((item) => {
               const Icon = item.icon
@@ -80,7 +80,7 @@ export function AppHeader({
                   id={`desktop-nav-tab-${item.id}`}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wide transition-colors ${
+                  className={`relative flex min-h-[44px] min-w-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors xl:px-3.5 ${
                     isActive
                       ? 'text-[#F7F2E8]'
                       : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
@@ -110,7 +110,7 @@ export function AppHeader({
           </nav>
 
           {/* Right Controls: Locale Switcher + Quick Zodiac Sign */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               className="flex items-center rounded-full border border-[#F7F2E8]/10 bg-[#121016] p-0.5"
               role="group"
@@ -125,14 +125,14 @@ export function AppHeader({
                     type="button"
                     aria-label={opt.native}
                     onClick={() => onChangeLocale(opt.id)}
-                    className={`rounded-full px-2 py-1 text-[10.5px] font-semibold transition-colors sm:px-2.5 sm:text-[11px] ${
+                    className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-2 py-1 text-[11px] leading-none font-semibold transition-colors ${
                       active
                         ? 'bg-[#F7F2E8] text-[#08070B]'
                         : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
                     }`}
                   >
-                    <span className="sm:hidden">{opt.compact}</span>
-                    <span className="hidden sm:inline">{opt.short}</span>
+                    <span className="lg:hidden">{opt.compact}</span>
+                    <span className="hidden lg:inline">{opt.short}</span>
                   </button>
                 )
               })}
@@ -143,13 +143,13 @@ export function AppHeader({
               type="button"
               onClick={() => setShowSignModal(true)}
               aria-label={`${resolvedUserSign.name} — ${copy.home.changeSignTitle}`}
-              className="flex items-center gap-1 rounded-full border border-[#F7F2E8]/12 bg-[#121016] px-2.5 py-1 text-xs font-medium text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45"
+              className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-full border border-[#F7F2E8]/12 bg-[#121016] px-2 py-1 text-xs font-medium whitespace-nowrap text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45 min-[430px]:px-2.5"
             >
               <ZodiacIcon signId={resolvedUserSign.id} fallbackSymbol={resolvedUserSign.symbol} className="h-5 w-5" />
-              <span className="hidden max-w-[76px] truncate min-[370px]:inline">
+              <span className="hidden max-w-[64px] truncate min-[430px]:inline sm:max-w-[76px]">
                 {resolvedUserSign.name}
               </span>
-              <ChevronDown className="h-3 w-3 text-[#7C756C]" />
+              <ChevronDown className="hidden h-3 w-3 shrink-0 text-[#7C756C] sm:block" />
             </button>
           </div>
         </div>
@@ -178,7 +178,7 @@ export function AppHeader({
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
               transition={SPRING.sheet}
-              className="relative z-10 w-full max-w-[460px] overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] px-5 pt-4 pb-6 shadow-[0_-18px_60px_rgba(0,0,0,0.9)] sm:rounded-[28px] sm:border"
+              className="relative z-10 max-h-[92dvh] w-full max-w-[460px] overflow-x-hidden overflow-y-auto rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] px-5 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] shadow-[0_-18px_60px_rgba(0,0,0,0.9)] sm:rounded-[28px] sm:border sm:pb-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -194,7 +194,7 @@ export function AppHeader({
                   type="button"
                   onClick={() => setShowSignModal(false)}
                   aria-label="Close sign switcher"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
+                  className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -213,7 +213,7 @@ export function AppHeader({
                         onChangeUserSign(rawSign.id)
                         setShowSignModal(false)
                       }}
-                      className={`flex flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-colors ${
+                      className={`flex min-h-[44px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-colors ${
                         active
                           ? 'border-[#E2BE74] bg-[#E2BE74]/14 text-[#F7F2E8]'
                           : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/70 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'

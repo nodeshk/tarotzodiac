@@ -113,16 +113,16 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
     : []
 
   return (
-    <div className="space-y-5 px-4 pt-5 pb-28 md:px-6 md:pt-8 md:pb-16">
+    <div className="space-y-6 px-4 pt-5 pb-[calc(7.5rem+env(safe-area-inset-bottom))] md:px-6 md:pt-8 md:pb-16">
       {/* Header */}
       <header className="space-y-1">
         <p className="text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase">
           {copy.wiki.eyebrow}
         </p>
-        <h1 className="font-[var(--font-display)] text-2xl font-bold text-[#F7F2E8] md:text-3xl">
+        <h1 className="font-[var(--font-display)] text-[clamp(1.5rem,6vw,1.875rem)] leading-tight font-bold break-words text-[#F7F2E8]">
           {copy.wiki.title}
         </h1>
-        <p className="max-w-[680px] text-xs leading-relaxed text-[#B8B0A4] md:text-sm">
+        <p className="max-w-[680px] text-[13px] leading-relaxed break-words text-[#B8B0A4] md:text-sm">
           {copy.wiki.subtitle}
         </p>
       </header>
@@ -139,7 +139,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'tarot'}
           onClick={() => setSubTab('tarot')}
-          className={`relative flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
+          className={`relative flex items-center justify-center gap-1.5 min-h-[48px] touch-manipulation rounded-xl px-2 py-2.5 text-xs leading-snug font-bold break-words transition-colors ${
             subTab === 'tarot'
               ? 'text-[#08070B]'
               : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
@@ -162,7 +162,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'zodiac'}
           onClick={() => setSubTab('zodiac')}
-          className={`relative flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
+          className={`relative flex items-center justify-center gap-1.5 min-h-[48px] touch-manipulation rounded-xl px-2 py-2.5 text-xs leading-snug font-bold break-words transition-colors ${
             subTab === 'zodiac'
               ? 'text-[#08070B]'
               : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
@@ -181,7 +181,9 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
       </div>
 
       {subTab === 'tarot' ? (
-        <div className="space-y-4">
+        <div className="space-y-5">
+          {/* Sticky search + suit rail (layout v2) */}
+          <div className="sticky top-2 z-20 -mx-1 space-y-2.5 rounded-3xl border border-[#F7F2E8]/[0.07] bg-[#0A1128]/88 px-3 py-3 shadow-[0_14px_36px_-18px_rgba(0,0,0,0.9)] backdrop-blur-xl md:top-3">
           {/* Search Input */}
           <div className="relative max-w-[520px]">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7C756C]" />
@@ -191,22 +193,23 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={copy.wiki.searchPlaceholder}
-              className="w-full rounded-2xl border border-[#F7F2E8]/10 bg-[#121016] py-2.5 pr-9 pl-10 text-xs text-[#F7F2E8] placeholder:text-[#7C756C] focus:border-[#E2BE74]/60 focus:outline-none"
+              className="min-h-[48px] w-full rounded-2xl border border-[#F7F2E8]/10 bg-[#121016] py-2.5 pr-12 pl-10 text-base text-[#F7F2E8] placeholder:text-[#7C756C] focus:border-[#E2BE74]/60 focus:outline-none sm:text-sm"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setSearchQuery('')}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#B8B0A4] hover:text-[#F7F2E8]"
+                className="absolute top-1/2 right-1 flex h-11 w-11 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full text-[#B8B0A4] hover:text-[#F7F2E8]"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             )}
           </div>
 
           {/* Suit Filter Pills */}
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2">
+          <div className="no-scrollbar flex min-w-0 flex-1 snap-x snap-mandatory items-center gap-2 overflow-x-auto overscroll-x-contain pr-6 pb-1 [mask-image:linear-gradient(to_right,black_88%,transparent)]">
             {SUIT_FILTERS.map((suit) => {
               const active = suitFilter === suit
               const label = suit === 'All' ? copy.wiki.allSuits : copy.suits[suit]
@@ -216,7 +219,8 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                   id={`wiki-suit-${suit.toLowerCase().replace(/\s+/g, '-')}`}
                   type="button"
                   onClick={() => setSuitFilter(suit)}
-                  className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all ${
+                  aria-pressed={active}
+                  className={`min-h-[44px] shrink-0 snap-start touch-manipulation rounded-full border px-4 py-2 text-xs font-semibold whitespace-nowrap transition-all ${
                     active
                       ? 'border-[#E2BE74]/65 bg-[#E2BE74]/16 text-[#F3DCA6]'
                       : 'border-[#F7F2E8]/10 bg-[#121016] text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
@@ -226,18 +230,27 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                 </button>
               )
             })}
-            <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-[#7C756C]">
-              <AnimatedNumber value={filteredCards.length} format={copy.wiki.cardsCount} />
-            </span>
+          </div>
+          <span className="shrink-0 text-[10px] font-medium whitespace-nowrap text-[#7C756C]">
+            <AnimatedNumber value={filteredCards.length} format={copy.wiki.cardsCount} />
+          </span>
+          </div>
           </div>
 
           {/* Collector's Card Gallery Grid */}
           {filteredCards.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#F7F2E8]/12 bg-[#121016]/70 px-5 py-10 text-center text-xs text-[#B8B0A4]">
-              {copy.wiki.emptySearch}
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-[#F7F2E8]/12 bg-[#121016]/70 px-5 py-10 text-center text-sm leading-relaxed break-words text-[#B8B0A4]">
+              <p>{copy.wiki.emptySearch}</p>
+              <button
+                type="button"
+                onClick={() => { setSearchQuery(''); setSuitFilter('All') }}
+                className="min-h-[44px] touch-manipulation rounded-full border border-[#E2BE74]/45 bg-[#E2BE74]/12 px-5 py-2.5 text-xs font-bold text-[#F3DCA6]"
+              >
+                {copy.wiki.allSuits}
+              </button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
               {filteredCards.map((rawCard) => {
                 const card = resolveTarotCard(rawCard, locale)
                 const elColor = ELEMENT_COLOR[rawCard.element]
@@ -247,33 +260,30 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     id={`wiki-card-${rawCard.id}`}
                     type="button"
                     onClick={() => openTarotCard(rawCard.id)}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#E2BE74]/40"
+                    className="group relative flex min-w-0 touch-manipulation flex-col overflow-hidden rounded-3xl border border-[#F7F2E8]/[0.09] bg-[#121016] p-3 text-left transition-all hover:-translate-y-0.5 hover:border-[#E2BE74]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-3.5"
                   >
-                    <div>
-                      <div className="flex items-center justify-between border-b border-[#F7F2E8]/[0.07] pb-2">
-                        <span className="font-[var(--font-display)] text-xs font-bold tracking-[0.14em] text-[#E2BE74]">
-                          {rawCard.roman}
-                        </span>
-                        <span className="flex items-center gap-1 text-[9px] font-semibold tracking-wider text-[#B8B0A4] uppercase">
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: elColor }}
-                          />
+                    {/* v3 deck art thumb (lazy, aspect-reserved: no CLS) */}
+                    <TarotCardVisual card={rawCard} isFlipped staticThumb locale={locale} />
+                    <div className="flex min-w-0 flex-1 flex-col px-0.5 pt-3">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="flex items-center gap-1 text-[9px] font-semibold tracking-wider break-words text-[#B8B0A4] uppercase">
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: elColor }} />
                           {copy.suits[rawCard.suit]}
                         </span>
+                        <span className="text-[9px] font-semibold tracking-wider break-words uppercase" style={{ color: elColor }}>
+                          {copy.elements[rawCard.element]}
+                        </span>
                       </div>
-
-                      <h2 className="mt-2.5 font-[var(--font-serif)] text-[16px] leading-snug font-bold text-[#F7F2E8] md:text-[17px]">
+                      <h2 className="mt-1.5 font-[var(--font-serif)] text-[17px] leading-snug font-bold break-words text-[#F7F2E8]">
                         {card.name}
                       </h2>
-                      <p className="mt-0.5 line-clamp-1 text-[11px] font-medium text-[#F3DCA6]">
+                      <p className="mt-0.5 mb-3 line-clamp-2 text-[11px] leading-relaxed font-medium break-words text-[#F3DCA6]">
                         {card.archetype}
                       </p>
+                      <p className="mt-auto line-clamp-2 border-t border-[#F7F2E8]/[0.06] pt-2 text-[10px] leading-relaxed break-words text-[#7C756C]">
+                        <span className="mt-1 block">{card.astrology}</span>
+                      </p>
                     </div>
-
-                    <p className="mt-3 truncate border-t border-[#F7F2E8]/[0.06] pt-2 text-[10px] text-[#7C756C]">
-                      {card.astrology}
-                    </p>
                   </button>
                 )
               })}
@@ -282,7 +292,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
         </div>
       ) : (
         /* 12 Zodiac Signs Celestial Medallion Grid */
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 lg:grid-cols-4">
           {ZODIAC_SIGNS.map((rawSign) => {
             const sign = resolveZodiac(rawSign, locale)
             const elColor = ELEMENT_COLOR[rawSign.element]
@@ -294,7 +304,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                 id={`wiki-sign-${rawSign.id}`}
                 type="button"
                 onClick={() => openZodiacSign(rawSign.id)}
-                className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-[#E2BE74]/40 ${
+                className={`relative flex min-h-[176px] min-w-0 touch-manipulation flex-col justify-between overflow-hidden rounded-3xl border p-4 text-left transition-all hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-[#E2BE74]/40 ${
                   isUserSign
                     ? 'border-[#E2BE74]/60 bg-[#17131D] shadow-[0_0_24px_-8px_rgba(226,190,116,0.45)]'
                     : 'border-[#F7F2E8]/[0.09] bg-[#121016]'
@@ -364,23 +374,23 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={SPRING.sheet}
-              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
+              className="relative z-10 flex max-h-[92dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">
-                <div className="w-8" />
+                <div className="w-11 shrink-0" />
                 <div className="h-1 w-10 rounded-full bg-[#F7F2E8]/20 md:hidden" />
                 <button
                   id="close-wiki-card-sheet"
                   type="button"
                   onClick={() => setSelectedCardId(null)}
                   aria-label="Close card detail"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
+                  className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-8">
+              <div className="no-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))]">
                 {/* Visual Card + Orientation Toggle */}
                 <div className="flex flex-col items-center pt-1 text-center">
                   <TarotCardVisual
@@ -397,7 +407,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                     id="wiki-toggle-reversed"
                     type="button"
                     onClick={() => setPreviewReversed((r) => !r)}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#E2BE74]/35 bg-[#08070B] px-3.5 py-1.5 text-[11px] font-semibold text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/65"
+                    className="mt-3 inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-full border border-[#E2BE74]/35 bg-[#08070B] px-4 py-2 text-xs font-semibold break-words text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/65"
                   >
                     <RefreshCw className="h-3 w-3 text-[#E2BE74]" />
                     <span>
@@ -447,7 +457,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                               id={`wiki-affinity-sign-${signId}`}
                               type="button"
                               onClick={() => openZodiacSign(signId)}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#E2BE74]/40 bg-[#E2BE74]/12 px-3 py-1 text-[11px] font-semibold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
+                              className="inline-flex min-h-[44px] touch-manipulation items-center gap-1 rounded-full border border-[#E2BE74]/40 bg-[#E2BE74]/12 px-3.5 py-2 text-[11px] font-semibold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
                             >
                               <span>{rawZ.symbol}</span>
                               <span>{z.name}</span>
@@ -464,7 +474,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <Eye className="h-3.5 w-3.5 text-[#E2BE74]" />
                       {copy.wiki.symbolismLabel}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#F7F2E8]/90">
+                    <p className="mt-1.5 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                       {activeCard.symbolism}
                     </p>
                   </div>
@@ -481,7 +491,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
                         {copy.wiki.uprightLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeCard.upright_love}
                       </p>
                     </div>
@@ -496,7 +506,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#FDA4AF] uppercase">
                         {copy.wiki.reversedLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeCard.reversed_love}
                       </p>
                     </div>
@@ -509,7 +519,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         <Sparkles className="h-3.5 w-3.5 text-[#E2BE74]" />
                         {copy.wiki.adviceLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeCard.advice}
                       </p>
                     </div>
@@ -519,7 +529,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         <Clock className="h-3.5 w-3.5" />
                         {copy.wiki.timingLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeCard.timing}
                       </p>
                     </div>
@@ -563,23 +573,23 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
               transition={SPRING.sheet}
-              className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
+              className="relative z-10 flex max-h-[92dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">
-                <div className="w-8" />
+                <div className="w-11 shrink-0" />
                 <div className="h-1 w-10 rounded-full bg-[#F7F2E8]/20 md:hidden" />
                 <button
                   id="close-wiki-sign-sheet"
                   type="button"
                   onClick={() => setSelectedSignId(null)}
                   aria-label="Close sign dossier"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
+                  className="flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-full bg-[#F7F2E8]/[0.07] text-[#B8B0A4] transition-colors hover:text-[#F7F2E8]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-8">
+              <div className="no-scrollbar min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-[max(2rem,env(safe-area-inset-bottom))]">
                 {/* Sign Header */}
                 <div className="flex items-center gap-3.5 pb-1">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#E2BE74]/40 bg-[#E2BE74]/12 text-3xl text-[#F7F2E8]">
@@ -629,7 +639,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                           id={`wiki-sign-ruler-${activeSignRulerCard.id}`}
                           type="button"
                           onClick={() => openTarotCard(activeSignRulerCard.id)}
-                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#E2BE74]/45 bg-[#E2BE74]/14 px-3 py-1.5 text-xs font-bold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
+                          className="mt-1.5 inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-full border border-[#E2BE74]/45 bg-[#E2BE74]/14 px-4 py-2 text-xs font-bold text-[#F3DCA6] transition-colors hover:bg-[#E2BE74]/24"
                         >
                           <Sparkles className="h-3.5 w-3.5 text-[#E2BE74]" />
                           <span>
@@ -654,7 +664,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                                   key={c.id}
                                   type="button"
                                   onClick={() => openTarotCard(c.id)}
-                                  className="rounded-lg border border-[#F7F2E8]/10 bg-[#08070B]/70 px-2.5 py-1 text-[11px] font-medium text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45"
+                                  className="min-h-[44px] touch-manipulation rounded-xl border border-[#F7F2E8]/10 bg-[#08070B]/70 px-3.5 py-2 text-[11px] font-medium text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45"
                                 >
                                   {locC.name}
                                 </button>
@@ -672,7 +682,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         <Heart className="h-3.5 w-3.5 text-[#F43F5E]" />
                         {copy.wiki.attachmentLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeSign.attachment_tendency}
                       </p>
                     </div>
@@ -681,7 +691,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
                         {copy.wiki.loveLanguageLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeSign.love_language}
                       </p>
                     </div>
@@ -690,7 +700,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
                         {copy.wiki.magneticTraitLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]/90">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]/90">
                         {activeSign.magnetic_trait}
                       </p>
                     </div>
@@ -702,7 +712,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#F3DCA6] uppercase">
                         {copy.wiki.blindspotLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]">
                         {activeSign.emotional_blindspot}
                       </p>
                     </div>
@@ -710,7 +720,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                       <p className="text-[10px] font-bold tracking-[0.14em] text-[#B8B0A4] uppercase">
                         {copy.wiki.loveShadowLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#B8B0A4]">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#B8B0A4]">
                         {activeSign.love_shadow}
                       </p>
                     </div>
@@ -723,7 +733,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         <AlertTriangle className="h-3.5 w-3.5" />
                         {copy.wiki.redFlagLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]">
                         {activeSign.red_flag_trigger}
                       </p>
                     </div>
@@ -733,7 +743,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         <ShieldCheck className="h-3.5 w-3.5" />
                         {copy.wiki.greenFlagLabel}
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#F7F2E8]">
+                      <p className="mt-1 text-[13px] leading-relaxed break-words text-[#F7F2E8]">
                         {activeSign.green_flag_key}
                       </p>
                     </div>
@@ -755,7 +765,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                               key={matchId}
                               type="button"
                               onClick={() => openZodiacSign(matchId)}
-                              className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/22"
+                              className="inline-flex min-h-[44px] touch-manipulation items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3.5 py-2 text-[11px] font-semibold text-emerald-200 transition-colors hover:bg-emerald-500/22"
                             >
                               <span>{m.symbol}</span>
                               <span>{locM.name}</span>
@@ -779,7 +789,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                               key={matchId}
                               type="button"
                               onClick={() => openZodiacSign(matchId)}
-                              className="inline-flex items-center gap-1 rounded-full border border-[#F43F5E]/35 bg-[#F43F5E]/12 px-2.5 py-1 text-[11px] font-semibold text-[#FDA4AF] transition-colors hover:bg-[#F43F5E]/22"
+                              className="inline-flex min-h-[44px] touch-manipulation items-center gap-1 rounded-full border border-[#F43F5E]/35 bg-[#F43F5E]/12 px-3.5 py-2 text-[11px] font-semibold text-[#FDA4AF] transition-colors hover:bg-[#F43F5E]/22"
                             >
                               <span>{m.symbol}</span>
                               <span>{locM.name}</span>

@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
 import { resolveTarotCard } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
@@ -22,6 +22,13 @@ interface TarotCardVisualProps {
   className?: string
   /** Eager-load art (above-the-fold hero card, e.g. Daily Draw). */
   priority?: boolean
+  /** Fill parent width at the deck's 5:8 ratio instead of a fixed pixel
+   *  box (hero fan / daily centre / story). Parent sets the width, so
+   *  layout is reserved before art loads — still no CLS. */
+  fluid?: boolean
+  /** Static art-only thumbnail (Wiki grid): no flip motion, no DOM
+   *  title/badges, one emblem for minors. Lazy by default. */
+  staticThumb?: boolean
 }
 
 type CardSize = NonNullable<TarotCardVisualProps['size']>
@@ -57,7 +64,7 @@ function SuitEmblemSvg({ suit, color }: { suit: TarotSuit; color: string }) {
   )
 }
 
-function CardBackArt() {
+function CardBackArt({ priority = false }: { priority?: boolean }) {
   const [failed, setFailed] = useState(false)
   if (failed) {
     return (
@@ -75,7 +82,8 @@ function CardBackArt() {
       aria-hidden="true"
       width={560}
       height={896}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
       decoding="async"
       draggable={false}
       onError={() => setFailed(true)}
@@ -212,6 +220,45 @@ function MajorArt({
   )
 }
 
+/** Art-only thumb: v3 major art, or minor bg + single suit emblem.
+ *  Aspect box is reserved by the wrapper, so lazy art causes no CLS. */
+function CardThumb({ card }: { card: TarotCard }) {
+  const [failed, setFailed] = useState(false)
+  const palette = ELEMENT_PALETTE[card.element]
+  const majorSrc = majorArtSrc(card)
+  const emblemSrc = suitEmblemSrc(card.suit)
+  if (failed || (!majorSrc && !emblemSrc)) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-[#0D1021]">
+        <div className="h-1/2 w-1/2">
+          <SuitEmblemSvg suit={card.suit} color={palette.text} />
+        </div>
+      </div>
+    )
+  }
+  if (majorSrc) {
+    return (
+      <img src={majorSrc} alt="" aria-hidden="true" width={560} height={896}
+        loading="lazy" decoding="async" draggable={false}
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover" />
+    )
+  }
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-[#0D1021]">
+      <img src={MINOR_BG_SRC} alt="" aria-hidden="true" width={560} height={896}
+        loading="lazy" decoding="async" draggable={false}
+        className="absolute inset-0 h-full w-full object-cover" />
+      <div className="pointer-events-none absolute inset-0"
+        style={{ background: `radial-gradient(circle at 50% 46%, ${palette.glow}, transparent 72%)` }} />
+      <img src={emblemSrc ?? undefined} alt="" aria-hidden="true" width={320} height={320}
+        loading="lazy" decoding="async" draggable={false}
+        onError={() => setFailed(true)}
+        className="absolute top-1/2 left-1/2 w-[68%] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-screen" />
+    </div>
+  )
+}
+
 /* Fixed pixel boxes per size: art loading can never shift layout (no CLS). */
 const SIZE_CLASSES: Record<CardSize, string> = {
   xs: 'w-[74px] h-[116px] rounded-xl',
@@ -230,16 +277,37 @@ export function TarotCardVisual({
   locale = 'en',
   className = '',
   priority = false,
+  fluid = false,
+  staticThumb = false,
 }: TarotCardVisualProps) {
+  const reduceMotion = useReducedMotion()
   const displayCard = card ? resolveTarotCard(card, locale) : undefined
   const palette = displayCard ? ELEMENT_PALETTE[displayCard.element] : ELEMENT_PALETTE.Earth
   const compact = size === 'xs' || size === 'sm'
   const copy = UI_COPY[locale]
   const isMajor = displayCard?.suit === 'Major Arcana'
 
+  if (staticThumb && displayCard) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`relative aspect-[5/8] w-full overflow-hidden rounded-xl bg-[#0D1021] select-none ${className}`}
+        style={{
+          border: `1.2px solid ${highlightHex ?? palette.border}`,
+          boxShadow: `0 10px 26px -10px rgba(0,0,0,0.9), 0 0 18px -10px ${palette.glow}`,
+        }}
+      >
+        <CardThumb card={displayCard} />
+        <span className="absolute top-1.5 left-1.5 rounded-full bg-[#0A1128]/75 px-1.5 py-0.5 font-[var(--font-display)] text-[9px] font-semibold tracking-[0.12em] whitespace-nowrap text-[#F6E2A8] backdrop-blur-[2px]">
+          {displayCard.roman}
+        </span>
+      </div>
+    )
+  }
+
   return (
     <div
-      className={`perspective-1200 select-none ${SIZE_CLASSES[size]} ${className}`}
+      className={`perspective-1200 select-none ${fluid ? 'aspect-[5/8] w-full rounded-2xl' : SIZE_CLASSES[size]} ${className}`}
       onClick={onClick}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
@@ -255,7 +323,7 @@ export function TarotCardVisual({
         className="preserve-3d relative h-full w-full"
         initial={false}
         animate={{ rotateY: isFlipped ? 0 : 180 }}
-        transition={{ type: 'spring', stiffness: 170, damping: 21, mass: 0.95 }}
+        transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 170, damping: 21, mass: 0.95 }}
       >
         {/* Face: v3 photoreal artwork full-bleed; roman/title/element are DOM text
             (EN/JA/zh-TW via resolveTarotCard + UI_COPY, never baked in). */}
@@ -305,7 +373,7 @@ export function TarotCardVisual({
               </div>
               <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#070816]/92 via-[#0A1128]/78 to-transparent px-1.5 pt-4 pb-1.5 text-center">
                 <p
-                  className={`line-clamp-2 font-[var(--font-display)] leading-tight font-semibold tracking-wide text-[#FFF6E0] ${
+                  className={`line-clamp-2 font-[var(--font-display)] leading-tight font-semibold tracking-wide break-words text-[#FFF6E0] ${
                     size === 'xs'
                       ? 'text-[8px]'
                       : size === 'sm'
@@ -328,7 +396,7 @@ export function TarotCardVisual({
         </div>
 
         <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-[inherit]">
-          <CardBackArt />
+          <CardBackArt priority={priority} />
         </div>
       </motion.div>
     </div>
