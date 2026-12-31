@@ -111,7 +111,7 @@
   );
 }
 
-/* Oversized outlined rank numeral for Netflix-style Top Tonight posters */
+/* Oversized outlined rank numeral for editorial poster shelves */
 .editorial-rank-num {
   -webkit-text-stroke: 1.2px rgba(226, 190, 116, 0.55);
   color: rgba(8, 7, 11, 0.55);
@@ -139,4 +139,132 @@
 
 .gold-glow-shadow {
   box-shadow: 0 0 28px -6px rgba(226, 190, 116, 0.36);
+}
+
+/* ------------------------------------------------------------------ */
+/* UI animation system (see docs/UI_ANIMATION.md)                      */
+/* Easing tokens mirror src/utils/motion.ts — keep both in sync.       */
+/* ------------------------------------------------------------------ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-cubic: cubic-bezier(0.32, 0, 0.67, 0);
+  --dur-micro: 160ms;
+  --dur-standard: 240ms;
+  --dur-sheet: 350ms;
+  --dur-story: 450ms;
+}
+
+/* Visible keyboard focus everywhere (mouse/touch unaffected) */
+:focus-visible {
+  outline: 2px solid rgba(226, 190, 116, 0.85);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Liquid glass surface (pattern: rdev/liquid-glass-react, local version).
+   Chromium gets SVG displacement refraction; other engines keep the
+   frosted blur + specular edge, which still reads as glass. */
+.liquid-glass {
+  position: relative;
+  background:
+    linear-gradient(135deg, rgba(247, 242, 232, 0.1), rgba(247, 242, 232, 0.03) 45%, rgba(226, 190, 116, 0.06)),
+    rgba(18, 16, 22, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(247, 242, 232, 0.22),
+    inset 0 -1px 0 rgba(247, 242, 232, 0.05),
+    0 18px 42px rgba(0, 0, 0, 0.85);
+}
+@supports (backdrop-filter: url('#tz-liquid-glass')) {
+  .liquid-glass {
+    backdrop-filter: url('#tz-liquid-glass') blur(6px) saturate(1.6);
+  }
+}
+
+/* Spotlight card glow (pattern: Magic UI MagicCard / React Bits).
+   --spot-x/--spot-y set by useSpotlight; no JS re-render. */
+.spotlight-card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+}
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-standard) var(--ease-out-expo);
+  background: radial-gradient(
+    240px circle at var(--spot-x) var(--spot-y),
+    rgba(226, 190, 116, 0.16),
+    rgba(225, 29, 72, 0.05) 45%,
+    transparent 70%
+  );
+}
+@media (hover: hover) {
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Shimmer CTA (pattern: Magic UI ShimmerButton).
+   One slow champagne sweep; pauses for reduced motion below. */
+.shimmer-cta {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(226, 190, 116, 0.35) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: tz-shimmer 3.2s var(--ease-in-out-quart) infinite;
+}
+@keyframes tz-shimmer {
+  0% { transform: translateX(-120%); }
+  55% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* Animated gradient text for verdict/hero accents (Magic UI pattern) */
+.gradient-gold-text {
+  background: linear-gradient(100deg, #e2be74, #f7f2e8 45%, #e2be74 70%, #b4822c);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tz-gradient-pan 5s var(--ease-in-out-quart) infinite alternate;
+}
+@keyframes tz-gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Reduced motion: kill ambient loops; Motion components check
+   useReducedMotion() individually for transform animations. */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-cta::after,
+  .gradient-gold-text {
+    animation: none;
+  }
+  .spotlight-card::after {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

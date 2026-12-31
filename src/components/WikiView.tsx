@@ -26,6 +26,8 @@ import {
 import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, TarotSuit, ZodiacSign } from '../types'
 import { TarotCardVisual } from './TarotCardVisual'
+import { AnimatedNumber } from './anim/AnimatedNumber'
+import { SPRING } from '../utils/motion'
 
 interface WikiViewProps {
   locale: Locale
@@ -136,18 +138,21 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'tarot'}
           onClick={() => setSubTab('tarot')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
+          className={`relative flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
             subTab === 'tarot'
-              ? 'bg-[#F7F2E8] text-[#08070B]'
+              ? 'text-[#08070B]'
               : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
           }`}
         >
+          {subTab === 'tarot' && (
+            <motion.span layoutId="wiki-subtab-pill" transition={SPRING.pill} className="absolute inset-0 rounded-xl bg-[#F7F2E8]" />
+          )}
           <BookOpen
-            className={`h-3.5 w-3.5 ${
+            className={`relative z-10 h-3.5 w-3.5 ${
               subTab === 'tarot' ? 'text-[#B4822C]' : 'text-[#E2BE74]'
             }`}
           />
-          <span>{copy.wiki.tarotTab}</span>
+          <span className="relative z-10">{copy.wiki.tarotTab}</span>
         </button>
 
         <button
@@ -156,18 +161,21 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
           role="tab"
           aria-selected={subTab === 'zodiac'}
           onClick={() => setSubTab('zodiac')}
-          className={`flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
+          className={`relative flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold transition-colors ${
             subTab === 'zodiac'
-              ? 'bg-[#F7F2E8] text-[#08070B]'
+              ? 'text-[#08070B]'
               : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
           }`}
         >
+          {subTab === 'zodiac' && (
+            <motion.span layoutId="wiki-subtab-pill" transition={SPRING.pill} className="absolute inset-0 rounded-xl bg-[#F7F2E8]" />
+          )}
           <Stars
-            className={`h-3.5 w-3.5 ${
+            className={`relative z-10 h-3.5 w-3.5 ${
               subTab === 'zodiac' ? 'text-[#B4822C]' : 'text-[#E2BE74]'
             }`}
           />
-          <span>{copy.wiki.zodiacTab}</span>
+          <span className="relative z-10">{copy.wiki.zodiacTab}</span>
         </button>
       </div>
 
@@ -218,7 +226,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               )
             })}
             <span className="ml-auto shrink-0 pl-2 text-[10px] font-medium text-[#7C756C]">
-              {copy.wiki.cardsCount(filteredCards.length)}
+              <AnimatedNumber value={filteredCards.length} format={copy.wiki.cardsCount} />
             </span>
           </div>
 
@@ -355,7 +363,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              transition={SPRING.sheet}
               className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">
@@ -554,7 +562,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              transition={SPRING.sheet}
               className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[560px] md:rounded-[28px] md:border"
             >
               <div className="flex items-center justify-between px-5 pt-3 pb-2">

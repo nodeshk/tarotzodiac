@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { BookOpen, Bookmark, Compass, Sparkles } from 'lucide-react'
 import { UI_COPY } from '../data/i18n/ui'
 import type { Locale } from '../types'
+import { AnimatedNumber } from './anim/AnimatedNumber'
+import { SPRING } from '../utils/motion'
 
 export type NavTab = 'discover' | 'daily' | 'wiki' | 'saved'
 
@@ -31,7 +33,7 @@ export function BottomNav({
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-4 md:hidden">
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto flex w-full max-w-[404px] items-center justify-between rounded-full border border-[#F7F2E8]/12 bg-[#121016]/94 px-1.5 py-1.5 shadow-[0_18px_42px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
+        className="liquid-glass pointer-events-auto flex w-full max-w-[404px] items-center justify-between rounded-full border border-[#F7F2E8]/12 px-1.5 py-1.5"
       >
         {navItems.map((item) => {
           const Icon = item.icon
@@ -43,6 +45,7 @@ export function BottomNav({
               id={`nav-tab-${item.id}`}
               type="button"
               onClick={() => onSelectTab(item.id)}
+              aria-current={isActive ? 'page' : undefined}
               className={`relative flex flex-1 items-center justify-center gap-1 rounded-full px-2 py-2.5 text-[11px] font-semibold transition-colors ${
                 isActive ? 'text-[#F7F2E8]' : 'text-[#B8B0A4] hover:text-[#F7F2E8]'
               }`}
@@ -50,7 +53,7 @@ export function BottomNav({
               {isActive && (
                 <motion.span
                   layoutId="bottom-nav-pill"
-                  transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                  transition={SPRING.pill}
                   className="absolute inset-0 rounded-full border border-[#E2BE74]/35 bg-[#E2BE74]/16"
                 />
               )}
@@ -58,9 +61,15 @@ export function BottomNav({
                 <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-[#E2BE74]' : ''}`} />
                 <span>{item.label}</span>
                 {item.id === 'saved' && savedCount > 0 && (
-                  <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D48] px-1 text-[9px] font-bold text-white">
-                    {savedCount}
-                  </span>
+                  <motion.span
+                    key={savedCount}
+                    initial={{ scale: 0.6 }}
+                    animate={{ scale: 1 }}
+                    transition={SPRING.pop}
+                    className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D48] px-1 text-[9px] font-bold text-white"
+                  >
+                    <AnimatedNumber value={savedCount} />
+                  </motion.span>
                 )}
               </span>
             </button>

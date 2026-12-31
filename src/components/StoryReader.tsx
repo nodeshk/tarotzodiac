@@ -9,11 +9,12 @@ import {
   ChevronUp,
   Copy,
   ExternalLink,
+  ImageDown,
   RotateCcw,
   Sparkles,
   X,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   SCENARIOS,
   ZODIAC_SIGNS,
@@ -21,12 +22,20 @@ import {
   getScenarioById,
   getZodiacById,
   resolveCharacter,
+  resolveScenario,
+  resolveTarotCard,
   resolveZodiac,
 } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
 import type { FeedbackRating, Locale, ReadingSession } from '../types'
 import { buildStorySlides, formatShareableReading } from '../utils/readingEngine'
-import { recordAnonymousEvent, submitAnonymousFeedback } from '../utils/telemetry'
+import { track } from '../utils/analytics'
+import { buildCurrentShareUrl } from '../utils/deepLink'
+import {
+  renderVerdictShareCard,
+  shareOrDownloadCard,
+} from '../utils/shareCard'
+import { submitAnonymousFeedback } from '../utils/telemetry'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
 
@@ -46,7 +55,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
   const userSign = resolveZodiac(rawUserSign, locale)
   const partnerSign = rawPartnerSign ? resolveZodiac(rawPartnerSign, locale) : null
 
-  const { slides } = useMemo(
+  const { slides, verdictTitle, verdictSummary } = useMemo(
     () =>
       buildStorySlides(
         scenario,
@@ -64,6 +73,9 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
   const [cardFaceVisible, setCardFaceVisible] = useState(true)
   const [loreExpanded, setLoreExpanded] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [shareCardDone, setShareCardDone] = useState(false)
+  const [shareCardBusy, setShareCardBusy] = useState(false)
+  const verdictTrackedRef = useRef(false)
 
   // Optional anonymous feedback state for the daily self-reasoning loop
   const [feedbackRating, setFeedbackRating] = useState<FeedbackRating | null>(null)
@@ -117,9 +129,29 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [goNext, goPrev, onClose])
 
+  useEffect(() => {
+    if (isLast && !verdictTrackedRef.current) {
+      verdictTrackedRef.current = true
+      track('verdict_viewed', {
+        language: locale,
+        scenario_id: session.scenarioId,
+        character_id: session.characterId,
+        user_sign: session.userSignId,
+        partner_sign: session.partnerSignId ?? undefined,
+        experiment_id: 'EXP-007',
+      })
+    }
+  }, [isLast, locale, session])
+
   const handleShareCopy = async (e: React.MouseEvent) => {
     e.stopPropagation()
-    recordAnonymousEvent('share_click', session.scenarioId, locale)
+    track('share_card_shared', {
+      language: locale,
+      scenario_id: session.scenarioId,
+      character_id: session.characterId,
+      method: 'clipboard_text',
+      experiment_id: 'EXP-007',
+    })
     const shareText = formatShareableReading(
       session,
       rawUserSign,
@@ -143,6 +175,75 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
       setCopied(true)
     }
     window.setTimeout(() => setCopied(false), 2600)
+  }
+
+  const handleShareCardImage = async (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (shareCardBusy) return
+    setShareCardBusy(true)
+    try {
+      const shareUrl = buildCurrentShareUrl({
+        scenarioId: session.scenarioId,
+        locale,
+        utm: {
+          utm_source: 'share_card',
+          utm_medium: 'image',
+          utm_campaign: 'verdict_card',
+          utm_content: session.scenarioId,
+        },
+      })
+      const blob = await renderVerdictShareCard({
+        locale,
+        signPairLabel: partnerSign
+          ? `${userSign.symbol} ${userSign.name} × ${partnerSign.symbol} ${partnerSign.name}`
+          : `${userSign.symbol} ${userSign.name}`,
+        scenarioTitle: resolveScenario(scenario, locale).title,
+        characterName: character.name,
+        characterTitle: character.title,
+        accentHex: character.accent_hex,
+        cards: session.drawnCards.map((d) => {
+          const card = resolveTarotCard(d.card, locale)
+          return {
+            slotLabel: copy.slots[d.slot],
+            name: card.name,
+            roman: card.roman,
+            reversed: d.reversed,
+            reversedLabel: copy.story.reversedTag,
+          }
+        }),
+        verdictTitle,
+        verdictSummary,
+        linkLabel: shareUrl.replace(/^https?:\/\//, ''),
+      })
+      track('share_card_exported', {
+        language: locale,
+        scenario_id: session.scenarioId,
+        character_id: session.characterId,
+        format: 'png_1080x1350',
+        experiment_id: 'EXP-007',
+      })
+      const outcome = await shareOrDownloadCard(
+        blob,
+        `tarotzodiac-${session.scenarioId}-verdict.png`,
+        verdictTitle,
+        `${verdictTitle} — ${shareUrl}`,
+      )
+      if (outcome !== 'cancelled') {
+        track('share_card_shared', {
+          language: locale,
+          scenario_id: session.scenarioId,
+          character_id: session.characterId,
+          method: outcome === 'shared' ? 'web_share' : 'download',
+          experiment_id: 'EXP-007',
+        })
+        setShareCardDone(true)
+        window.setTimeout(() => setShareCardDone(false), 2600)
+      }
+    } catch {
+      // Export is best-effort; text share above remains available.
+    } finally {
+      setShareCardBusy(false)
+    }
   }
 
   const handleSelectFeedback = (rating: FeedbackRating) => {
@@ -209,7 +310,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                   width: idx <= slideIndex ? '100%' : '0%',
                   opacity: idx <= slideIndex ? 1 : 0.3,
                 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
               />
             </div>
           ))}
@@ -275,7 +376,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
               initial={{ opacity: 0, x: direction * 28 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -direction * 28 }}
-              transition={{ duration: 0.28, ease: 'easeOut' }}
+              transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
               className="flex flex-1 flex-col justify-between gap-4"
             >
               {/* UPPER VISUAL CENTERPIECE */}
@@ -324,7 +425,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                     </div>
                     <p className="mt-2 text-[10px] tracking-[0.12em] text-[#B8B0A4] uppercase">
                       {copy.story.tapCardFlip} •{' '}
-                      {currentSlide.drawnCard.card.keywords.join(' · ')}
+                      {resolveTarotCard(currentSlide.drawnCard.card, locale).keywords.join(' · ')}
                     </p>
 
                     {currentSlide.synergy && (
@@ -402,8 +503,8 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       </p>
                       {currentSlide.drawnCard && (
                         <p className="text-[10px] font-medium text-[#F3DCA6]">
-                          {currentSlide.drawnCard.card.archetype} •{' '}
-                          {currentSlide.drawnCard.card.astrology}
+                          {resolveTarotCard(currentSlide.drawnCard.card, locale).archetype} •{' '}
+                          {resolveTarotCard(currentSlide.drawnCard.card, locale).astrology}
                         </p>
                       )}
                     </div>
@@ -459,7 +560,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                                   {copy.story.symbolismLabel}
                                 </p>
                                 <p className="mt-0.5 text-[#F7F2E8]/90">
-                                  {currentSlide.drawnCard.card.symbolism}
+                                  {resolveTarotCard(currentSlide.drawnCard.card, locale).symbolism}
                                 </p>
                               </div>
                               <div>
@@ -467,7 +568,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                                   {copy.story.adviceLabel}
                                 </p>
                                 <p className="mt-0.5 text-[#F7F2E8]">
-                                  {currentSlide.drawnCard.card.advice}
+                                  {resolveTarotCard(currentSlide.drawnCard.card, locale).advice}
                                 </p>
                               </div>
                               <div>
@@ -475,7 +576,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                                   {copy.story.timingLabel}
                                 </p>
                                 <p className="mt-0.5 text-[#F7F2E8]/90">
-                                  {currentSlide.drawnCard.card.timing}
+                                  {resolveTarotCard(currentSlide.drawnCard.card, locale).timing}
                                 </p>
                               </div>
                             </div>
@@ -530,6 +631,26 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                       )}
                     </button>
 
+                    <button
+                      id="share-card-image-btn"
+                      type="button"
+                      onClick={handleShareCardImage}
+                      disabled={shareCardBusy}
+                      className="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#E2BE74]/45 bg-[#E2BE74]/12 px-5 py-3.5 text-xs font-bold tracking-[0.14em] text-[#F3DCA6] uppercase transition-colors hover:bg-[#E2BE74]/22 active:scale-[0.98] disabled:opacity-50"
+                    >
+                      {shareCardDone ? (
+                        <>
+                          <Check className="h-4 w-4" />
+                          {copy.story.shareCardDoneCta}
+                        </>
+                      ) : (
+                        <>
+                          <ImageDown className="h-4 w-4" />
+                          {copy.story.shareCardCta}
+                        </>
+                      )}
+                    </button>
+
                     {/* Optional Anonymous Signal Box feeding the Daily Self-Reasoning Loop */}
                     <div className="rounded-2xl border border-[#F7F2E8]/10 bg-[#121016]/90 p-3">
                       <div className="flex items-center justify-between">
@@ -575,16 +696,15 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                             id="feedback-note-input"
                             type="text"
                             value={feedbackNote}
-                            onChange={(e) => {
-                              const nextNote = e.target.value
-                              setFeedbackNote(nextNote)
-                              if (feedbackRating) {
+                            onChange={(e) => setFeedbackNote(e.target.value)}
+                            onBlur={() => {
+                              if (feedbackRating && feedbackNote.trim()) {
                                 const res = submitAnonymousFeedback({
                                   scenarioId: session.scenarioId,
                                   scenarioTitle: session.scenarioTitle,
                                   locale,
                                   rating: feedbackRating,
-                                  note: nextNote,
+                                  note: feedbackNote,
                                 })
                                 setGithubSignalUrl(res.githubIssueUrl)
                               }

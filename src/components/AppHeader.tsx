@@ -5,6 +5,8 @@ import { ZODIAC_SIGNS, resolveZodiac } from '../data'
 import { LOCALE_OPTIONS, UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, ZodiacSign } from '../types'
 import type { NavTab } from './BottomNav'
+import { AnimatedNumber } from './anim/AnimatedNumber'
+import { SPRING } from '../utils/motion'
 
 interface AppHeaderProps {
   activeTab: NavTab
@@ -91,13 +93,13 @@ export function AppHeader({
                   <span>{item.label}</span>
                   {item.id === 'saved' && savedCount > 0 && (
                     <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E11D48] px-1 text-[9px] font-bold text-white">
-                      {savedCount}
+                      <AnimatedNumber value={savedCount} />
                     </span>
                   )}
                   {isActive && (
                     <motion.span
                       layoutId="desktop-nav-underline"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      transition={SPRING.pill}
                       className="absolute right-3 bottom-0 left-3 h-[2px] rounded-full bg-[#E2BE74]"
                     />
                   )}
@@ -176,7 +178,7 @@ export function AppHeader({
               initial={{ y: 24, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 24, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 340, damping: 32 }}
+              transition={SPRING.sheet}
               className="relative z-10 w-full max-w-[460px] overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] px-5 pt-4 pb-6 shadow-[0_-18px_60px_rgba(0,0,0,0.9)] sm:rounded-[28px] sm:border"
             >
               <div className="flex items-start justify-between gap-3">

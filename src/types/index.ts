@@ -4,6 +4,7 @@ export type ElementType = 'Fire' | 'Water' | 'Air' | 'Earth'
 
 export type CategoryFilter =
   | 'All'
+  | 'Seasonal'
   | 'Reunion / Ex'
   | 'Secret Feelings'
   | 'Situationship'
@@ -108,12 +109,16 @@ export interface Scenario {
   subtitle: string
   category: ScenarioCategory
   character_id: Character['id']
-  readers_today: number
-  readers_display: string
   mood_tag: string
   intensity: number
   is_featured?: boolean
-  shelf_tag: 'trending' | 'reunion' | 'secret' | 'situationship' | 'compatibility'
+  shelf_tag:
+    | 'seasonal'
+    | 'trending'
+    | 'reunion'
+    | 'secret'
+    | 'situationship'
+    | 'compatibility'
   hook_question: string
   poster_accent: string
   slot_prompts: ScenarioSlotPrompts

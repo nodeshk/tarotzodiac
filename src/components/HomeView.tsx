@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Eye, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import {
   CHARACTERS,
@@ -10,15 +10,20 @@ import {
   resolveZodiac,
 } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
+import { TRIGGER_CHIPS, type TriggerId } from '../data/triggers'
 import type { CategoryFilter, Locale, Scenario, ZodiacSign } from '../types'
 import { getTodayKey } from '../utils/storage'
 import { CharacterPortrait } from './CharacterPortrait'
+import { BlurText } from './anim/BlurText'
+import { useSpotlight } from './anim/Spotlight'
+import { SPRING, TRANSITION, staggerDelay } from '../utils/motion'
 import { TarotCardVisual } from './TarotCardVisual'
 
 interface HomeViewProps {
   selectedCategory: CategoryFilter
   onSelectCategory: (category: CategoryFilter) => void
   onSelectScenario: (scenario: Scenario) => void
+  onSelectTrigger: (trigger: TriggerId, scenario: Scenario) => void
   onGoDaily: () => void
   userSign: ZodiacSign
   locale: Locale
@@ -26,6 +31,7 @@ interface HomeViewProps {
 
 const CATEGORIES: CategoryFilter[] = [
   'All',
+  'Seasonal',
   'Reunion / Ex',
   'Secret Feelings',
   'Situationship',
@@ -50,6 +56,7 @@ function PosterScenarioCard({
   const s = resolveScenario(scenario, locale)
   const character = resolveCharacter(getCharacterById(scenario.character_id), locale)
   const copy = UI_COPY[locale]
+  const spotlight = useSpotlight<HTMLButtonElement>()
 
   const posterCard = (
     <motion.button
@@ -58,9 +65,10 @@ function PosterScenarioCard({
       onClick={() => onSelect(scenario)}
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.22) }}
+      transition={{ ...TRANSITION.entrance, delay: staggerDelay(index) }}
+      onPointerMove={spotlight}
       whileTap={{ scale: 0.97 }}
-      className={`group relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] text-left shadow-[0_16px_36px_rgba(0,0,0,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BE74]/35 ${
+      className={`spotlight-card group relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] text-left shadow-[0_16px_36px_rgba(0,0,0,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BE74]/35 ${
         rankNumber
           ? 'z-10 w-[164px] md:w-[196px]'
           : 'w-[172px] snap-start md:w-[210px]'
@@ -83,10 +91,6 @@ function PosterScenarioCard({
           >
             {s.mood_tag}
           </span>
-          <span className="flex shrink-0 items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[9px] font-medium text-[#B8B0A4] backdrop-blur-md">
-            <Eye className="h-2.5 w-2.5 text-[#E2BE74]" />
-            {scenario.readers_display}
-          </span>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 p-3.5">
@@ -100,7 +104,7 @@ function PosterScenarioCard({
             {s.title}
           </h3>
           <p className="mt-1.5 text-[10px] text-[#B8B0A4]">
-            {scenario.readers_display} {copy.home.readersTodaySuffix}
+            {copy.categories[scenario.category]}
           </p>
         </div>
       </div>
@@ -189,6 +193,7 @@ export function HomeView({
   selectedCategory,
   onSelectCategory,
   onSelectScenario,
+  onSelectTrigger,
   onGoDaily,
   userSign,
   locale,
@@ -198,12 +203,20 @@ export function HomeView({
   const [heroIndex, setHeroIndex] = useState(0)
 
   const featuredScenario = SCENARIOS.find((s) => s.is_featured) ?? SCENARIOS[0]
-  const byPopularity = [...SCENARIOS].sort((a, b) => b.readers_today - a.readers_today)
+  // Editorial order only — no popularity counts are shown or implied
+  // anywhere (P0-5). Featured first, then the midnight-question set.
+  const curatedOrder = [
+    featuredScenario,
+    ...SCENARIOS.filter((s) => s.shelf_tag === 'trending'),
+    ...SCENARIOS,
+  ].filter(
+    (scenario, idx, arr) => arr.findIndex((s) => s.id === scenario.id) === idx,
+  )
 
   // Pick top 3 spotlight entries representing distinct guides where available
   const spotlightScenarios: Scenario[] = [featuredScenario]
   const usedGuides = new Set([featuredScenario.character_id])
-  for (const sc of byPopularity) {
+  for (const sc of curatedOrder) {
     if (spotlightScenarios.length >= 3) break
     if (sc.id === featuredScenario.id) continue
     if (!usedGuides.has(sc.character_id)) {
@@ -211,7 +224,7 @@ export function HomeView({
       usedGuides.add(sc.character_id)
     }
   }
-  for (const sc of byPopularity) {
+  for (const sc of curatedOrder) {
     if (spotlightScenarios.length >= 3) break
     if (!spotlightScenarios.some((s) => s.id === sc.id)) {
       spotlightScenarios.push(sc)
@@ -225,7 +238,19 @@ export function HomeView({
     locale,
   )
 
-  const trendingScenarios = byPopularity.slice(0, 6)
+  const seasonalScenarios = SCENARIOS.filter(
+    (s) => s.category === 'Seasonal',
+  )
+  const trendingScenarios = [
+    'ex-midnight-thoughts',
+    'situationship-future',
+    'pull-away-when-close',
+    'should-i-text-first',
+    'secret-crush-confession',
+    'will-they-come-back',
+  ]
+    .map((id) => SCENARIOS.find((s) => s.id === id))
+    .filter((s): s is Scenario => Boolean(s))
   const reunionScenarios = SCENARIOS.filter((s) => s.category === 'Reunion / Ex')
   const secretScenarios = SCENARIOS.filter((s) => s.category === 'Secret Feelings')
   const situationshipScenarios = SCENARIOS.filter((s) => s.category === 'Situationship')
@@ -240,7 +265,7 @@ export function HomeView({
   const heroBadge =
     heroIndex === 0
       ? copy.home.featuredBadge
-      : `${copy.home.topRankedBadge} #${heroIndex + 1}`
+      : copy.home.topRankedBadge
 
   return (
     <div className="pb-28 md:pb-16">
@@ -270,7 +295,7 @@ export function HomeView({
                 {isActive && (
                   <motion.span
                     layoutId="active-category-pill"
-                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                    transition={SPRING.pill}
                     className="absolute inset-0 rounded-full bg-[#F7F2E8]"
                   />
                 )}
@@ -283,6 +308,36 @@ export function HomeView({
 
       {selectedCategory === 'All' ? (
         <div className="space-y-8 pt-4 md:space-y-11 md:pt-6">
+          {/* Trigger-chip shelf (P0-2 / EXP-001): enter by moment */}
+          <section className="px-4 md:px-6" aria-label={copy.home.triggerTitle}>
+            <h2 className="font-[var(--font-display)] text-[17px] font-semibold tracking-wide text-[#F7F2E8] md:text-[20px]">
+              {copy.home.triggerTitle}
+            </h2>
+            <p className="mt-0.5 text-[11px] text-[#7C756C]">
+              {copy.home.triggerSub}
+            </p>
+            <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
+              {TRIGGER_CHIPS.map((chip) => {
+                const scenario = SCENARIOS.find(
+                  (s) => s.id === chip.scenarioId,
+                )
+                if (!scenario) return null
+                return (
+                  <motion.button
+                    key={chip.id}
+                    id={`trigger-chip-${chip.id}`}
+                    type="button"
+                    onClick={() => onSelectTrigger(chip.id, scenario)}
+                    whileTap={{ scale: 0.96 }}
+                    className="shrink-0 rounded-full border border-[#E2BE74]/35 bg-[#17131C] px-4 py-2.5 text-[13px] font-semibold text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/70 hover:bg-[#1E1926]"
+                  >
+                    {chip.labels[locale]}
+                  </motion.button>
+                )
+              })}
+            </div>
+          </section>
+
           {/* Interactive Cinematic Hero Spotlight (Mobile Full-Bleed Poster / Desktop Split Stage) */}
           <section className="px-4 md:px-6">
             <div className="relative overflow-hidden rounded-[28px] border border-[#F7F2E8]/10 bg-[#121016] shadow-[0_26px_64px_rgba(0,0,0,0.85)] md:rounded-[32px]">
@@ -295,13 +350,14 @@ export function HomeView({
                       initial={{ opacity: 0.35, scale: 1.03 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0.35 }}
-                      transition={{ duration: 0.4 }}
+                      transition={TRANSITION.hero}
                       className="h-full w-full"
                     >
                       <CharacterPortrait
                         character={heroGuide}
                         variant="poster"
                         showAura={false}
+                        priority
                         className="h-full w-full"
                       />
                     </motion.div>
@@ -316,9 +372,8 @@ export function HomeView({
                     <span className="text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase drop-shadow">
                       {heroBadge}
                     </span>
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-[#F7F2E8]/85 drop-shadow">
-                      <Eye className="h-3 w-3 text-[#E2BE74]" />
-                      {activeHero.readers_display} {copy.home.readersTodaySuffix}
+                    <span className="text-[11px] font-medium tracking-[0.14em] text-[#F7F2E8]/85 uppercase drop-shadow">
+                      {heroResolved.mood_tag}
                     </span>
                   </div>
                 </div>
@@ -331,9 +386,8 @@ export function HomeView({
                       {heroBadge}
                     </span>
                     <span className="text-[#7C756C]">•</span>
-                    <span className="flex items-center gap-1 text-xs font-medium text-[#B8B0A4]">
-                      <Eye className="h-3.5 w-3.5 text-[#E2BE74]" />
-                      {activeHero.readers_display} {copy.home.readersTodaySuffix}
+                    <span className="text-xs font-medium tracking-[0.14em] text-[#B8B0A4] uppercase">
+                      {heroResolved.mood_tag}
                     </span>
                   </div>
 
@@ -351,7 +405,7 @@ export function HomeView({
                   </div>
 
                   <h1 className="font-[var(--font-serif)] text-[28px] leading-[1.12] font-bold tracking-[-0.02em] text-[#F7F2E8] md:text-[36px] lg:text-[42px]">
-                    {heroResolved.title}
+                    <BlurText key={activeHero.id + locale} text={heroResolved.title} />
                   </h1>
 
                   <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#B8B0A4] md:line-clamp-3 md:text-sm">
@@ -363,7 +417,7 @@ export function HomeView({
                     type="button"
                     onClick={() => onSelectScenario(activeHero)}
                     whileTap={{ scale: 0.985 }}
-                    className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-xs font-bold tracking-[0.12em] text-[#09080C] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-colors hover:bg-white md:mt-6 md:w-auto md:self-start"
+                    className="shimmer-cta mt-4 flex w-full items-center justify-between gap-3 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-xs font-bold tracking-[0.12em] text-[#09080C] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-colors hover:bg-white md:mt-6 md:w-auto md:self-start"
                   >
                     <span className="flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-[#B4822C]" />
@@ -422,14 +476,24 @@ export function HomeView({
             </div>
           </section>
 
-          {/* Ranked Top Tonight Carousel */}
+          {/* Seasonal shelf (P0-7): New Year scenario, January peak */}
+          <CarouselShelf
+            eyebrow={copy.home.shelves.seasonalEyebrow}
+            title={copy.home.shelves.seasonalTitle}
+            scenarios={seasonalScenarios}
+            onSelectScenario={onSelectScenario}
+            locale={locale}
+            shelfKey="seasonal"
+            claimedIds={claimedIds}
+          />
+
+          {/* Midnight Questions Carousel (editorial order, no counts) */}
           <CarouselShelf
             eyebrow={copy.home.shelves.trendingEyebrow}
             title={copy.home.shelves.trendingTitle}
             scenarios={trendingScenarios}
             onSelectScenario={onSelectScenario}
             locale={locale}
-            ranked
             shelfKey="trending"
             claimedIds={claimedIds}
           />
@@ -583,7 +647,7 @@ export function HomeView({
                   onClick={() => onSelectScenario(scenario)}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: idx * 0.05 }}
+                  transition={{ ...TRANSITION.entrance, delay: staggerDelay(idx) }}
                   whileTap={{ scale: 0.97 }}
                   className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] text-left shadow-xl transition-all hover:border-[#E2BE74]/35"
                 >
@@ -602,10 +666,6 @@ export function HomeView({
                       >
                         {s.mood_tag}
                       </span>
-                      <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-black/65 px-2 py-0.5 text-[9px] text-[#B8B0A4] backdrop-blur-md">
-                        <Eye className="h-2.5 w-2.5 text-[#E2BE74]" />
-                        {scenario.readers_display}
-                      </span>
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-3.5">
                       <span
@@ -618,7 +678,7 @@ export function HomeView({
                         {s.title}
                       </h2>
                       <p className="mt-1 text-[10px] text-[#B8B0A4]">
-                        {scenario.readers_display} {copy.home.readersTodaySuffix}
+                        {copy.categories[scenario.category]}
                       </p>
                     </div>
                   </div>

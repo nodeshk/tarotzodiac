@@ -15,6 +15,7 @@ import {
   pickCardOrientation,
   shuffleDeck,
 } from '../utils/readingEngine'
+import { track } from '../utils/analytics'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
 
@@ -92,6 +93,16 @@ export function TarotRitualStage({
       reversed,
     }
 
+    track('ritual_card_picked', {
+      language: locale,
+      scenario_id: scenario.id,
+      character_id: scenario.character_id,
+      slot: slotMeta.key,
+      card_id: card.id,
+      reversed,
+      pick_index: slotPosition + 1,
+      method: 'fan',
+    })
     setPickedIndices((prev) => [...prev, fanIdx])
     setDrawnCards((prev) => [...prev, newDrawn])
 
@@ -120,6 +131,18 @@ export function TarotRitualStage({
     }
 
     const baseLen = drawnCards.length
+    chosen.forEach((fanIdx, offset) => {
+      const slotMeta = SPREAD_SLOTS[baseLen + offset]
+      track('ritual_card_picked', {
+        language: locale,
+        scenario_id: scenario.id,
+        character_id: scenario.character_id,
+        slot: slotMeta.key,
+        card_id: fanCards[fanIdx].id,
+        pick_index: baseLen + offset + 1,
+        method: 'quick_draw',
+      })
+    })
     const added: DrawnCard[] = chosen.map((fanIdx, offset) => {
       const slotMeta = SPREAD_SLOTS[baseLen + offset]
       return {
@@ -219,7 +242,7 @@ export function TarotRitualStage({
                       <motion.div
                         initial={{ y: 42, scale: 0.85, opacity: 0 }}
                         animate={{ y: 0, scale: 1, opacity: 1 }}
-                        transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                        transition={{ type: 'spring', stiffness: 270, damping: 23, mass: 0.95 }}
                       >
                         <TarotCardVisual
                           card={drawn.card}
@@ -345,8 +368,9 @@ export function TarotRitualStage({
                       whileTap={isPicked ? undefined : { scale: 0.96 }}
                       transition={{
                         type: 'spring',
-                        stiffness: 260,
-                        damping: 22,
+                        stiffness: 280,
+                        damping: 24,
+                        mass: 0.9,
                         delay: idx * 0.025,
                       }}
                       style={{ zIndex: idx + 1 }}

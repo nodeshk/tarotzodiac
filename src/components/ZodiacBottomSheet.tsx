@@ -15,6 +15,7 @@ import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, Scenario } from '../types'
 import { computePartnerChemistry } from '../utils/readingEngine'
 import { CharacterPortrait } from './CharacterPortrait'
+import { SPRING, TRANSITION } from '../utils/motion'
 
 interface ZodiacBottomSheetProps {
   scenario: Scenario | null
@@ -72,7 +73,7 @@ export function ZodiacBottomSheet({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={onClose}
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
           />
@@ -81,7 +82,7 @@ export function ZodiacBottomSheet({
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            transition={SPRING.sheet}
             className="relative z-10 flex max-h-[90dvh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[28px] border-x border-t border-[#F7F2E8]/12 bg-[#121016] shadow-[0_-18px_60px_rgba(0,0,0,0.92)] md:max-w-[520px] md:rounded-[28px] md:border"
           >
             <div className="flex items-center justify-between px-5 pt-3 pb-2">
@@ -229,6 +230,7 @@ export function ZodiacBottomSheet({
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
+                      transition={TRANSITION.accordion}
                       className="overflow-hidden"
                     >
                       <div className="grid grid-cols-4 gap-2 pt-1">
@@ -289,7 +291,7 @@ export function ZodiacBottomSheet({
                 id="confirm-zodiac-start-draw"
                 type="button"
                 onClick={() => onConfirm(userSignId, partnerSignId)}
-                className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-sm font-bold tracking-wider text-[#08070B] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-all hover:bg-white active:scale-[0.98]"
+                className="shimmer-cta flex w-full items-center justify-center gap-2 rounded-2xl bg-[#F7F2E8] px-5 py-3.5 text-sm font-bold tracking-wider text-[#08070B] uppercase shadow-[0_12px_30px_-8px_rgba(226,190,116,0.35)] transition-all hover:bg-white active:scale-[0.98]"
               >
                 <Sparkles className="h-4 w-4 text-[#B4822C]" />
                 {copy.sheet.startDrawCta}

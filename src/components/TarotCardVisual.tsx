@@ -276,7 +276,7 @@ export function TarotCardVisual({
         className="preserve-3d relative h-full w-full"
         initial={false}
         animate={{ rotateY: isFlipped ? 0 : 180 }}
-        transition={{ type: 'spring', stiffness: 165, damping: 20, mass: 0.9 }}
+        transition={{ type: 'spring', stiffness: 170, damping: 21, mass: 0.95 }}
       >
         <div
           className="backface-hidden absolute inset-0 overflow-hidden rounded-[inherit] bg-[#110F16]"

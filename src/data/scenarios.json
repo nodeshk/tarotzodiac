@@ -1,12 +1,51 @@
 [
   {
+    "id": "new-year-love-forecast",
+    "title": "Your love story this year: who stays, who fades?",
+    "subtitle": "A New Year reading on the person still on your mind — what the coming months ask of you, and what they may quietly return.",
+    "category": "Seasonal",
+    "character_id": "vespera",
+    "mood_tag": "NEW YEAR",
+    "intensity": 4,
+    "shelf_tag": "seasonal",
+    "hook_question": "Is this the year the silence finally breaks — or the year you stop waiting for it to?",
+    "poster_accent": "#E2BE74",
+    "slot_prompts": {
+      "you": "The energy you carry into this new year",
+      "their_hidden_emotion": "What they have not said out loud as the year turns",
+      "outcome": "Where this connection drifts — or deepens — in the months ahead"
+    },
+    "i18n": {
+      "ja": {
+        "title": "今年の恋の行方——残る人、消えていく人",
+        "subtitle": "年明けに読む、まだ心に残るあの人とのこれから。来る月々があなたに求めること、そして静かに返ってくるかもしれないもの。",
+        "mood_tag": "新年限定",
+        "hook_question": "今年こそ沈黙が破れるのか、それとも待つのをやめる年になるのか？",
+        "slot_prompts": {
+          "you": "新しい年に持ち込む、あなたの今のエネルギー",
+          "their_hidden_emotion": "年が替わる今も、言葉にできていない相手の本音",
+          "outcome": "この先の月々で、この縁が薄れるのか深まるのか"
+        }
+      },
+      "zh-TW": {
+        "title": "今年的愛情走向：誰會留下，誰會淡出？",
+        "subtitle": "新年限定解讀：關於那個仍在你心裡的人——接下來的月份向你要什麼，又可能悄悄還給你什麼。",
+        "mood_tag": "新年限定",
+        "hook_question": "今年會是沉默終於被打破的一年，還是你不再等待的一年？",
+        "slot_prompts": {
+          "you": "你帶進新一年的能量與狀態",
+          "their_hidden_emotion": "跨年之際，對方仍未說出口的心事",
+          "outcome": "接下來的月份裡，這段關係會漸行漸遠，還是慢慢加深"
+        }
+      }
+    }
+  },
+  {
     "id": "ex-midnight-thoughts",
     "title": "What is your ex really thinking right now?",
     "subtitle": "Unfiltered shadow scan of their 2 a.m. memories, pride, and whether they still check your name.",
     "category": "Reunion / Ex",
     "character_id": "vespera",
-    "readers_today": 18420,
-    "readers_display": "18.4k",
     "mood_tag": "NO CONTACT",
     "intensity": 5,
     "is_featured": true,
@@ -49,8 +88,6 @@
     "subtitle": "Decode the hot-and-cold texting, unspoken exclusivity, and whether a real label is coming.",
     "category": "Situationship",
     "character_id": "kael",
-    "readers_today": 15910,
-    "readers_display": "15.9k",
     "mood_tag": "GRAY ZONE",
     "intensity": 5,
     "shelf_tag": "trending",
@@ -92,8 +129,6 @@
     "subtitle": "Uncover the fear, avoidant trigger, or past scar that makes them retreat right after magic.",
     "category": "Secret Feelings",
     "character_id": "sora",
-    "readers_today": 14380,
-    "readers_display": "14.4k",
     "mood_tag": "MIXED SIGNALS",
     "intensity": 4,
     "shelf_tag": "trending",
@@ -135,8 +170,6 @@
     "subtitle": "Read the lingering eye contact, jealous micro-reactions, and what they hide from everyone else.",
     "category": "Secret Feelings",
     "character_id": "sora",
-    "readers_today": 12760,
-    "readers_display": "12.8k",
     "mood_tag": "UNSPOKEN",
     "intensity": 4,
     "shelf_tag": "secret",
@@ -178,8 +211,6 @@
     "subtitle": "Timing forecast on pride vs. longing — and what kind of message arrives if they break silence.",
     "category": "Reunion / Ex",
     "character_id": "kael",
-    "readers_today": 13540,
-    "readers_display": "13.5k",
     "mood_tag": "TIMING",
     "intensity": 5,
     "shelf_tag": "reunion",
@@ -221,8 +252,6 @@
     "subtitle": "A ruthless truth mirror on third-party energy, lingering exes, or pure emotional unavailability.",
     "category": "Secret Feelings",
     "character_id": "vespera",
-    "readers_today": 11290,
-    "readers_display": "11.3k",
     "mood_tag": "SHADOW TRUTH",
     "intensity": 5,
     "shelf_tag": "secret",
@@ -264,8 +293,6 @@
     "subtitle": "Separate real cosmic compatibility from the dopamine rollercoaster that keeps pulling you back.",
     "category": "Compatibility",
     "character_id": "kael",
-    "readers_today": 10840,
-    "readers_display": "10.8k",
     "mood_tag": "DESTINY CHECK",
     "intensity": 4,
     "shelf_tag": "compatibility",
@@ -307,8 +334,6 @@
     "subtitle": "Before you answer that late-night 'I miss you', inspect whether real growth happened in the dark.",
     "category": "Reunion / Ex",
     "character_id": "vespera",
-    "readers_today": 9670,
-    "readers_display": "9.7k",
     "mood_tag": "SECOND CHANCE",
     "intensity": 4,
     "shelf_tag": "reunion",
@@ -350,8 +375,6 @@
     "subtitle": "When replies shrink from paragraphs to dry check-ins, read what shifted behind the screen.",
     "category": "Situationship",
     "character_id": "vespera",
-    "readers_today": 11920,
-    "readers_display": "11.9k",
     "mood_tag": "DRY TEXTS",
     "intensity": 4,
     "shelf_tag": "situationship",
@@ -393,8 +416,6 @@
     "subtitle": "Measure what survives past midnight — emotional safety, long-term rhythm, and zodiac gravity.",
     "category": "Compatibility",
     "character_id": "sora",
-    "readers_today": 9140,
-    "readers_display": "9.1k",
     "mood_tag": "CHEMISTRY",
     "intensity": 4,
     "shelf_tag": "compatibility",
@@ -436,8 +457,6 @@
     "subtitle": "Preview their instinctive reaction before you risk breaking the delicate spell between you.",
     "category": "Situationship",
     "character_id": "sora",
-    "readers_today": 8850,
-    "readers_display": "8.9k",
     "mood_tag": "THE TALK",
     "intensity": 4,
     "shelf_tag": "situationship",
@@ -474,13 +493,52 @@
     }
   },
   {
+    "id": "should-i-text-first",
+    "title": "Should you text first — or wait?",
+    "subtitle": "A timing read on the message you keep drafting: what sending now sets in motion, and what waiting protects.",
+    "category": "Situationship",
+    "character_id": "kael",
+    "mood_tag": "SHOULD I TEXT?",
+    "intensity": 4,
+    "shelf_tag": "situationship",
+    "hook_question": "Is this silence a test, a goodbye, or just a pause before they reach for you?",
+    "poster_accent": "#5EB7C9",
+    "slot_prompts": {
+      "you": "What your message would really be asking for",
+      "their_hidden_emotion": "How they are likely to receive it tonight",
+      "outcome": "What happens next if you send — and if you wait"
+    },
+    "i18n": {
+      "ja": {
+        "title": "先に連絡すべき？ それとも待つべき？",
+        "subtitle": "何度も下書きしては消すあのメッセージのタイミング鑑定。今送ることで動き出すもの、待つことで守れるもの。",
+        "mood_tag": "連絡すべき？",
+        "hook_question": "この沈黙は試されているのか、別れの合図か、それとも相手が手を伸ばす前の間なのか？",
+        "slot_prompts": {
+          "you": "そのメッセージで本当に求めているもの",
+          "their_hidden_emotion": "今夜送ったら、相手はどう受け取るか",
+          "outcome": "送った場合と待った場合、それぞれの次の一手"
+        }
+      },
+      "zh-TW": {
+        "title": "該先傳訊息嗎，還是再等等？",
+        "subtitle": "為那則打了又刪的訊息看時機：現在傳出會推動什麼，等待又能守住什麼。",
+        "mood_tag": "該傳嗎？",
+        "hook_question": "這段沉默是試探、告別，還是對方伸手之前的停頓？",
+        "slot_prompts": {
+          "you": "你這則訊息真正想確認的是什麼",
+          "their_hidden_emotion": "今晚傳出，對方會如何接收",
+          "outcome": "傳出之後，與等待之後，各自會發生什麼"
+        }
+      }
+    }
+  },
+  {
     "id": "power-dynamic-shift",
     "title": "Who holds the power in your zodiac pairing?",
     "subtitle": "Map your hidden attraction loop, blindspots, and how to rebalance devotion without playing games.",
     "category": "Compatibility",
     "character_id": "kael",
-    "readers_today": 7930,
-    "readers_display": "7.9k",
     "mood_tag": "PAIRING SCAN",
     "intensity": 3,
     "shelf_tag": "compatibility",

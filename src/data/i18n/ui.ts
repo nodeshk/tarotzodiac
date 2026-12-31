@@ -27,7 +27,8 @@ export interface UiDictionary {
   slotShort: Record<SpreadSlotKey, string>
   home: {
     featuredBadge: string
-    readersTodaySuffix: string
+    triggerTitle: string
+    triggerSub: string
     readBy: string
     enterSpreadCta: string
     spreadsCount: (n: number) => string
@@ -40,6 +41,8 @@ export interface UiDictionary {
     changeSignTitle: string
     changeSignSub: string
     shelves: {
+      seasonalEyebrow: string
+      seasonalTitle: string
       trendingEyebrow: string
       trendingTitle: string
       reunionEyebrow: string
@@ -90,6 +93,8 @@ export interface UiDictionary {
     savedAutoNotice: string
     shareCta: string
     copiedCta: string
+    shareCardCta: string
+    shareCardDoneCta: string
     replayCta: string
     backToDiscoverCta: string
     backBtn: string
@@ -178,6 +183,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
     },
     categories: {
       All: 'All',
+      Seasonal: 'Seasonal',
       'Reunion / Ex': 'Reunion / Ex',
       'Secret Feelings': 'Secret Feelings',
       Situationship: 'Situationship',
@@ -212,8 +218,9 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       outcome: 'Outcome',
     },
     home: {
-      featuredBadge: '#1 Tonight',
-      readersTodaySuffix: 'readers today',
+      featuredBadge: 'Featured Tonight',
+      triggerTitle: 'What happened tonight?',
+      triggerSub: 'Start from the moment, not the category.',
       readBy: 'Read by',
       enterSpreadCta: 'Enter 3-Card Story Spread',
       spreadsCount: (n) => `${n} spreads`,
@@ -222,12 +229,14 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       dailyTeaserTitle: 'Pull your one-card love omen',
       dailyTeaserCta: 'Draw Now',
       consultGuideCta: 'Consult Guide',
-      topRankedBadge: 'Top Tonight',
+      topRankedBadge: 'Spotlight',
       changeSignTitle: 'Choose Your Zodiac Sign',
       changeSignSub: 'Personalizes your element synergy, daily card & lore affinities.',
       shelves: {
-        trendingEyebrow: 'Most Pulled Right Now',
-        trendingTitle: 'Trending at Midnight',
+        seasonalEyebrow: 'New Year · Limited Season',
+        seasonalTitle: 'Your Year in Love',
+        trendingEyebrow: 'Start With a Question',
+        trendingTitle: 'Midnight Questions',
         reunionEyebrow: 'No Contact & Second Chances',
         reunionTitle: 'Reunion / Ex',
         secretEyebrow: 'Read Between Their Lines',
@@ -280,6 +289,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       savedAutoNotice: 'Automatically saved to your Reading Archive',
       shareCta: 'Share Card Result',
       copiedCta: 'Copied Reading to Clipboard!',
+      shareCardCta: 'Save / Share Verdict Card',
+      shareCardDoneCta: 'Verdict Card Ready',
       replayCta: 'Replay Slides',
       backToDiscoverCta: 'Back to Discover',
       backBtn: 'Back',
@@ -372,6 +383,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
     },
     categories: {
       All: 'すべて',
+      Seasonal: '季節限定',
       'Reunion / Ex': '復縁・元恋人',
       'Secret Feelings': '隠された本音',
       Situationship: '曖昧な関係',
@@ -406,8 +418,9 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       outcome: '結末',
     },
     home: {
-      featuredBadge: '今夜No.1',
-      readersTodaySuffix: '人が鑑定中',
+      featuredBadge: '今夜のおすすめ',
+      triggerTitle: '今夜、何があった？',
+      triggerSub: 'カテゴリではなく、その瞬間から始める。',
       readBy: '案内人:',
       enterSpreadCta: '3枚引きストーリー鑑定へ',
       spreadsCount: (n) => `${n}件の鑑定`,
@@ -416,12 +429,14 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       dailyTeaserTitle: '今日の1枚で恋の空気を視る',
       dailyTeaserCta: '今すぐ引く',
       consultGuideCta: 'この占い師に相談',
-      topRankedBadge: '今夜の人気',
+      topRankedBadge: '注目鑑定',
       changeSignTitle: 'あなたの星座を選択',
       changeSignSub: '相性共鳴・今日の1枚・事典の守護リンクに反映されます。',
       shelves: {
-        trendingEyebrow: '今夜もっとも引かれている',
-        trendingTitle: '深夜のトレンド鑑定',
+        seasonalEyebrow: '新年・季節限定',
+        seasonalTitle: '今年の恋の行方',
+        trendingEyebrow: '問いから始める',
+        trendingTitle: '真夜中の問い',
         reunionEyebrow: '音信不通・やり直しの行方',
         reunionTitle: '復縁・元恋人',
         secretEyebrow: '沈黙の裏にある想い',
@@ -473,6 +488,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       savedAutoNotice: '鑑定履歴に自動保存されました',
       shareCta: '鑑定結果をコピーして共有',
       copiedCta: 'クリップボードにコピーしました！',
+      shareCardCta: '結果カードを保存・共有',
+      shareCardDoneCta: '結果カードを作成しました',
       replayCta: '最初から読み返す',
       backToDiscoverCta: 'トップへ戻る',
       backBtn: '戻る',
@@ -565,6 +582,7 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
     },
     categories: {
       All: '全部',
+      Seasonal: '季節限定',
       'Reunion / Ex': '復合・前任',
       'Secret Feelings': '隱藏真心',
       Situationship: '曖昧關係',
@@ -599,8 +617,9 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       outcome: '走向',
     },
     home: {
-      featuredBadge: '今晚熱度 No.1',
-      readersTodaySuffix: '人今日占卜',
+      featuredBadge: '今晚精選',
+      triggerTitle: '今晚，發生了什麼？',
+      triggerSub: '從那個瞬間開始，而不是從分類開始。',
       readBy: '解牌導師：',
       enterSpreadCta: '進入三牌故事解讀',
       spreadsCount: (n) => `${n} 組牌陣`,
@@ -609,12 +628,14 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       dailyTeaserTitle: '抽取今日一張戀愛指引牌',
       dailyTeaserCta: '立即抽牌',
       consultGuideCta: '預約此導師解牌',
-      topRankedBadge: '今晚熱選',
+      topRankedBadge: '焦點解讀',
       changeSignTitle: '切換你的本命星座',
       changeSignSub: '即時套用至元素共振、每日一牌與星盤守護連結。',
       shelves: {
-        trendingEyebrow: '此刻最多人抽的難題',
-        trendingTitle: '午夜熱門牌陣',
+        seasonalEyebrow: '新年・季節限定',
+        seasonalTitle: '今年的愛情走向',
+        trendingEyebrow: '從一個問題開始',
+        trendingTitle: '午夜的疑問',
         reunionEyebrow: '斷聯・回頭・未完之緣',
         reunionTitle: '復合・前任',
         secretEyebrow: '讀懂已讀不回背後的話',
@@ -666,6 +687,8 @@ export const UI_COPY: Record<Locale, UiDictionary> = {
       savedAutoNotice: '已自動收藏至你的占卜紀錄',
       shareCta: '複製占卜結果卡片',
       copiedCta: '已複製到剪貼簿！',
+      shareCardCta: '儲存／分享結論卡',
+      shareCardDoneCta: '結論卡已準備好',
       replayCta: '重看故事',
       backToDiscoverCta: '返回探索',
       backBtn: '上一頁',

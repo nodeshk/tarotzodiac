@@ -4,7 +4,29 @@ A mobile-first, dark-mode webtoon-inspired static web application combining a **
 
 ---
 
+## Project Aim — Find the Monetization Pattern (Prototype, Not Production)
+
+> **This GitHub project's aim is to find the pattern and the way to monetize** tarot + zodiac relationship readings: which emotional triggers bring users in, which readings they complete and share, what they will pay for, at what price, and how often they return.
+>
+> **The ultimate production site will not be hosted on GitHub.** This repository and GitHub Pages are the prototype and learning environment only — fast, free, and disposable. The long-term site will run on its own domain with a backend for payments, entitlements, analytics, and SEO.
+>
+> Every feature built here should answer: *does it help us learn the monetization pattern faster, or is it production polish to defer until the pattern is proven?* Prototype shortcuts must be labeled throwaway.
+
+Key documents:
+
+- [`docs/MONETIZATION_AND_TRIGGER_PLAN.md`](./docs/MONETIZATION_AND_TRIGGER_PLAN.md) — positioning, market baseline, trigger-point map, funnel, pricing architecture, metrics framework, **adjustment mechanism** (experiment protocol, decision gates, pivot options), work breakdown, and 30/60/90-day roadmap.
+- [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) — long-term deployment plan: environment strategy, target production architecture, what transfers vs. what is throwaway, strangler-fig migration off GitHub, CI/CD, secrets, privacy/compliance, observability, and launch gates.
+- [`docs/EXPERIMENTS.md`](./docs/EXPERIMENTS.md) — experiment log and backlog. Hypotheses, primary metrics, guardrails, and decision rules are recorded **before** each test runs.
+- [`docs/DECISIONS.md`](./docs/DECISIONS.md) — decision log (ADR-lite) for material product, monetization, and architecture choices.
+- [`docs/TASKS.md`](./docs/TASKS.md) — prioritized master task list across site, video, artwork, and code, with execution protocol and approval gates. Muse runs tasks in order once the owner approves a priority block.
+- [`.env.example`](./.env.example) — environment variable contract. Real secrets never go in git; `VITE_*` values are public by definition.
+
+Operating rhythm: weekly funnel review by trigger/language, monthly pivot-or-persevere review against the leap-of-faith assumptions, seasonal campaign retros. See the adjustment mechanism in the monetization plan (§9).
+
+---
+
 ## Table of Contents
+0. [Project Aim — Find the Monetization Pattern](#project-aim--find-the-monetization-pattern-prototype-not-production)
 1. [Architecture & Repository Layout](#architecture--repository-layout)
 2. [Local Development & Verification](#local-development--verification)
 3. [GitHub Pages Deployment Operations](#github-pages-deployment-operations)
@@ -32,6 +54,10 @@ tarotzodiac/
 │       ├── deploy.yml                # Static Vite build & GitHub Pages deployment on push to main
 │       └── daily-routine.yml         # Scheduled 00:00 UTC self-reasoning & metrics collection job
 ├── docs/
+│   ├── MONETIZATION_AND_TRIGGER_PLAN.md  # Aim, trigger map, pricing, metrics, adjustment mechanism, roadmap
+│   ├── DEPLOYMENT.md                     # Long-term production deployment & migration off GitHub
+│   ├── EXPERIMENTS.md                    # Experiment log/backlog (hypothesis before launch)
+│   ├── DECISIONS.md                      # Decision log (ADR-lite)
 │   └── reasoning-logs/
 │       ├── latest-metrics.json       # Aggregated 14-day anonymous feedback & click metrics snapshot
 │       └── YYYY-MM-DD.md             # Daily self-reasoning critique & changelog (auto-generated)

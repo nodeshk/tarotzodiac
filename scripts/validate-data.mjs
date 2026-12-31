@@ -166,6 +166,7 @@ if (charIds.size < 3) {
 }
 
 const validCategories = new Set([
+  'Seasonal',
   'Reunion / Ex',
   'Secret Feelings',
   'Situationship',
@@ -185,6 +186,32 @@ for (const sc of scenarios) {
   }
   if (!sc.i18n?.ja || !sc.i18n?.['zh-TW']) {
     errors.push(`Scenario ${sc.id} missing ja or zh-TW i18n block`)
+  }
+  // P0-5 regression guard: fictional social-proof counts must never return.
+  if ('readers_today' in sc || 'readers_display' in sc) {
+    errors.push(
+      `Scenario ${sc.id} carries fictional readers_today/readers_display (removed in P0-5)`,
+    )
+  }
+  for (const field of ['title', 'subtitle', 'mood_tag', 'hook_question']) {
+    if (!isNonEmptyString(sc[field])) {
+      errors.push(`Scenario ${sc.id} missing or empty ${field}`)
+    }
+    for (const loc of ['ja', 'zh-TW']) {
+      if (!isNonEmptyString(sc.i18n?.[loc]?.[field])) {
+        errors.push(`Scenario ${sc.id} missing ${loc} ${field}`)
+      }
+    }
+  }
+  for (const slot of ['you', 'their_hidden_emotion', 'outcome']) {
+    if (!isNonEmptyString(sc.slot_prompts?.[slot])) {
+      errors.push(`Scenario ${sc.id} missing slot_prompts.${slot}`)
+    }
+    for (const loc of ['ja', 'zh-TW']) {
+      if (!isNonEmptyString(sc.i18n?.[loc]?.slot_prompts?.[slot])) {
+        errors.push(`Scenario ${sc.id} missing ${loc} slot_prompts.${slot}`)
+      }
+    }
   }
 }
 

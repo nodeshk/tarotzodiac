@@ -23,6 +23,7 @@ import {
   loadTodayDailyDraw,
   saveTodayDailyDraw,
 } from '../utils/storage'
+import { track } from '../utils/analytics'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
 
@@ -80,6 +81,15 @@ export function DailyDrawView({
       characterId: randomGuide.id,
     }
 
+    track('daily_draw', {
+      language: locale,
+      character_id: randomGuide.id,
+      user_sign: userSign.id,
+      card_id: picked.id,
+      reversed,
+      is_redraw: Boolean(dailyRecord),
+      source: 'daily',
+    })
     setDailyRecord(nextRecord)
     saveTodayDailyDraw(nextRecord)
     setIsRevealed(false)

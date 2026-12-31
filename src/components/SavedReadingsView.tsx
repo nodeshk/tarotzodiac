@@ -13,6 +13,7 @@ import {
 } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
 import type { Locale, ReadingSession } from '../types'
+import { track } from '../utils/analytics'
 import { formatShareableReading } from '../utils/readingEngine'
 import { CharacterPortrait } from './CharacterPortrait'
 
@@ -48,6 +49,14 @@ export function SavedReadingsView({
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const handleCopy = async (session: ReadingSession) => {
+    track('saved_reading', {
+      language: locale,
+      scenario_id: session.scenarioId,
+      character_id: session.characterId,
+      action: 'shared',
+      method: 'clipboard',
+      source: 'saved',
+    })
     const userSign = getZodiacById(session.userSignId) ?? ZODIAC_SIGNS[7]
     const partnerSign = getZodiacById(session.partnerSignId) ?? null
     const character = getCharacterById(session.characterId)
@@ -135,7 +144,7 @@ export function SavedReadingsView({
                 key={session.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(idx * 0.05, 0.25) }}
+                transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1], delay: Math.min(idx * 0.045, 0.27) }}
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#F7F2E8]/10 bg-[#121016] p-4 shadow-xl"
               >
                 <div>
@@ -195,7 +204,16 @@ export function SavedReadingsView({
                   <button
                     id={`open-saved-${session.id}`}
                     type="button"
-                    onClick={() => onOpenReading(session)}
+                    onClick={() => {
+                          track('saved_reading', {
+                            language: locale,
+                            scenario_id: session.scenarioId,
+                            character_id: session.characterId,
+                            action: 'opened',
+                            source: 'saved',
+                          })
+                          onOpenReading(session)
+                        }}
                     className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#F7F2E8] py-2.5 text-xs font-bold text-[#08070B] transition-colors hover:bg-white"
                   >
                     <Play className="h-3.5 w-3.5 fill-current" />
