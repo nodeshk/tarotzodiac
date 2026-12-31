@@ -34,6 +34,7 @@ execFileSync(
     'src/utils/deepLink.ts',
     'src/utils/analytics.ts',
     'src/utils/shareCard.ts',
+    'src/utils/cardArt.ts',
     '--outDir', buildDir,
     '--module', 'esnext',
     '--target', 'es2022',
@@ -64,7 +65,12 @@ emitFlat('utils/analytics.js', 'analytics.mjs', {
   'import.meta.env': '({})',
   'import.meta': '({})',
 })
-emitFlat('utils/shareCard.js', 'shareCard.mjs')
+emitFlat('utils/cardArt.js', 'cardArt.mjs', {
+  'import.meta.env': "({ BASE_URL: './' })",
+})
+emitFlat('utils/shareCard.js', 'shareCard.mjs', {
+  './cardArt': './cardArt.mjs',
+})
 
 // --- Browser stubs ----------------------------------------------------------
 function makeStorage() {

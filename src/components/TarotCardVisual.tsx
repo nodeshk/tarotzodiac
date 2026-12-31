@@ -1,7 +1,15 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 import { resolveTarotCard } from '../data'
 import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, TarotCard, TarotSuit } from '../types'
+import {
+  CARD_BACK_SRC,
+  CARD_FRAME_SRC,
+  PIP_LAYOUTS,
+  majorArtSrc,
+  suitEmblemSrc,
+} from '../utils/cardArt'
 
 interface TarotCardVisualProps {
   card?: TarotCard
@@ -12,232 +20,205 @@ interface TarotCardVisualProps {
   highlightHex?: string
   locale?: Locale
   className?: string
+  /** Eager-load art (above-the-fold hero card, e.g. Daily Draw). */
+  priority?: boolean
 }
 
+type CardSize = NonNullable<TarotCardVisualProps['size']>
+
+/* Direction C navy/gold. Element accents stay as small badges/glows only;
+   card art itself carries the C palette (navy #0D1021, gold #E8C476). */
 const ELEMENT_PALETTE: Record<
   ElementType,
-  { border: string; glow: string; badge: string; text: string }
+  { border: string; glow: string; text: string }
 > = {
-  Fire: {
-    border: 'rgba(240, 68, 94, 0.56)',
-    glow: 'rgba(240, 68, 94, 0.22)',
-    badge: 'bg-[#F0445E]/16 text-[#FDA4AF] border-[#F0445E]/40',
-    text: '#F0445E',
-  },
-  Water: {
-    border: 'rgba(94, 183, 201, 0.56)',
-    glow: 'rgba(94, 183, 201, 0.22)',
-    badge: 'bg-[#5EB7C9]/16 text-[#A5E3EE] border-[#5EB7C9]/40',
-    text: '#5EB7C9',
-  },
-  Air: {
-    border: 'rgba(203, 213, 225, 0.52)',
-    glow: 'rgba(203, 213, 225, 0.18)',
-    badge: 'bg-[#CBD5E1]/14 text-[#E2E8F0] border-[#CBD5E1]/35',
-    text: '#CBD5E1',
-  },
-  Earth: {
-    border: 'rgba(226, 190, 116, 0.58)',
-    glow: 'rgba(226, 190, 116, 0.22)',
-    badge: 'bg-[#E2BE74]/16 text-[#F3DCA6] border-[#E2BE74]/40',
-    text: '#E2BE74',
-  },
+  Fire: { border: 'rgba(232,138,90,0.55)', glow: 'rgba(232,138,90,0.22)', text: '#E88A5A' },
+  Water: { border: 'rgba(159,212,232,0.55)', glow: 'rgba(159,212,232,0.22)', text: '#9FD4E8' },
+  Air: { border: 'rgba(185,194,216,0.52)', glow: 'rgba(185,194,216,0.18)', text: '#B9C2D8' },
+  Earth: { border: 'rgba(232,196,118,0.58)', glow: 'rgba(232,196,118,0.22)', text: '#E8C476' },
 }
 
+/** Inline emblem kept only as the onError fallback if an art file 404s. */
 function SuitEmblemSvg({ suit, color }: { suit: TarotSuit; color: string }) {
-  switch (suit) {
-    case 'Major Arcana':
-      return (
-        <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <circle
-            cx="50"
-            cy="50"
-            r="39"
-            fill="none"
-            stroke="#E2BE74"
-            strokeWidth="1"
-            strokeOpacity="0.6"
-            strokeDasharray="2.5 3.5"
-          />
-          <polygon
-            points="50,10 60,40 90,50 60,60 50,90 40,60 10,50 40,40"
-            fill={color}
-            fillOpacity="0.18"
-            stroke="#E2BE74"
-            strokeWidth="1.25"
-          />
-          <path
-            d="M58 34 A17 17 0 1 0 58 66 A13 13 0 1 1 58 34 Z"
-            fill="#F3DCA6"
-            fillOpacity="0.92"
-          />
-          <circle cx="50" cy="50" r="3" fill={color} />
-        </svg>
-      )
-    case 'Wands':
-      return (
-        <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <path
-            d="M50 14 C60 28, 64 38, 50 52 C36 38, 40 28, 50 14 Z"
-            fill={color}
-            fillOpacity="0.34"
-            stroke="#E2BE74"
-            strokeWidth="1.35"
-          />
-          <line x1="50" y1="30" x2="50" y2="88" stroke="#E2BE74" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M50 56 L62 46 M50 68 L38 58" stroke="#E2BE74" strokeWidth="1.4" strokeLinecap="round" />
-          <circle cx="50" cy="24" r="2.5" fill="#F3DCA6" />
-        </svg>
-      )
-    case 'Cups':
-      return (
-        <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <path
-            d="M28 28 H72 C72 52, 60 62, 50 62 C40 62, 28 52, 28 28 Z"
-            fill={color}
-            fillOpacity="0.26"
-            stroke="#E2BE74"
-            strokeWidth="1.6"
-          />
-          <line x1="50" y1="62" x2="50" y2="82" stroke="#E2BE74" strokeWidth="2" />
-          <path d="M35 84 H65" stroke="#E2BE74" strokeWidth="2" strokeLinecap="round" />
-          <path
-            d="M42 20 Q50 10 58 20"
-            fill="none"
-            stroke="#7DD3E8"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      )
-    case 'Swords':
-      return (
-        <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <polygon
-            points="50,12 56,28 54,68 46,68 44,28"
-            fill={color}
-            fillOpacity="0.28"
-            stroke="#E2E8F0"
-            strokeWidth="1.4"
-          />
-          <path d="M32 68 H68" stroke="#E2BE74" strokeWidth="2.4" strokeLinecap="round" />
-          <line x1="50" y1="68" x2="50" y2="85" stroke="#E2BE74" strokeWidth="2.2" />
-          <circle cx="50" cy="87" r="3.5" fill="#E2BE74" />
-        </svg>
-      )
-    case 'Pentacles':
-      return (
-        <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
-          <circle
-            cx="50"
-            cy="50"
-            r="34"
-            fill={color}
-            fillOpacity="0.16"
-            stroke="#E2BE74"
-            strokeWidth="1.8"
-          />
-          <polygon
-            points="50,20 59,46 86,46 64,61 72,86 50,71 28,86 36,61 14,46 41,46"
-            fill="none"
-            stroke="#F3DCA6"
-            strokeWidth="1.4"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )
-  }
+  return (
+    <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true">
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#E8C476" strokeWidth="1" strokeOpacity="0.6" strokeDasharray="2.5 3.5" />
+      <polygon
+        points="50,10 60,40 90,50 60,60 50,90 40,60 10,50 40,40"
+        fill={color}
+        fillOpacity="0.18"
+        stroke="#E8C476"
+        strokeWidth="1.25"
+      />
+      <path d="M58 34 A17 17 0 1 0 58 66 A13 13 0 1 1 58 34 Z" fill="#F6E2A8" fillOpacity="0.92" />
+      <circle cx="50" cy="50" r="3" fill={color} />
+      <title>{suit}</title>
+    </svg>
+  )
 }
 
-function CardBackArt({ compact }: { compact: boolean }) {
+function CardBackArt() {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return (
+      <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-[inherit] border border-[#E8C476]/42 bg-[#0D1021] shadow-2xl">
+        <div className="h-1/2 w-1/2">
+          <SuitEmblemSvg suit="Major Arcana" color="#E8C476" />
+        </div>
+      </div>
+    )
+  }
   return (
-    <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[inherit] border border-[#E2BE74]/42 bg-[#0E0C13] p-1.5 shadow-2xl">
+    <img
+      src={CARD_BACK_SRC}
+      alt=""
+      aria-hidden="true"
+      width={600}
+      height={960}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      onError={() => setFailed(true)}
+      className="h-full w-full rounded-[inherit] object-cover shadow-2xl"
+    />
+  )
+}
+
+/** Minor arcana: suit emblems composed in pip layouts (1-10) inside the
+ *  C card frame; courts (11-14) get one large emblem in a medallion with
+ *  rank ticks (Page 1 ... King 4). No baked text - titles stay DOM. */
+function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
+  const [failed, setFailed] = useState(false)
+  const src = suitEmblemSrc(card.suit)
+  const palette = ELEMENT_PALETTE[card.element]
+  if (!src || failed) {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-[#0D1021]">
+        <div className="h-1/2 w-1/2">
+          <SuitEmblemSvg suit={card.suit} color={palette.text} />
+        </div>
+      </div>
+    )
+  }
+  const isCourt = card.number >= 11
+  const pips = PIP_LAYOUTS[card.number] ?? []
+  const pipPct =
+    card.number === 1 ? 52 : card.number >= 9 ? 24 : card.number >= 7 ? 27 : 31
+  return (
+    <div
+      className="absolute inset-0 overflow-hidden bg-[#0D1021]"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 50% 42%, #1B2148 0%, #0D1021 58%, #070816 100%)',
+      }}
+    >
       <div
         className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 48%, rgba(226,190,116,0.18), rgba(225,29,72,0.06) 46%, rgba(8,7,11,0.96) 86%)',
-        }}
+        style={{ background: `radial-gradient(circle at 50% 46%, ${palette.glow}, transparent 72%)` }}
       />
-      <div className="gold-foil-sheen pointer-events-none absolute inset-0" />
-      <div className="relative flex h-full w-full items-center justify-center rounded-lg border border-[#E2BE74]/26">
-        <svg viewBox="0 0 120 180" className="h-full w-full p-1" aria-hidden="true">
-          <rect
-            x="6"
-            y="6"
-            width="108"
-            height="168"
-            rx="6"
-            fill="none"
-            stroke="#E2BE74"
-            strokeOpacity="0.45"
-            strokeWidth="0.9"
-          />
-          {/* Subtle corner star-dot ornaments */}
-          <circle cx="14" cy="14" r="1.4" fill="#E2BE74" fillOpacity="0.65" />
-          <circle cx="106" cy="14" r="1.4" fill="#E2BE74" fillOpacity="0.65" />
-          <circle cx="14" cy="166" r="1.4" fill="#E2BE74" fillOpacity="0.65" />
-          <circle cx="106" cy="166" r="1.4" fill="#E2BE74" fillOpacity="0.65" />
-
-          {/* Astrolabe diamond & orbital rings */}
-          <polygon
-            points="60,20 98,90 60,160 22,90"
-            fill="none"
-            stroke="#E2BE74"
-            strokeOpacity="0.48"
-            strokeWidth="0.9"
-          />
-          <ellipse
-            cx="60"
-            cy="90"
-            rx="42"
-            ry="18"
-            transform="rotate(-24 60 90)"
-            fill="none"
-            stroke="#E2BE74"
-            strokeOpacity="0.28"
-            strokeWidth="0.75"
-          />
-          <ellipse
-            cx="60"
-            cy="90"
-            rx="42"
-            ry="18"
-            transform="rotate(24 60 90)"
-            fill="none"
-            stroke="#E2BE74"
-            strokeOpacity="0.28"
-            strokeWidth="0.75"
-          />
-          <circle
-            cx="60"
-            cy="90"
-            r="25"
-            fill="rgba(226,190,116,0.10)"
-            stroke="#E2BE74"
-            strokeOpacity="0.68"
-            strokeWidth="1"
-          />
-          <path
-            d="M66 74 A16 16 0 1 0 66 106 A12 12 0 1 1 66 74 Z"
-            fill="#E2BE74"
-            fillOpacity="0.9"
-          />
-          {!compact && (
-            <>
-              <circle cx="60" cy="35" r="2" fill="#E2BE74" />
-              <circle cx="60" cy="145" r="2" fill="#E2BE74" />
-              <circle cx="38" cy="90" r="1.5" fill="#CBD5E1" />
-              <circle cx="82" cy="90" r="1.5" fill="#CBD5E1" />
-            </>
-          )}
-        </svg>
-      </div>
+      {isCourt ? (
+        <div className="absolute inset-x-0 top-[16%] bottom-[24%] flex items-center justify-center">
+          <div
+            className="relative flex aspect-square items-center justify-center rounded-full border border-[#E8C476]/55"
+            style={{ width: size === 'xs' ? '72%' : '64%' }}
+          >
+            <div className="absolute inset-[7%] rounded-full border border-[#F6E2A8]/35" />
+            <img
+              src={src}
+              alt=""
+              aria-hidden="true"
+              width={400}
+              height={400}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setFailed(true)}
+              className="w-[78%] object-contain"
+            />
+            <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 gap-[3px]" aria-hidden="true">
+              {Array.from({ length: card.number - 10 }).map((_, i) => (
+                <span key={i} className="h-[5px] w-[5px] rotate-45 bg-[#E8C476]" />
+              ))}
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="absolute inset-x-[9%] top-[15%] bottom-[23%]">
+          {pips.map(([x, y], i) => (
+            <img
+              key={i}
+              src={src}
+              alt=""
+              aria-hidden="true"
+              width={400}
+              height={400}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setFailed(true)}
+              className="absolute -translate-x-1/2 -translate-y-1/2 object-contain"
+              style={{ left: `${x}%`, top: `${y}%`, width: `${pipPct}%` }}
+            />
+          ))}
+        </div>
+      )}
+      <img
+        src={CARD_FRAME_SRC}
+        alt=""
+        aria-hidden="true"
+        width={600}
+        height={960}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      />
     </div>
   )
 }
 
-const SIZE_CLASSES: Record<NonNullable<TarotCardVisualProps['size']>, string> = {
+function MajorArt({
+  card,
+  reversed,
+  priority,
+}: {
+  card: TarotCard
+  reversed: boolean
+  priority?: boolean
+}) {
+  const [failed, setFailed] = useState(false)
+  const src = majorArtSrc(card)
+  const palette = ELEMENT_PALETTE[card.element]
+  if (!src || failed) {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-[#0D1021]">
+        <div className="h-1/2 w-1/2">
+          <SuitEmblemSvg suit={card.suit} color={palette.text} />
+        </div>
+      </div>
+    )
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      width={600}
+      height={960}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      decoding="async"
+      draggable={false}
+      onError={() => setFailed(true)}
+      className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 ${
+        reversed ? 'rotate-180' : ''
+      }`}
+    />
+  )
+}
+
+/* Fixed pixel boxes per size: art loading can never shift layout (no CLS). */
+const SIZE_CLASSES: Record<CardSize, string> = {
   xs: 'w-[74px] h-[116px] rounded-xl',
   sm: 'w-[96px] h-[152px] rounded-xl',
   md: 'w-[144px] h-[228px] rounded-2xl',
@@ -253,11 +234,13 @@ export function TarotCardVisual({
   highlightHex,
   locale = 'en',
   className = '',
+  priority = false,
 }: TarotCardVisualProps) {
   const displayCard = card ? resolveTarotCard(card, locale) : undefined
   const palette = displayCard ? ELEMENT_PALETTE[displayCard.element] : ELEMENT_PALETTE.Earth
   const compact = size === 'xs' || size === 'sm'
   const copy = UI_COPY[locale]
+  const isMajor = displayCard?.suit === 'Major Arcana'
 
   return (
     <div
@@ -265,6 +248,7 @@ export function TarotCardVisual({
       onClick={onClick}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
+      aria-label={displayCard ? displayCard.name : undefined}
       onKeyDown={(e) => {
         if (onClick && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault()
@@ -278,62 +262,53 @@ export function TarotCardVisual({
         animate={{ rotateY: isFlipped ? 0 : 180 }}
         transition={{ type: 'spring', stiffness: 170, damping: 21, mass: 0.95 }}
       >
+        {/* Face: C artwork full-bleed; roman/title/element are DOM text
+            (EN/JA/zh-TW via resolveTarotCard + UI_COPY, never baked in). */}
         <div
-          className="backface-hidden absolute inset-0 overflow-hidden rounded-[inherit] bg-[#110F16]"
+          className="backface-hidden absolute inset-0 overflow-hidden rounded-[inherit] bg-[#0D1021]"
           style={{
             border: `1.2px solid ${highlightHex ?? palette.border}`,
             boxShadow: `0 14px 34px -8px rgba(0,0,0,0.9), 0 0 24px -8px ${palette.glow}`,
           }}
         >
           {displayCard && (
-            <div className="relative flex h-full w-full flex-col justify-between p-2 text-center">
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background: `radial-gradient(circle at 50% 42%, ${palette.glow}, transparent 72%)`,
-                }}
-              />
+            <>
+              <div className={reversed && !isMajor ? 'absolute inset-0 rotate-180' : 'absolute inset-0'}>
+                {isMajor ? (
+                  <MajorArt card={displayCard} reversed={reversed} priority={priority} />
+                ) : (
+                  <MinorArt card={displayCard} size={size} />
+                )}
+              </div>
               <div className="gold-foil-sheen pointer-events-none absolute inset-0" />
-              {/* Double gilded hairline frame */}
-              <div className="pointer-events-none absolute inset-1.5 rounded-[inherit] border border-[#E2BE74]/26" />
-              {!compact && (
-                <>
-                  <div className="pointer-events-none absolute inset-2.5 rounded-[inherit] border border-[#E2BE74]/12" />
-                  <span className="pointer-events-none absolute top-2 left-2 h-1.5 w-1.5 border-t border-l border-[#E2BE74]/55" />
-                  <span className="pointer-events-none absolute top-2 right-2 h-1.5 w-1.5 border-t border-r border-[#E2BE74]/55" />
-                  <span className="pointer-events-none absolute bottom-2 left-2 h-1.5 w-1.5 border-b border-l border-[#E2BE74]/55" />
-                  <span className="pointer-events-none absolute bottom-2 right-2 h-1.5 w-1.5 border-b border-r border-[#E2BE74]/55" />
-                </>
-              )}
-
-              <div className="relative z-10 flex items-center justify-between px-1 pt-0.5">
-                <span className="font-[var(--font-display)] text-[9px] font-semibold tracking-[0.18em] text-[#E2BE74]">
+              <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between px-2 pt-1.5">
+                <span
+                  className={`rounded-full bg-[#0A1128]/72 font-[var(--font-display)] font-semibold tracking-[0.18em] text-[#F6E2A8] backdrop-blur-[2px] ${
+                    compact ? 'px-1.5 py-px text-[8px]' : 'px-2 py-0.5 text-[10px]'
+                  }`}
+                >
                   {displayCard.roman}
                 </span>
                 {reversed ? (
-                  <span className="rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/15 px-1.5 py-0.5 text-[7px] font-bold tracking-wider text-[#FDA4AF] uppercase">
+                  <span className="rounded-full border border-[#E8A0B4]/50 bg-[#0A1128]/78 px-1.5 py-0.5 text-[7px] font-bold tracking-wider text-[#F3C6D2] uppercase backdrop-blur-[2px]">
                     {locale === 'en' ? 'REV' : copy.story.reversedTag}
                   </span>
                 ) : (
-                  <span className="text-[8px] font-medium tracking-wider text-[#B8B0A4] uppercase">
+                  <span
+                    className={`rounded-full bg-[#0A1128]/72 font-medium tracking-wider uppercase backdrop-blur-[2px] ${
+                      compact ? 'px-1.5 py-px text-[7px]' : 'px-2 py-0.5 text-[8px]'
+                    }`}
+                    style={{ color: palette.text }}
+                  >
                     {locale === 'en'
                       ? displayCard.element.slice(0, 3)
                       : copy.elements[displayCard.element]}
                   </span>
                 )}
               </div>
-
-              <div
-                className={`relative z-10 mx-auto flex items-center justify-center transition-transform duration-500 ${
-                  compact ? 'h-12 w-12' : size === 'lg' ? 'h-28 w-28' : 'h-20 w-20'
-                } ${reversed ? 'rotate-180' : ''}`}
-              >
-                <SuitEmblemSvg suit={displayCard.suit} color={palette.text} />
-              </div>
-
-              <div className="relative z-10 space-y-0.5 px-1 pb-0.5">
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[#070816]/92 via-[#0A1128]/78 to-transparent px-1.5 pt-4 pb-1.5 text-center">
                 <p
-                  className={`font-[var(--font-display)] leading-tight font-semibold tracking-wide text-[#F7F2E8] ${
+                  className={`line-clamp-2 font-[var(--font-display)] leading-tight font-semibold tracking-wide text-[#FFF6E0] ${
                     size === 'xs'
                       ? 'text-[8px]'
                       : size === 'sm'
@@ -346,17 +321,17 @@ export function TarotCardVisual({
                   {displayCard.name}
                 </p>
                 {!compact && (
-                  <p className="text-[9px] tracking-[0.16em] text-[#E2BE74]/80 uppercase">
+                  <p className="mt-0.5 text-[9px] tracking-[0.16em] text-[#E8C476] uppercase">
                     {copy.suits[displayCard.suit]}
                   </p>
                 )}
               </div>
-            </div>
+            </>
           )}
         </div>
 
         <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-[inherit]">
-          <CardBackArt compact={compact} />
+          <CardBackArt />
         </div>
       </motion.div>
     </div>

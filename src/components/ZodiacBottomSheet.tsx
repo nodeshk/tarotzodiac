@@ -16,6 +16,7 @@ import type { ElementType, Locale, Scenario } from '../types'
 import { computePartnerChemistry } from '../utils/readingEngine'
 import { CharacterPortrait } from './CharacterPortrait'
 import { SPRING, TRANSITION } from '../utils/motion'
+import { ZodiacIcon } from './ZodiacIcon'
 
 interface ZodiacBottomSheetProps {
   scenario: Scenario | null
@@ -151,7 +152,7 @@ export function ZodiacBottomSheet({
                             : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/65 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                         }`}
                       >
-                        <span className="text-lg leading-none">{sign.symbol}</span>
+                        <ZodiacIcon signId={sign.id} fallbackSymbol={sign.symbol} className="h-9 w-9" />
                         <span className="mt-1 text-[11px] font-semibold">
                           {sign.name}
                         </span>
@@ -251,9 +252,7 @@ export function ZodiacBottomSheet({
                                   : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/65 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                               }`}
                             >
-                              <span className="text-base leading-none">
-                                {sign.symbol}
-                              </span>
+                              <ZodiacIcon signId={sign.id} fallbackSymbol={sign.symbol} className="h-8 w-8" />
                               <span className="mt-1 text-[10px] font-semibold">
                                 {sign.name}
                               </span>

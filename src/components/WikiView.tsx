@@ -26,6 +26,7 @@ import {
 import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, TarotSuit, ZodiacSign } from '../types'
 import { TarotCardVisual } from './TarotCardVisual'
+import { ElementIcon, ZodiacIcon } from './ZodiacIcon'
 import { AnimatedNumber } from './anim/AnimatedNumber'
 import { SPRING } from '../utils/motion'
 
@@ -309,9 +310,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
 
                 <div className="relative z-10">
                   <div className="flex items-start justify-between">
-                    <span className="text-2xl leading-none text-[#F7F2E8]">
-                      {rawSign.symbol}
-                    </span>
+                    <ZodiacIcon signId={rawSign.id} fallbackSymbol={rawSign.symbol} className="h-11 w-11" />
                     <span
                       className="rounded-full px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase"
                       style={{
@@ -319,6 +318,7 @@ export function WikiView({ locale, userSign }: WikiViewProps) {
                         color: elColor,
                       }}
                     >
+                      <ElementIcon element={rawSign.element} className="mr-1 inline-block h-3.5 w-3.5 align-[-3px]" />
                       {copy.elements[rawSign.element]}
                     </span>
                   </div>

@@ -1,0 +1,76 @@
+import type { ElementType, TarotCard, TarotSuit } from '../types'
+
+/**
+ * Direction C (navy/gold) artwork URLs. vite base is './' (GitHub Pages
+ * subpath), so every asset URL is built from BASE_URL — never absolute.
+ * Public files are not hashed; bump ART_VERSION when art is redrawn.
+ */
+const BASE = import.meta.env.BASE_URL
+const ART_VERSION = '?v=c1'
+
+export const CARD_BACK_SRC = `${BASE}images/tarot/card-back.svg${ART_VERSION}`
+export const CARD_FRAME_SRC = `${BASE}images/tarot/card-frame.svg${ART_VERSION}`
+
+export type CBackground = 'home' | 'ritual' | 'verdict'
+export function backgroundSrc(kind: CBackground): string {
+  return `${BASE}images/bg/bg-${kind}.svg${ART_VERSION}`
+}
+
+/** C background with a navy scrim baked into the layer stack so muted
+ *  text keeps AA contrast over the lightest glow of the texture. */
+export function backgroundStyle(kind: CBackground): { backgroundImage: string } {
+  return {
+    backgroundImage: `linear-gradient(rgba(10,17,40,0.58), rgba(10,17,40,0.72)), url(${backgroundSrc(kind)})`,
+  }
+}
+
+/** Major art filename == tarot.json card id (major-00-fool … major-21-world). */
+export function majorArtSrc(card: Pick<TarotCard, 'id' | 'suit'>): string | null {
+  return card.suit === 'Major Arcana'
+    ? `${BASE}images/tarot/major/${card.id}.svg${ART_VERSION}`
+    : null
+}
+
+const SUIT_FILE: Record<Exclude<TarotSuit, 'Major Arcana'>, string> = {
+  Wands: 'wands',
+  Cups: 'cups',
+  Swords: 'swords',
+  Pentacles: 'pentacles',
+}
+export function suitEmblemSrc(suit: TarotSuit): string | null {
+  return suit === 'Major Arcana'
+    ? null
+    : `${BASE}images/tarot/suits/suit-${SUIT_FILE[suit]}.svg${ART_VERSION}`
+}
+
+export function zodiacIconSrc(signId: string): string {
+  return `${BASE}images/zodiac/${signId}.svg${ART_VERSION}`
+}
+export function elementIconSrc(element: ElementType): string {
+  return `${BASE}images/zodiac/${element.toLowerCase()}.svg${ART_VERSION}`
+}
+
+/** Pip centres [x%, y%] inside the minor art field; count = card.number. */
+export const PIP_LAYOUTS: Record<number, ReadonlyArray<readonly [number, number]>> = {
+  1: [[50, 50]],
+  2: [[50, 27], [50, 73]],
+  3: [[50, 21], [50, 50], [50, 79]],
+  4: [[31, 27], [69, 27], [31, 73], [69, 73]],
+  5: [[31, 23], [69, 23], [50, 50], [31, 77], [69, 77]],
+  6: [[31, 21], [69, 21], [31, 50], [69, 50], [31, 79], [69, 79]],
+  7: [[31, 19], [69, 19], [50, 35], [31, 51], [69, 51], [31, 81], [69, 81]],
+  8: [[31, 17], [69, 17], [31, 39], [69, 39], [31, 61], [69, 61], [31, 83], [69, 83]],
+  9: [[31, 16], [69, 16], [31, 38], [50, 50], [69, 38], [31, 62], [69, 62], [31, 84], [69, 84]],
+  10: [[31, 14], [50, 25], [69, 14], [31, 38], [69, 38], [31, 62], [69, 62], [31, 86], [50, 75], [69, 86]],
+}
+
+/** Warm the browser cache for drawn/fan majors before the flip. */
+export function preloadCardArt(cards: Array<Pick<TarotCard, 'id' | 'suit'>>): void {
+  for (const card of cards) {
+    const src = majorArtSrc(card) ?? suitEmblemSrc(card.suit)
+    if (src) {
+      const img = new Image()
+      img.src = src
+    }
+  }
+}

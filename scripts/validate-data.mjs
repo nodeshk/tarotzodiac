@@ -215,6 +215,36 @@ for (const sc of scenarios) {
   }
 }
 
+// Direction C artwork: every major id, suit emblem, back/frame, zodiac +
+// element icon, background and favicon must exist under public/.
+const cAssets = [
+  ...tarot
+    .filter((c) => c.suit === 'Major Arcana')
+    .map((c) => `public/images/tarot/major/${c.id}.svg`),
+  'public/images/tarot/card-back.svg',
+  'public/images/tarot/card-frame.svg',
+  ...['wands', 'cups', 'swords', 'pentacles'].map(
+    (suit) => `public/images/tarot/suits/suit-${suit}.svg`,
+  ),
+  ...zodiac.map((z) => `public/images/zodiac/${z.id}.svg`),
+  ...['fire', 'earth', 'air', 'water'].map(
+    (el) => `public/images/zodiac/${el}.svg`,
+  ),
+  ...['home', 'ritual', 'verdict'].map(
+    (kind) => `public/images/bg/bg-${kind}.svg`,
+  ),
+  'public/favicon.svg',
+  'public/favicon-16.png',
+  'public/favicon-32.png',
+  'public/favicon-180.png',
+  'public/favicon-512.png',
+]
+for (const asset of cAssets) {
+  if (!fs.existsSync(asset) || fs.statSync(asset).size === 0) {
+    errors.push(`Direction C asset missing or empty: ${asset}`)
+  }
+}
+
 if (errors.length > 0) {
   console.error('Data validation failed:\n' + errors.map((e) => `- ${e}`).join('\n'))
   process.exit(1)

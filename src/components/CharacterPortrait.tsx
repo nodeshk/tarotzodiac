@@ -8,6 +8,7 @@ interface CharacterPortraitProps {
   showAura?: boolean
   /** Above-the-fold hero only: eager + fetchpriority high. Default lazy. */
   priority?: boolean
+  expression?: 'neutral' | 'knowing-smile' | 'concerned' | 'surprised'
 }
 
 function SvgMysticPortrait({ character }: { character: Character }) {
@@ -127,9 +128,13 @@ export function CharacterPortrait({
   className = '',
   showAura = true,
   priority = false,
+  expression,
 }: CharacterPortraitProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
-  const imgFailed = failedSrc === character.portrait_image
+  const portraitSrc = expression
+    ? `./images/characters/expressions/${character.id}-${expression}.jpg`
+    : character.portrait_image
+  const imgFailed = failedSrc === portraitSrc
 
   const auraStyle = showAura
     ? {
@@ -147,10 +152,10 @@ export function CharacterPortrait({
     >
       {!imgFailed ? (
         <img
-          key={character.portrait_image}
-          src={character.portrait_image}
+          key={portraitSrc}
+          src={portraitSrc}
           alt={character.full_title}
-          onError={() => setFailedSrc(character.portrait_image)}
+          onError={() => setFailedSrc(portraitSrc)}
           width={540}
           height={720}
           loading={priority ? 'eager' : 'lazy'}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Pentacles">
+<title>Pentacles</title><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B2148"/><stop offset=".45" stop-color="#0D1021"/><stop offset="1" stop-color="#070816"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#3A4278" stop-opacity=".85"/><stop offset=".6" stop-color="#1B2148" stop-opacity=".35"/><stop offset="1" stop-color="#0D1021" stop-opacity="0"/></radialGradient>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5A1E"/><stop offset=".28" stop-color="#E8C47A"/><stop offset=".52" stop-color="#FFF0C0"/><stop offset=".76" stop-color="#C9963C"/><stop offset="1" stop-color="#F6E3B4"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".46" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<clipPath id="cardClip"><rect x="6" y="6" width="588" height="948" rx="42"/></clipPath>
+<clipPath id="panelClip"><rect x="48" y="48" width="504" height="864" rx="30"/></clipPath>
+</defs>
+<circle cx="200" cy="200" r="168" fill="#0D1021" opacity=".0"/>
+<circle cx="200" cy="196" r="128" fill="url(#foil)"/><circle cx="200" cy="196" r="107.52" fill="none" stroke="#0D1021" stroke-width="7" opacity=".55"/><polygon points="200.0,103.8 254.2,270.6 112.4,167.5 287.6,167.5 145.8,270.6" fill="none" stroke="#0D1021" stroke-width="11" stroke-linejoin="round" opacity=".8"/><path d="M0 -42 Q 31.5 0 0 42 Q -31.5 0 0 -42 Z" fill="#A8D8B0" opacity="0.95" transform="translate(84 322) rotate(-45)"/><path d="M0 -42 Q 31.5 0 0 42 Q -31.5 0 0 -42 Z" fill="#A8D8B0" opacity="0.95" transform="translate(316 322) rotate(45)"/><path d="M200 20 L205.28 38.72 L224 44 L205.28 49.28 L200 68 L194.72 49.28 L176 44 L194.72 38.72 Z" fill="#F6E3B4" opacity="0.9"/>
+</svg>

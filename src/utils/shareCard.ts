@@ -1,11 +1,19 @@
-import type { Locale } from '../types'
+import type { Locale, TarotSuit } from '../types'
+import {
+  backgroundSrc,
+  majorArtSrc,
+  suitEmblemSrc,
+  zodiacIconSrc,
+} from './cardArt'
 
 /**
  * Verdict share-card image export (P0-6 / EXP-007).
- * Canvas-generated PNG, 1080×1350 (4:5 — feeds + stories-safe crop):
- * sign pair, the 3 drawn cards, one-line verdict, character name,
- * brand + deep link. No image assets or fonts are fetched: system serif
- * fallbacks keep export working offline and in every language.
+ * Canvas-generated PNG, 1080x1350 (4:5, per Direction C share spec):
+ * navy/gold bg-verdict texture, double gold frame, sign icons, the 3
+ * drawn cards with C artwork, one-line verdict, character name, brand +
+ * deep link. Art loads same-origin; any failed image falls back to the
+ * text panel so export still works offline. All text is drawn in code
+ * (EN/JA/zh-TW), never baked into art.
  */
 
 export const SHARE_CARD_WIDTH = 1080
@@ -19,12 +27,23 @@ export interface ShareCardCard {
   roman: string
   reversed: boolean
   reversedLabel: string
+  /** For C artwork lookup; optional so text-only callers still work. */
+  cardId?: string
+  suit?: TarotSuit
+  number?: number
+}
+
+export interface ShareCardSign {
+  id: string
+  name: string
 }
 
 export interface ShareCardInput {
   locale: Locale
-  /** e.g. "♏ Scorpio × ♓ Pisces" or single sign label. */
+  /** e.g. "Scorpio × Pisces" or single sign label (text fallback). */
   signPairLabel: string
+  /** Sign icons drawn beside the label when provided. */
+  signs?: ShareCardSign[]
   scenarioTitle: string
   characterName: string
   characterTitle: string
@@ -121,7 +140,7 @@ function drawStars(ctx: CanvasRenderingContext2D, accentHex: string): void {
     const y = next() * SHARE_CARD_HEIGHT
     const r = next() * 2.1 + 0.5
     ctx.globalAlpha = 0.16 + next() * 0.5
-    ctx.fillStyle = i % 9 === 0 ? accentHex : '#F7F2E8'
+    ctx.fillStyle = i % 9 === 0 ? accentHex : '#FFF6E0'
     ctx.beginPath()
     ctx.arc(x, y, r, 0, Math.PI * 2)
     ctx.fill()
@@ -129,9 +148,57 @@ function drawStars(ctx: CanvasRenderingContext2D, accentHex: string): void {
   ctx.globalAlpha = 1
 }
 
-export function renderVerdictShareCard(
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image()
+    img.onload = () => resolve(img)
+    img.onerror = () => resolve(null)
+    img.src = src
+  })
+}
+
+function drawCover(
+  ctx: CanvasRenderingContext2D,
+  img: HTMLImageElement,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+): void {
+  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight)
+  const dw = img.naturalWidth * scale
+  const dh = img.naturalHeight * scale
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(x, y, w, h)
+  ctx.clip()
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
+  ctx.restore()
+}
+
+export async function renderVerdictShareCard(
   input: ShareCardInput,
 ): Promise<Blob> {
+  // Load C artwork up front; nulls degrade to text panels below.
+  const [bgImg, signImgs, cardImgs] = await Promise.all([
+    loadImage(backgroundSrc('verdict')),
+    Promise.all((input.signs ?? []).map((sign) => loadImage(zodiacIconSrc(sign.id)))),
+    Promise.all(
+      input.cards.slice(0, 3).map((card) => {
+        const src =
+          card.cardId && card.suit
+            ? (majorArtSrc({ id: card.cardId, suit: card.suit }) ??
+              suitEmblemSrc(card.suit))
+            : null
+        return src ? loadImage(src) : Promise.resolve(null)
+      }),
+    ),
+  ])
+  try {
+    await document.fonts.ready
+  } catch {
+    // Font readiness is best-effort; canvas falls back to system serif.
+  }
   const canvas = document.createElement('canvas')
   canvas.width = SHARE_CARD_WIDTH
   canvas.height = SHARE_CARD_HEIGHT
@@ -143,13 +210,32 @@ export function renderVerdictShareCard(
   const margin = 84
   const contentWidth = W - margin * 2
 
-  // Background: deep velvet gradient + accent glow + stars.
+  // Background: C navy gradient, then bg-verdict texture over it.
   const bg = ctx.createLinearGradient(0, 0, 0, SHARE_CARD_HEIGHT)
-  bg.addColorStop(0, '#14111C')
-  bg.addColorStop(0.55, '#0B0910')
-  bg.addColorStop(1, '#08070B')
+  bg.addColorStop(0, '#0E1738')
+  bg.addColorStop(0.55, '#0A1128')
+  bg.addColorStop(1, '#070816')
   ctx.fillStyle = bg
   ctx.fillRect(0, 0, W, SHARE_CARD_HEIGHT)
+  if (bgImg) {
+    // Crop the left portion so the verdict texture's centre seam (spec:
+    // share card has no seam) falls outside the frame.
+    ctx.drawImage(
+      bgImg,
+      0,
+      0,
+      bgImg.naturalWidth * 0.62,
+      bgImg.naturalHeight,
+      0,
+      0,
+      W,
+      SHARE_CARD_HEIGHT,
+    )
+    // Navy scrim: spec wants the verdict recipe without its centre seam
+    // and text never sits on the lightest glow.
+    ctx.fillStyle = 'rgba(10,17,40,0.62)'
+    ctx.fillRect(0, 0, W, SHARE_CARD_HEIGHT)
+  }
   const glow = ctx.createRadialGradient(centerX, 330, 40, centerX, 330, 560)
   glow.addColorStop(0, `${input.accentHex}33`)
   glow.addColorStop(1, 'transparent')
@@ -157,26 +243,43 @@ export function renderVerdictShareCard(
   ctx.fillRect(0, 0, W, 900)
   drawStars(ctx, input.accentHex)
 
-  // Hairline frame.
-  ctx.strokeStyle = 'rgba(226,190,116,0.4)'
+  // Double gold frame (share spec: outer inset 36 r36, inner inset 56 r28).
+  ctx.strokeStyle = '#E8C476'
+  ctx.lineWidth = 5
+  ctx.beginPath()
+  ctx.roundRect(36, 36, W - 72, SHARE_CARD_HEIGHT - 72, 36)
+  ctx.stroke()
+  ctx.strokeStyle = 'rgba(246,226,168,0.6)'
   ctx.lineWidth = 2
-  ctx.strokeRect(36, 36, W - 72, SHARE_CARD_HEIGHT - 72)
+  ctx.beginPath()
+  ctx.roundRect(56, 56, W - 112, SHARE_CARD_HEIGHT - 112, 28)
+  ctx.stroke()
 
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
 
   // Brand.
-  ctx.fillStyle = '#E2BE74'
+  ctx.fillStyle = '#F6E2A8'
   ctx.font = `700 30px ${SANS}`
   ctx.fillText(BRAND_LINE[input.locale], centerX, 128)
 
-  // Sign pair.
-  ctx.fillStyle = '#F7F2E8'
+  // Sign pair: C zodiac icons flanking the label when available.
+  ctx.fillStyle = '#FFF6E0'
   ctx.font = `600 54px ${SERIF}`
   ctx.fillText(input.signPairLabel, centerX, 208)
+  const labelW = ctx.measureText(input.signPairLabel).width
+  signImgs.forEach((img, i) => {
+    if (!img) return
+    const size = 72
+    const x =
+      signImgs.length > 1 && i === 1
+        ? centerX + labelW / 2 + 24
+        : centerX - labelW / 2 - 24 - size
+    ctx.drawImage(img, x, 208 - size + 14, size, size)
+  })
 
   // Scenario title.
-  ctx.fillStyle = '#B8B0A4'
+  ctx.fillStyle = '#B9C2D8'
   ctx.font = `italic 500 36px ${SERIF}`
   const titleLines = wrapTextLines(
     input.scenarioTitle,
@@ -193,8 +296,8 @@ export function renderVerdictShareCard(
   const panelY = 392
   input.cards.slice(0, 3).forEach((card, i) => {
     const x = margin + i * (panelW + panelGap)
-    ctx.fillStyle = 'rgba(18,16,22,0.92)'
-    ctx.strokeStyle = `${input.accentHex}66`
+    ctx.fillStyle = 'rgba(14,23,56,0.92)'
+    ctx.strokeStyle = 'rgba(232,196,118,0.55)'
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.roundRect(x, panelY, panelW, panelH, 26)
@@ -202,27 +305,62 @@ export function renderVerdictShareCard(
     ctx.stroke()
 
     const cx = x + panelW / 2
-    ctx.fillStyle = '#E2BE74'
-    ctx.font = `700 44px ${SERIF}`
-    ctx.fillText(card.roman, cx, panelY + 84)
+    const art = cardImgs[i]
+    if (art) {
+      // C artwork fills the panel top; text sits below it.
+      ctx.save()
+      ctx.beginPath()
+      ctx.roundRect(x + 10, panelY + 10, panelW - 20, 196, 18)
+      ctx.clip()
+      if (card.suit === 'Major Arcana') {
+        if (card.reversed) {
+          ctx.translate(cx, panelY + 108)
+          ctx.rotate(Math.PI)
+          ctx.translate(-cx, -(panelY + 108))
+        }
+        drawCover(ctx, art, x + 10, panelY + 10, panelW - 20, 196)
+      } else {
+        ctx.fillStyle = '#0D1021'
+        ctx.fillRect(x + 10, panelY + 10, panelW - 20, 196)
+        const emblem = card.number && card.number >= 11 ? 156 : 140
+        ctx.drawImage(art, cx - emblem / 2, panelY + 108 - emblem / 2, emblem, emblem)
+      }
+      ctx.restore()
+    }
+    ctx.fillStyle = '#E8C476'
+    ctx.font = `700 40px ${SERIF}`
+    ctx.fillText(card.roman, cx, panelY + (art ? 248 : 84))
 
-    ctx.fillStyle = '#F7F2E8'
-    ctx.font = `600 37px ${SERIF}`
+    ctx.fillStyle = '#FFF6E0'
+    ctx.font = `600 34px ${SERIF}`
     const nameLines = wrapTextLines(
       card.name,
       panelW - 36,
       (s) => ctx.measureText(s).width,
-      3,
+      art ? 2 : 3,
     )
-    drawCenteredLines(ctx, nameLines, cx, panelY + 168, 46)
+    drawCenteredLines(ctx, nameLines, cx, panelY + (art ? 292 : 168), 42)
 
     if (card.reversed) {
       ctx.fillStyle = '#F3DCA6'
       ctx.font = `600 26px ${SANS}`
-      ctx.fillText(card.reversedLabel, cx, panelY + panelH - 92)
+      // Reversed badge rides on the art corner so it never collides
+      // with a two-line name or the slot label.
+      if (art) {
+        ctx.font = `700 22px ${SANS}`
+        const badgeW = ctx.measureText(card.reversedLabel).width + 28
+        ctx.fillStyle = 'rgba(10,17,40,0.85)'
+        ctx.beginPath()
+        ctx.roundRect(x + panelW - badgeW - 18, panelY + 18, badgeW, 36, 18)
+        ctx.fill()
+        ctx.fillStyle = '#F3C6D2'
+        ctx.fillText(card.reversedLabel, x + panelW - badgeW / 2 - 18, panelY + 43)
+      } else {
+        ctx.fillText(card.reversedLabel, cx, panelY + panelH - 92)
+      }
     }
 
-    ctx.fillStyle = '#8A8174'
+    ctx.fillStyle = '#B9C2D8'
     ctx.font = `600 23px ${SANS}`
     const slotLines = wrapTextLines(
       card.slotLabel.toUpperCase(),
@@ -230,17 +368,17 @@ export function renderVerdictShareCard(
       (s) => ctx.measureText(s).width,
       2,
     )
-    drawCenteredLines(ctx, slotLines, cx, panelY + panelH - 48, 30)
+    drawCenteredLines(ctx, slotLines, cx, panelY + panelH - 24 - (slotLines.length - 1) * 30, 30)
   })
 
   // Verdict.
   let y = panelY + panelH + 92
-  ctx.fillStyle = '#E2BE74'
+  ctx.fillStyle = '#E8C476'
   ctx.font = `700 27px ${SANS}`
   ctx.fillText(VERDICT_LABEL[input.locale], centerX, y)
 
   y += 66
-  ctx.fillStyle = '#F7F2E8'
+  ctx.fillStyle = '#FFF6E0'
   ctx.font = `700 52px ${SERIF}`
   const verdictLines = wrapTextLines(
     input.verdictTitle,
@@ -251,7 +389,7 @@ export function renderVerdictShareCard(
   y = drawCenteredLines(ctx, verdictLines, centerX, y, 62)
 
   y += 18
-  ctx.fillStyle = '#CFC6B8'
+  ctx.fillStyle = '#B9C2D8'
   ctx.font = `italic 500 35px ${SERIF}`
   const summaryLines = wrapTextLines(
     oneLineVerdict(input.verdictSummary),
@@ -269,9 +407,15 @@ export function renderVerdictShareCard(
     centerX,
     SHARE_CARD_HEIGHT - 142,
   )
-  ctx.fillStyle = '#8A8174'
-  ctx.font = `500 27px ${SANS}`
-  ctx.fillText(input.linkLabel, centerX, SHARE_CARD_HEIGHT - 92)
+  ctx.fillStyle = '#A8D8EA'
+  const displayLink = input.linkLabel.split('?')[0]
+  let linkSize = 27
+  ctx.font = `500 ${linkSize}px ${SANS}`
+  while (ctx.measureText(displayLink).width > contentWidth && linkSize > 17) {
+    linkSize -= 1
+    ctx.font = `500 ${linkSize}px ${SANS}`
+  }
+  ctx.fillText(displayLink, centerX, SHARE_CARD_HEIGHT - 92)
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => {

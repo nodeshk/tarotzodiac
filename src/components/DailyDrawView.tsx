@@ -26,6 +26,7 @@ import {
 import { track } from '../utils/analytics'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
+import { ZodiacIcon } from './ZodiacIcon'
 
 interface DailyDrawViewProps {
   userSign: ZodiacSign
@@ -160,7 +161,7 @@ export function DailyDrawView({
                   : 'border-[#F7F2E8]/10 bg-[#121016] text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
               }`}
             >
-              <span>{sign.symbol}</span>
+              <ZodiacIcon signId={sign.id} fallbackSymbol={sign.symbol} className="h-5 w-5" />
               <span>{sign.name}</span>
             </button>
           )
@@ -193,6 +194,7 @@ export function DailyDrawView({
               }
             }}
             className="cursor-pointer"
+            priority
           />
 
           {!drawnCard ? (

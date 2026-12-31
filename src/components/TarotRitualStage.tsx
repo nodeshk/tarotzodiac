@@ -18,6 +18,8 @@ import {
 import { track } from '../utils/analytics'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
+import { ZodiacIcon } from './ZodiacIcon'
+import { backgroundStyle, preloadCardArt } from '../utils/cardArt'
 
 interface TarotRitualStageProps {
   scenario: Scenario
@@ -52,6 +54,11 @@ export function TarotRitualStage({
   const [pickedIndices, setPickedIndices] = useState<number[]>([])
   const [drawnCards, setDrawnCards] = useState<DrawnCard[]>([])
   const [flippedSlots, setFlippedSlots] = useState<boolean[]>([false, false, false])
+
+  // Warm C card art for the dealt fan so flips never wait on the network.
+  useEffect(() => {
+    preloadCardArt(fanCards)
+  }, [fanCards])
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -169,7 +176,10 @@ export function TarotRitualStage({
   }
 
   return (
-    <div className="velvet-atmosphere fixed inset-0 z-50 flex justify-center bg-[#08070B]">
+    <div
+      className="c-bg fixed inset-0 z-50 flex justify-center bg-[#0A1128]"
+      style={backgroundStyle('ritual')}
+    >
       {/* Subtle Celestial Wheel Watermark behind stage */}
       <svg
         viewBox="0 0 400 400"
@@ -194,10 +204,17 @@ export function TarotRitualStage({
             />
             <div className="min-w-0">
               <p className="text-[10px] font-bold tracking-[0.14em] text-[#E2BE74] uppercase">
-                {resolvedUser.symbol} {resolvedUser.name}
-                {resolvedPartner
-                  ? ` × ${resolvedPartner.symbol} ${resolvedPartner.name}`
-                  : ''}
+                <ZodiacIcon signId={resolvedUser.id} fallbackSymbol={resolvedUser.symbol} className="mr-1 inline-block h-4 w-4 align-[-3px]" />
+                {resolvedUser.name}
+                {resolvedPartner ? (
+                  <>
+                    {' × '}
+                    <ZodiacIcon signId={resolvedPartner.id} fallbackSymbol={resolvedPartner.symbol} className="mr-1 inline-block h-4 w-4 align-[-3px]" />
+                    {resolvedPartner.name}
+                  </>
+                ) : (
+                  ''
+                )}
               </p>
               <p className="max-w-[230px] truncate text-xs font-semibold text-[#F7F2E8] md:max-w-[420px]">
                 {resolvedScenario.title}

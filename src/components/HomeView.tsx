@@ -18,6 +18,8 @@ import { BlurText } from './anim/BlurText'
 import { useSpotlight } from './anim/Spotlight'
 import { SPRING, TRANSITION, staggerDelay } from '../utils/motion'
 import { TarotCardVisual } from './TarotCardVisual'
+import { ZodiacIcon } from './ZodiacIcon'
+import { backgroundStyle } from '../utils/cardArt'
 
 interface HomeViewProps {
   selectedCategory: CategoryFilter
@@ -268,9 +270,12 @@ export function HomeView({
       : copy.home.topRankedBadge
 
   return (
-    <div className="pb-28 md:pb-16">
+    <div
+      className="c-bg pb-28 md:pb-16"
+      style={backgroundStyle('home')}
+    >
       {/* Sticky Category Filter Bar directly beneath the unified top bar */}
-      <div className="sticky top-14 z-30 border-b border-[#F7F2E8]/[0.06] bg-[#08070B]/88 backdrop-blur-xl md:top-16">
+      <div className="sticky top-14 z-30 border-b border-[#F7F2E8]/[0.06] bg-[#0A1128]/88 backdrop-blur-xl md:top-16">
         <div
           className="no-scrollbar mx-auto flex max-w-[1160px] gap-2 overflow-x-auto px-4 py-3 md:px-6"
           role="tablist"
@@ -313,7 +318,7 @@ export function HomeView({
             <h2 className="font-[var(--font-display)] text-[17px] font-semibold tracking-wide text-[#F7F2E8] md:text-[20px]">
               {copy.home.triggerTitle}
             </h2>
-            <p className="mt-0.5 text-[11px] text-[#7C756C]">
+            <p className="mt-0.5 text-[11px] text-[#B9C2D8]">
               {copy.home.triggerSub}
             </p>
             <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0">
@@ -511,9 +516,12 @@ export function HomeView({
                   <TarotCardVisual isFlipped={false} size="xs" locale={locale} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase">
-                    {copy.home.dailyTeaserEyebrow} · {getTodayKey()} ·{' '}
-                    {resolvedUserSign.symbol} {resolvedUserSign.name}
+                  <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] font-bold tracking-[0.2em] text-[#E2BE74] uppercase">
+                    <span>
+                      {copy.home.dailyTeaserEyebrow} · {getTodayKey()} ·
+                    </span>
+                    <ZodiacIcon signId={resolvedUserSign.id} fallbackSymbol={resolvedUserSign.symbol} className="h-4 w-4" />
+                    <span>{resolvedUserSign.name}</span>
                   </p>
                   <h2 className="mt-1 font-[var(--font-serif)] text-lg font-bold text-[#F7F2E8] md:text-2xl">
                     {copy.home.dailyTeaserTitle}

@@ -38,6 +38,8 @@ import {
 import { submitAnonymousFeedback } from '../utils/telemetry'
 import { CharacterPortrait } from './CharacterPortrait'
 import { TarotCardVisual } from './TarotCardVisual'
+import { ZodiacIcon } from './ZodiacIcon'
+import { backgroundStyle } from '../utils/cardArt'
 
 interface StoryReaderProps {
   session: ReadingSession
@@ -84,6 +86,16 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
   const [githubSignalUrl, setGithubSignalUrl] = useState<string | null>(null)
 
   const currentSlide = slides[slideIndex]
+  const beatExpression =
+    currentSlide.kind === 'opening'
+      ? 'knowing-smile'
+      : currentSlide.kind === 'card'
+        ? currentSlide.drawnCard?.reversed
+          ? 'surprised'
+          : 'concerned'
+        : currentSlide.kind === 'synthesis'
+          ? 'concerned'
+          : 'knowing-smile'
   const isFirst = slideIndex === 0
   const isLast = slideIndex === slides.length - 1
 
@@ -195,8 +207,14 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
       const blob = await renderVerdictShareCard({
         locale,
         signPairLabel: partnerSign
-          ? `${userSign.symbol} ${userSign.name} × ${partnerSign.symbol} ${partnerSign.name}`
-          : `${userSign.symbol} ${userSign.name}`,
+          ? `${userSign.name} × ${partnerSign.name}`
+          : userSign.name,
+        signs: partnerSign && rawPartnerSign
+          ? [
+              { id: rawUserSign.id, name: userSign.name },
+              { id: rawPartnerSign.id, name: partnerSign.name },
+            ]
+          : [{ id: rawUserSign.id, name: userSign.name }],
         scenarioTitle: resolveScenario(scenario, locale).title,
         characterName: character.name,
         characterTitle: character.title,
@@ -209,6 +227,9 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
             roman: card.roman,
             reversed: d.reversed,
             reversedLabel: copy.story.reversedTag,
+            cardId: d.card.id,
+            suit: d.card.suit,
+            number: d.card.number,
           }
         }),
         verdictTitle,
@@ -261,7 +282,8 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#08070B]"
+      className="c-bg fixed inset-0 z-50 flex items-center justify-center bg-[#0A1128]"
+      style={backgroundStyle('verdict')}
       role="dialog"
       aria-modal="true"
       aria-label="Visual Novel Tarot Story Reader"
@@ -271,6 +293,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
         <CharacterPortrait
           character={character}
           variant="story"
+          expression={beatExpression}
           showAura={false}
           className="h-full w-full scale-110 opacity-20 blur-2xl"
         />
@@ -278,11 +301,12 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
       </div>
 
       {/* Centered Cinema Story Frame */}
-      <div className="relative flex h-[100dvh] w-full max-w-[460px] flex-col overflow-hidden bg-[#08070B] shadow-[0_24px_80px_rgba(0,0,0,0.95)] md:my-4 md:h-[calc(100dvh-2rem)] md:rounded-[28px] md:border md:border-[#F7F2E8]/12">
+      <div className="relative flex h-[100dvh] w-full max-w-[460px] flex-col overflow-hidden bg-[#0A1128]/55 shadow-[0_24px_80px_rgba(0,0,0,0.95)] md:my-4 md:h-[calc(100dvh-2rem)] md:rounded-[28px] md:border md:border-[#F7F2E8]/12">
         <div className="pointer-events-none absolute inset-0">
           <CharacterPortrait
             character={character}
             variant="story"
+            expression={beatExpression}
             showAura={false}
             className="h-full w-full scale-105 opacity-32 blur-[1px]"
           />
@@ -322,6 +346,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
             <CharacterPortrait
               character={character}
               variant="avatar"
+              expression={beatExpression}
               showAura={false}
               className="h-10 w-10 rounded-full border border-[#F7F2E8]/20"
             />
@@ -331,8 +356,16 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                   {character.name}
                 </span>
                 <span className="rounded bg-[#F7F2E8]/10 px-1.5 py-0.5 text-[9px] font-semibold text-[#E2BE74]">
-                  {userSign.symbol} {userSign.name}
-                  {partnerSign ? ` × ${partnerSign.symbol}` : ''}
+                            <ZodiacIcon signId={rawUserSign.id} fallbackSymbol={userSign.symbol} className="mr-1 inline-block h-4 w-4 align-[-3px]" />
+                            {userSign.name}
+                            {partnerSign ? (
+                              <>
+                                {' × '}
+                                <ZodiacIcon signId={rawPartnerSign?.id ?? ''} fallbackSymbol={partnerSign.symbol} className="inline-block h-4 w-4 align-[-3px]" />
+                              </>
+                            ) : (
+                              ''
+                            )}
                 </span>
               </div>
               <p className="text-[10px] tracking-[0.14em] text-[#B8B0A4] uppercase">
@@ -397,6 +430,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
                     <CharacterPortrait
                       character={character}
                       variant="poster"
+                      expression={beatExpression}
                       className="h-[210px] w-[158px] rounded-2xl border border-[#F7F2E8]/15"
                     />
                     <h2 className="mt-4 max-w-[340px] font-[var(--font-serif)] text-[24px] leading-[1.18] font-bold text-[#F7F2E8]">
@@ -477,7 +511,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
               {/* LOWER EDITORIAL VISUAL NOVEL DIALOGUE PLAQUE (hairline sections, zero nested card clutter) */}
               <div className="space-y-3">
-                <div className="relative overflow-hidden rounded-3xl border border-[#F7F2E8]/12 bg-[#121016]/92 p-4 shadow-[0_14px_40px_rgba(0,0,0,0.88)] backdrop-blur-xl">
+                <div className="c-glass relative overflow-hidden p-4 shadow-[0_14px_40px_rgba(0,0,0,0.88)]">
                   <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E2BE74]/55 to-transparent" />
 
                   <div className="mb-2 flex items-center justify-between">

@@ -7,6 +7,7 @@ import type { ElementType, Locale, ZodiacSign } from '../types'
 import type { NavTab } from './BottomNav'
 import { AnimatedNumber } from './anim/AnimatedNumber'
 import { SPRING } from '../utils/motion'
+import { ZodiacIcon } from './ZodiacIcon'
 
 interface AppHeaderProps {
   activeTab: NavTab
@@ -47,7 +48,7 @@ export function AppHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#F7F2E8]/[0.07] bg-[#08070B]/85 backdrop-blur-2xl">
+      <header className="sticky top-0 z-40 border-b border-[#F7F2E8]/[0.07] bg-[#0A1128]/85 backdrop-blur-2xl">
         <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between gap-2 px-4 md:h-16 md:px-6">
           {/* Brand Wordmark */}
           <button
@@ -144,9 +145,7 @@ export function AppHeader({
               aria-label={`${resolvedUserSign.name} — ${copy.home.changeSignTitle}`}
               className="flex items-center gap-1 rounded-full border border-[#F7F2E8]/12 bg-[#121016] px-2.5 py-1 text-xs font-medium text-[#F7F2E8] transition-colors hover:border-[#E2BE74]/45"
             >
-              <span className="text-sm leading-none text-[#E2BE74]">
-                {resolvedUserSign.symbol}
-              </span>
+              <ZodiacIcon signId={resolvedUserSign.id} fallbackSymbol={resolvedUserSign.symbol} className="h-5 w-5" />
               <span className="hidden max-w-[76px] truncate min-[370px]:inline">
                 {resolvedUserSign.name}
               </span>
@@ -220,7 +219,7 @@ export function AppHeader({
                           : 'border-[#F7F2E8]/[0.08] bg-[#08070B]/70 text-[#B8B0A4] hover:border-[#F7F2E8]/22 hover:text-[#F7F2E8]'
                       }`}
                     >
-                      <span className="text-lg leading-none">{rawSign.symbol}</span>
+                      <ZodiacIcon signId={rawSign.id} fallbackSymbol={rawSign.symbol} className="h-9 w-9" />
                       <span className="mt-1 text-[11px] font-semibold">
                         {sign.name}
                       </span>

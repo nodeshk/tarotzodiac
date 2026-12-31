@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scorpio">
+<title>Scorpio — TarotZodiac C direction</title>
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#24365F"/><stop offset=".55" stop-color="#16244A"/><stop offset="1" stop-color="#0A1128"/>
+</linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity=".20"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#glass)" stroke="#E8C476" stroke-width="2.4"/>
+<rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#sheen)"/>
+<path d="M13.0 50.0 L13.0 24.0 L13.0 22.9 L13.2 21.9 L13.4 21.0 L13.7 20.3 L14.0 19.5 L14.4 18.9 L14.9 18.4 L15.3 18.0 L15.8 17.7 L16.4 17.4 L16.9 17.3 L17.5 17.2 L18.1 17.3 L18.6 17.4 L19.2 17.7 L19.7 18.0 L20.1 18.4 L20.6 18.9 L21.0 19.5 L21.3 20.2 L21.6 21.0 L21.8 21.9 L22.0 22.9 L22.0 24.0" fill="none" stroke="#E8C476" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M22.0 26.0 L22.0 24.0 L22.0 22.9 L22.2 21.9 L22.4 21.0 L22.7 20.3 L23.0 19.5 L23.4 18.9 L23.9 18.4 L24.3 18.0 L24.8 17.7 L25.4 17.4 L25.9 17.3 L26.5 17.2 L27.1 17.3 L27.6 17.4 L28.2 17.7 L28.7 18.0 L29.1 18.4 L29.6 18.9 L30.0 19.5 L30.3 20.2 L30.6 21.0 L30.8 21.9 L31.0 22.9 L31.0 24.0 L31.4 41.0 L31.9 41.9 L32.4 42.7 L33.0 43.4 L33.7 44.1 L34.4 44.7 L35.1 45.2 L35.9 45.6 L36.7 46.0 L37.5 46.3 L38.4 46.5 L39.2 46.6 L40.1 46.7 L41.0 46.7 L41.9 46.6 L42.8 46.4 L43.6 46.1 L44.5 45.8 L45.3 45.3 L46.1 44.8 L46.9 44.3 L47.7 43.6 L48.3 42.8 L49.0 42.0" fill="none" stroke="#E8C476" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.0 42.0 L41.0 41.0" fill="none" stroke="#E8C476" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49.0 42.0 L48.0 50.0" fill="none" stroke="#E8C476" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
