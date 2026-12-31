@@ -5,7 +5,7 @@ import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, TarotCard, TarotSuit } from '../types'
 import {
   CARD_BACK_SRC,
-  CARD_FRAME_SRC,
+  MINOR_BG_SRC,
   PIP_LAYOUTS,
   majorArtSrc,
   suitEmblemSrc,
@@ -73,8 +73,8 @@ function CardBackArt() {
       src={CARD_BACK_SRC}
       alt=""
       aria-hidden="true"
-      width={600}
-      height={960}
+      width={560}
+      height={896}
       loading="lazy"
       decoding="async"
       draggable={false}
@@ -84,8 +84,9 @@ function CardBackArt() {
   )
 }
 
-/** Minor arcana: suit emblems composed in pip layouts (1-10) inside the
- *  C card frame; courts (11-14) get one large emblem in a medallion with
+/** Minor arcana: photoreal suit emblems composed in pip layouts (1-10)
+ *  over the v3 navy-velvet minor background (screen blend drops the
+ *  emblems' black ground); courts (11-14) get one large emblem in a medallion with
  *  rank ticks (Page 1 ... King 4). No baked text - titles stay DOM. */
 function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
   const [failed, setFailed] = useState(false)
@@ -105,13 +106,18 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
   const pipPct =
     card.number === 1 ? 52 : card.number >= 9 ? 24 : card.number >= 7 ? 27 : 31
   return (
-    <div
-      className="absolute inset-0 overflow-hidden bg-[#0D1021]"
-      style={{
-        backgroundImage:
-          'radial-gradient(circle at 50% 42%, #1B2148 0%, #0D1021 58%, #070816 100%)',
-      }}
-    >
+    <div className="absolute inset-0 overflow-hidden bg-[#0D1021]">
+      <img
+        src={MINOR_BG_SRC}
+        alt=""
+        aria-hidden="true"
+        width={560}
+        height={896}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
       <div
         className="pointer-events-none absolute inset-0"
         style={{ background: `radial-gradient(circle at 50% 46%, ${palette.glow}, transparent 72%)` }}
@@ -127,13 +133,13 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
               src={src}
               alt=""
               aria-hidden="true"
-              width={400}
-              height={400}
+              width={320}
+              height={320}
               loading="lazy"
               decoding="async"
               draggable={false}
               onError={() => setFailed(true)}
-              className="w-[78%] object-contain"
+              className="w-[86%] object-contain mix-blend-screen"
             />
             <span className="absolute -top-1 left-1/2 flex -translate-x-1/2 gap-[3px]" aria-hidden="true">
               {Array.from({ length: card.number - 10 }).map((_, i) => (
@@ -150,29 +156,18 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
               src={src}
               alt=""
               aria-hidden="true"
-              width={400}
-              height={400}
+              width={320}
+              height={320}
               loading="lazy"
               decoding="async"
               draggable={false}
               onError={() => setFailed(true)}
-              className="absolute -translate-x-1/2 -translate-y-1/2 object-contain"
+              className="absolute -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-screen"
               style={{ left: `${x}%`, top: `${y}%`, width: `${pipPct}%` }}
             />
           ))}
         </div>
       )}
-      <img
-        src={CARD_FRAME_SRC}
-        alt=""
-        aria-hidden="true"
-        width={600}
-        height={960}
-        loading="lazy"
-        decoding="async"
-        draggable={false}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      />
     </div>
   )
 }
@@ -203,8 +198,8 @@ function MajorArt({
       src={src}
       alt=""
       aria-hidden="true"
-      width={600}
-      height={960}
+      width={560}
+      height={896}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : undefined}
       decoding="async"
@@ -262,7 +257,7 @@ export function TarotCardVisual({
         animate={{ rotateY: isFlipped ? 0 : 180 }}
         transition={{ type: 'spring', stiffness: 170, damping: 21, mass: 0.95 }}
       >
-        {/* Face: C artwork full-bleed; roman/title/element are DOM text
+        {/* Face: v3 photoreal artwork full-bleed; roman/title/element are DOM text
             (EN/JA/zh-TW via resolveTarotCard + UI_COPY, never baked in). */}
         <div
           className="backface-hidden absolute inset-0 overflow-hidden rounded-[inherit] bg-[#0D1021]"

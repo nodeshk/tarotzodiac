@@ -220,11 +220,11 @@ for (const sc of scenarios) {
 const cAssets = [
   ...tarot
     .filter((c) => c.suit === 'Major Arcana')
-    .map((c) => `public/images/tarot/major/${c.id}.svg`),
-  'public/images/tarot/card-back.svg',
-  'public/images/tarot/card-frame.svg',
+    .map((c) => `public/images/tarot/major/${c.id}.webp`),
+  'public/images/tarot/card-back.webp',
+  'public/images/tarot/minor-bg.webp',
   ...['wands', 'cups', 'swords', 'pentacles'].map(
-    (suit) => `public/images/tarot/suits/suit-${suit}.svg`,
+    (suit) => `public/images/tarot/suits/suit-${suit}.webp`,
   ),
   ...zodiac.map((z) => `public/images/zodiac/${z.id}.svg`),
   ...['fire', 'earth', 'air', 'water'].map(

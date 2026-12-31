@@ -1,15 +1,15 @@
 import type { ElementType, TarotCard, TarotSuit } from '../types'
 
 /**
- * Direction C (navy/gold) artwork URLs. vite base is './' (GitHub Pages
+ * Reel v3 photoreal gold-foil deck artwork URLs (aligned 2026-12-31). vite base is './' (GitHub Pages
  * subpath), so every asset URL is built from BASE_URL — never absolute.
  * Public files are not hashed; bump ART_VERSION when art is redrawn.
  */
 const BASE = import.meta.env.BASE_URL
-const ART_VERSION = '?v=c1'
+const ART_VERSION = '?v=v3'
 
-export const CARD_BACK_SRC = `${BASE}images/tarot/card-back.svg${ART_VERSION}`
-export const CARD_FRAME_SRC = `${BASE}images/tarot/card-frame.svg${ART_VERSION}`
+export const CARD_BACK_SRC = `${BASE}images/tarot/card-back.webp${ART_VERSION}`
+export const MINOR_BG_SRC = `${BASE}images/tarot/minor-bg.webp${ART_VERSION}`
 
 export type CBackground = 'home' | 'ritual' | 'verdict'
 export function backgroundSrc(kind: CBackground): string {
@@ -27,7 +27,7 @@ export function backgroundStyle(kind: CBackground): { backgroundImage: string } 
 /** Major art filename == tarot.json card id (major-00-fool … major-21-world). */
 export function majorArtSrc(card: Pick<TarotCard, 'id' | 'suit'>): string | null {
   return card.suit === 'Major Arcana'
-    ? `${BASE}images/tarot/major/${card.id}.svg${ART_VERSION}`
+    ? `${BASE}images/tarot/major/${card.id}.webp${ART_VERSION}`
     : null
 }
 
@@ -40,7 +40,7 @@ const SUIT_FILE: Record<Exclude<TarotSuit, 'Major Arcana'>, string> = {
 export function suitEmblemSrc(suit: TarotSuit): string | null {
   return suit === 'Major Arcana'
     ? null
-    : `${BASE}images/tarot/suits/suit-${SUIT_FILE[suit]}.svg${ART_VERSION}`
+    : `${BASE}images/tarot/suits/suit-${SUIT_FILE[suit]}.webp${ART_VERSION}`
 }
 
 export function zodiacIconSrc(signId: string): string {

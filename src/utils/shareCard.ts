@@ -2,6 +2,7 @@ import type { Locale, TarotSuit } from '../types'
 import {
   backgroundSrc,
   majorArtSrc,
+  MINOR_BG_SRC,
   suitEmblemSrc,
   zodiacIconSrc,
 } from './cardArt'
@@ -10,7 +11,7 @@ import {
  * Verdict share-card image export (P0-6 / EXP-007).
  * Canvas-generated PNG, 1080x1350 (4:5, per Direction C share spec):
  * navy/gold bg-verdict texture, double gold frame, sign icons, the 3
- * drawn cards with C artwork, one-line verdict, character name, brand +
+ * drawn cards with v3 photoreal artwork, one-line verdict, character name, brand +
  * deep link. Art loads same-origin; any failed image falls back to the
  * text panel so export still works offline. All text is drawn in code
  * (EN/JA/zh-TW), never baked into art.
@@ -179,9 +180,10 @@ function drawCover(
 export async function renderVerdictShareCard(
   input: ShareCardInput,
 ): Promise<Blob> {
-  // Load C artwork up front; nulls degrade to text panels below.
-  const [bgImg, signImgs, cardImgs] = await Promise.all([
+  // Load v3 artwork up front; nulls degrade to text panels below.
+  const [bgImg, minorBgImg, signImgs, cardImgs] = await Promise.all([
     loadImage(backgroundSrc('verdict')),
+    loadImage(MINOR_BG_SRC),
     Promise.all((input.signs ?? []).map((sign) => loadImage(zodiacIconSrc(sign.id)))),
     Promise.all(
       input.cards.slice(0, 3).map((card) => {
@@ -307,7 +309,7 @@ export async function renderVerdictShareCard(
     const cx = x + panelW / 2
     const art = cardImgs[i]
     if (art) {
-      // C artwork fills the panel top; text sits below it.
+      // v3 artwork fills the panel top; text sits below it.
       ctx.save()
       ctx.beginPath()
       ctx.roundRect(x + 10, panelY + 10, panelW - 20, 196, 18)
@@ -322,8 +324,12 @@ export async function renderVerdictShareCard(
       } else {
         ctx.fillStyle = '#0D1021'
         ctx.fillRect(x + 10, panelY + 10, panelW - 20, 196)
-        const emblem = card.number && card.number >= 11 ? 156 : 140
+        if (minorBgImg) drawCover(ctx, minorBgImg, x + 10, panelY + 10, panelW - 20, 196)
+        const emblem = card.number && card.number >= 11 ? 176 : 156
+        // Screen blend drops the emblem's black ground over the velvet bg.
+        ctx.globalCompositeOperation = 'screen'
         ctx.drawImage(art, cx - emblem / 2, panelY + 108 - emblem / 2, emblem, emblem)
+        ctx.globalCompositeOperation = 'source-over'
       }
       ctx.restore()
     }
