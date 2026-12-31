@@ -5,11 +5,16 @@ import { UI_COPY } from '../data/i18n/ui'
 import type { ElementType, Locale, TarotCard, TarotSuit } from '../types'
 import {
   CARD_BACK_SRC,
+  CARD_BACK_SRCSET,
   MINOR_BG_SRC,
+  MINOR_BG_SRCSET,
   PIP_LAYOUTS,
   majorArtSrc,
+  majorArtSrcSet,
   suitEmblemSrc,
+  suitEmblemSrcSet,
 } from '../utils/cardArt'
+const CARD_SIZES = '(max-width: 640px) 150px, 200px'
 
 interface TarotCardVisualProps {
   card?: TarotCard
@@ -78,6 +83,8 @@ function CardBackArt({ priority = false }: { priority?: boolean }) {
   return (
     <img
       src={CARD_BACK_SRC}
+      srcSet={CARD_BACK_SRCSET}
+      sizes={CARD_SIZES}
       alt=""
       aria-hidden="true"
       width={560}
@@ -116,7 +123,7 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#0D1021]">
       <img
-        src={MINOR_BG_SRC}
+        src={MINOR_BG_SRC} srcSet={MINOR_BG_SRCSET} sizes={CARD_SIZES}
         alt=""
         aria-hidden="true"
         width={560}
@@ -138,7 +145,7 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
           >
             <div className="absolute inset-[7%] rounded-full border border-[#F6E2A8]/35" />
             <img
-              src={src}
+              src={src} srcSet={suitEmblemSrcSet(card.suit)} sizes="160px"
               alt=""
               aria-hidden="true"
               width={320}
@@ -161,7 +168,7 @@ function MinorArt({ card, size }: { card: TarotCard; size: CardSize }) {
           {pips.map(([x, y], i) => (
             <img
               key={i}
-              src={src}
+              src={src} srcSet={suitEmblemSrcSet(card.suit)} sizes="160px"
               alt=""
               aria-hidden="true"
               width={320}
@@ -204,6 +211,8 @@ function MajorArt({
   return (
     <img
       src={src}
+      srcSet={majorArtSrcSet(card)}
+      sizes={CARD_SIZES}
       alt=""
       aria-hidden="true"
       width={560}
@@ -238,7 +247,7 @@ function CardThumb({ card }: { card: TarotCard }) {
   }
   if (majorSrc) {
     return (
-      <img src={majorSrc} alt="" aria-hidden="true" width={560} height={896}
+      <img src={majorSrc} srcSet={majorArtSrcSet(card)} sizes="200px" alt="" aria-hidden="true" width={560} height={896}
         loading="lazy" decoding="async" draggable={false}
         onError={() => setFailed(true)}
         className="h-full w-full object-cover" />
@@ -246,12 +255,12 @@ function CardThumb({ card }: { card: TarotCard }) {
   }
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#0D1021]">
-      <img src={MINOR_BG_SRC} alt="" aria-hidden="true" width={560} height={896}
+      <img src={MINOR_BG_SRC} srcSet={MINOR_BG_SRCSET} sizes={CARD_SIZES} alt="" aria-hidden="true" width={560} height={896}
         loading="lazy" decoding="async" draggable={false}
         className="absolute inset-0 h-full w-full object-cover" />
       <div className="pointer-events-none absolute inset-0"
         style={{ background: `radial-gradient(circle at 50% 46%, ${palette.glow}, transparent 72%)` }} />
-      <img src={emblemSrc ?? undefined} alt="" aria-hidden="true" width={320} height={320}
+      <img src={emblemSrc ?? undefined} srcSet={suitEmblemSrcSet(card.suit)} sizes="160px" alt="" aria-hidden="true" width={320} height={320}
         loading="lazy" decoding="async" draggable={false}
         onError={() => setFailed(true)}
         className="absolute top-1/2 left-1/2 w-[68%] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-screen" />

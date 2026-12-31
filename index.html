@@ -10,7 +10,8 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon-180.png" />
-    <link rel="preload" as="image" href="./images/tarot/card-back.webp?v=v3" />
+    <!-- LCP: hero portrait only (card-back preload removed: not above fold) -->
+    <link rel="preload" as="image" type="image/webp" href="./images/characters/vespera-540.webp" imagesrcset="./images/characters/vespera-270.webp 270w, ./images/characters/vespera-540.webp 540w" imagesizes="(max-width: 767px) 100vw, 640px" fetchpriority="high" />
     <meta name="theme-color" content="#0A1128" />
     <title>TarotZodiac — Midnight Arcana &amp; Relationship Readings</title>
     <meta

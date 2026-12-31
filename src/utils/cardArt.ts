@@ -9,6 +9,10 @@ const BASE = import.meta.env.BASE_URL
 const ART_VERSION = '?v=v3'
 
 export const CARD_BACK_SRC = `${BASE}images/tarot/card-back.webp${ART_VERSION}`
+/** Responsive variants (280w generated 2026-12-31): phone fan/wiki
+ *  slots render ~90-170px, so 280w covers 2x without the 560w bytes. */
+export const CARD_BACK_SRCSET = `${BASE}images/tarot/card-back-280.webp${ART_VERSION} 280w, ${CARD_BACK_SRC} 560w`
+export const MINOR_BG_SRCSET = `${BASE}images/tarot/minor-bg-280.webp${ART_VERSION} 280w, ${BASE}images/tarot/minor-bg.webp${ART_VERSION} 560w`
 export const MINOR_BG_SRC = `${BASE}images/tarot/minor-bg.webp${ART_VERSION}`
 
 export type CBackground = 'home' | 'ritual' | 'verdict'
@@ -36,6 +40,14 @@ const SUIT_FILE: Record<Exclude<TarotSuit, 'Major Arcana'>, string> = {
   Cups: 'cups',
   Swords: 'swords',
   Pentacles: 'pentacles',
+}
+export function majorArtSrcSet(card: Pick<TarotCard, 'id' | 'suit'>): string | undefined {
+  const full = majorArtSrc(card)
+  return full ? `${BASE}images/tarot/major/${card.id}-280.webp${ART_VERSION} 280w, ${full} 560w` : undefined
+}
+export function suitEmblemSrcSet(suit: TarotSuit): string | undefined {
+  const full = suitEmblemSrc(suit)
+  return suit === 'Major Arcana' || !full ? undefined : `${BASE}images/tarot/suits/suit-${SUIT_FILE[suit]}-160.webp${ART_VERSION} 160w, ${full} 320w`
 }
 export function suitEmblemSrc(suit: TarotSuit): string | null {
   return suit === 'Major Arcana'
@@ -67,7 +79,7 @@ export const PIP_LAYOUTS: Record<number, ReadonlyArray<readonly [number, number]
 /** Warm the browser cache for drawn/fan majors before the flip. */
 export function preloadCardArt(cards: Array<Pick<TarotCard, 'id' | 'suit'>>): void {
   for (const card of cards) {
-    const src = majorArtSrc(card) ?? suitEmblemSrc(card.suit)
+    const src = card.suit === 'Major Arcana' ? `${BASE}images/tarot/major/${card.id}-280.webp${ART_VERSION}` : suitEmblemSrc(card.suit)
     if (src) {
       const img = new Image()
       img.src = src

@@ -70,7 +70,7 @@ function PosterScenarioCard({
       transition={{ ...TRANSITION.entrance, delay: staggerDelay(index) }}
       onPointerMove={spotlight}
       whileTap={{ scale: 0.97 }}
-      className={`spotlight-card group relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] text-left shadow-[0_16px_36px_rgba(0,0,0,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BE74]/35 ${
+      className={`spotlight-card tz-tilt group relative flex shrink-0 flex-col overflow-hidden rounded-2xl border border-[#F7F2E8]/[0.09] bg-[#121016] text-left shadow-[0_16px_36px_rgba(0,0,0,0.72)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BE74]/35 ${
         rankNumber
           ? 'z-10 w-[min(164px,56vw)] md:w-[196px]'
           : 'w-[min(172px,60vw)] md:w-[210px]'

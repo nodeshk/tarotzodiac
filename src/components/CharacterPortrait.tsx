@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Character } from '../types'
 
 interface CharacterPortraitProps {
@@ -131,10 +131,93 @@ export function CharacterPortrait({
   expression,
 }: CharacterPortraitProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const [videoReady, setVideoReady] = useState(false)
+  const [videoFailed, setVideoFailed] = useState(false)
+  const [videoAllowed, setVideoAllowed] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [prevSrc, setPrevSrc] = useState<string | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
   const portraitSrc = expression
     ? `./images/characters/expressions/${character.id}-${expression}.jpg`
     : character.portrait_image
   const imgFailed = failedSrc === portraitSrc
+  const base = portraitSrc.replace(/\.jpg$/, '')
+  const webpSrcSet = `${base}-270.webp 270w, ${base}-540.webp 540w`
+  const sizes =
+    variant === 'avatar'
+      ? '96px'
+      : variant === 'story'
+        ? '(max-width: 640px) 100vw, 560px'
+        : priority
+          ? '(max-width: 767px) 100vw, 640px'
+          : '(max-width: 767px) 62vw, 220px'
+  const living = variant !== 'avatar'
+  /* Real-motion loop (2026-12-31): main/neutral/knowing-smile beats only;
+     concerned/surprised keep expression stills. Static poster under
+     reduced-motion / data-saver; src attached only near viewport. */
+  const loopEligible =
+    living && (!expression || expression === 'neutral' || expression === 'knowing-smile')
+  const loopBase = `./videos/characters/${character.id}-loop`
+  useEffect(() => {
+    if (!loopEligible) return
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    const update = () => setVideoAllowed(!mq.matches && !conn?.saveData)
+    update()
+    mq.addEventListener?.('change', update)
+    return () => mq.removeEventListener?.('change', update)
+  }, [loopEligible])
+  useEffect(() => {
+    const root = rootRef.current
+    const video = videoRef.current
+    if (!root || !video || !videoAllowed || videoFailed) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            if (!video.src) {
+              // MP4 encodes smaller than VP9 for these loops; WebM fallback
+              video.src = video.canPlayType('video/mp4; codecs="avc1.640028"')
+                ? `${loopBase}.mp4`
+                : `${loopBase}.webm`
+            }
+            video.play().catch(() => {})
+          } else video.pause()
+        }
+      },
+      { rootMargin: '120px', threshold: 0.05 },
+    )
+    io.observe(root)
+    const onVis = () => { if (document.hidden) video.pause() }
+    document.addEventListener('visibilitychange', onVis)
+    return () => { io.disconnect(); document.removeEventListener('visibilitychange', onVis) }
+  }, [videoAllowed, videoFailed, loopBase])
+
+  /* Expression crossfade: keep the previous face under the new one for
+     650ms so story beats melt instead of hard-cutting. */
+  const lastSrc = useRef(portraitSrc)
+  useEffect(() => {
+    if (lastSrc.current !== portraitSrc) {
+      setPrevSrc(lastSrc.current)
+      lastSrc.current = portraitSrc
+      const id = window.setTimeout(() => setPrevSrc(null), 700)
+      return () => window.clearTimeout(id)
+    }
+  }, [portraitSrc])
+
+  /* Pointer parallax (hover-capable only): layers move at different
+     depths via CSS vars — no React re-render per move. */
+  const onPointerMove = (e: React.PointerEvent) => {
+    const el = rootRef.current
+    if (!el || e.pointerType !== 'mouse') return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--tz-px', String(((e.clientX - r.left) / r.width - 0.5) * 2))
+    el.style.setProperty('--tz-py', String(((e.clientY - r.top) / r.height - 0.5) * 2))
+  }
+  const onPointerLeave = () => {
+    rootRef.current?.style.setProperty('--tz-px', '0')
+    rootRef.current?.style.setProperty('--tz-py', '0')
+  }
 
   const auraStyle = showAura
     ? {
@@ -145,35 +228,110 @@ export function CharacterPortrait({
       }
     : undefined
 
+  const imgProps = {
+    alt: character.full_title,
+    width: 540,
+    height: expression ? 540 : 720,
+    decoding: 'async' as const,
+    draggable: false,
+  }
+
   return (
     <div
-      className={`relative overflow-hidden bg-[#141418] ${className}`}
+      ref={rootRef}
+      onPointerMove={living ? onPointerMove : undefined}
+      onPointerLeave={living ? onPointerLeave : undefined}
+      className={`tz-living relative overflow-hidden bg-[#141418] ${className}`}
       style={auraStyle}
     >
       {!imgFailed ? (
-        <img
-          key={portraitSrc}
-          src={portraitSrc}
-          alt={character.full_title}
-          onError={() => setFailedSrc(portraitSrc)}
-          width={540}
-          height={720}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          className="h-full w-full object-cover object-top transition-transform duration-700"
-        />
+        <>
+          {/* Depth layer: blurred, overscaled copy drifting opposite —
+              hair/background parallax illusion from one static portrait */}
+          {living && (
+            <img
+              src={`${base}-270.webp`}
+              alt=""
+              aria-hidden="true"
+              width={270}
+              height={expression ? 270 : 360}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              className="tz-living-bg absolute inset-0 h-full w-full object-cover object-top"
+            />
+          )}
+          {prevSrc && (
+            <img
+              src={prevSrc.replace(/\.jpg$/, '-540.webp')}
+              alt=""
+              aria-hidden="true"
+              width={540}
+              height={720}
+              decoding="async"
+              draggable={false}
+              className="tz-expression-out absolute inset-0 h-full w-full object-cover object-top"
+            />
+          )}
+          {/* WebP srcset directly on img (picture+jpg src made some
+              browsers fetch the JPG too); JPG is the onError fallback. */}
+          <img
+            key={portraitSrc}
+            src={`${base}-540.webp`}
+            srcSet={webpSrcSet}
+            sizes={sizes}
+            {...imgProps}
+            onError={(e) => {
+              const el = e.currentTarget
+              if (!el.src.endsWith('.jpg')) { el.removeAttribute('srcset'); el.src = portraitSrc }
+              else setFailedSrc(portraitSrc)
+            }}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            className={`h-full w-full object-cover object-top ${living ? 'tz-living-main' : 'tz-avatar-breathe'}`}
+          />
+        </>
       ) : (
         <SvgMysticPortrait character={character} />
       )}
 
-      {/* Subtle rim light overlay for webtoon cohesion */}
+      {loopEligible && videoAllowed && !videoFailed && !imgFailed && (
+        <video
+          ref={videoRef}
+          className={`tz-character-loop absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+          poster={`./videos/characters/${character.id}-loop-poster.webp`}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          tabIndex={-1}
+          onCanPlay={() => setVideoReady(true)}
+          onLoadedData={() => setVideoReady(true)}
+          onPlaying={() => setVideoReady(true)}
+          onError={() => { setVideoFailed(true); setVideoReady(false) }}
+        />
+      )}
+
+      {/* Rim light + living glow + foil sweep + drifting sparkles */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background: `radial-gradient(circle at 50% 18%, ${character.accent_hex}18, transparent 62%)`,
         }}
       />
+      {living && (
+        <>
+          <div
+            className="tz-glow-pulse pointer-events-none absolute inset-0"
+            style={{
+              background: `radial-gradient(circle at 50% 30%, ${character.accent_hex}2e, transparent 58%)`,
+            }}
+          />
+          <div className="tz-foil-sweep pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="tz-sparkles pointer-events-none absolute inset-0" aria-hidden="true" />
+        </>
+      )}
     </div>
   )
 }

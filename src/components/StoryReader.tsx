@@ -512,7 +512,7 @@ export function StoryReader({ session, locale, onClose }: StoryReaderProps) {
 
               {/* LOWER EDITORIAL VISUAL NOVEL DIALOGUE PLAQUE (hairline sections, zero nested card clutter) */}
               <div className="space-y-3">
-                <div className="c-glass relative overflow-hidden p-4 shadow-[0_14px_40px_rgba(0,0,0,0.88)] backdrop-blur-xl sm:p-5">
+                <div className="c-glass tz-verdict-halo relative overflow-hidden p-4 shadow-[0_14px_40px_rgba(0,0,0,0.88)] backdrop-blur-xl sm:p-5">
                   <div className="pointer-events-none absolute inset-x-6 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#E2BE74]/55 to-transparent" />
 
                   <div className="mb-2 flex items-center justify-between">

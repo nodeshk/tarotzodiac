@@ -396,3 +396,94 @@ body {
     object-position: 68% 32%;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Fancy motion + living characters (2026-12-31)                       */
+/* Skills: motion_design (one hero, stagger, decelerate in),           */
+/* emil_design_eng/choreograph/gestures (transform/opacity only,       */
+/* interruptible, press feedback, reduced-motion), gsap_performance    */
+/* (no layout props, pause offscreen via content-visibility n/a,       */
+/* will-change only on animating layers). No new dependency: existing  */
+/* framer-motion + CSS. Paper Shaders / GSAP packages NOT added        */
+/* (bundle cost + skill restrictions); foil/glow done in CSS.          */
+/* ------------------------------------------------------------------ */
+.tz-living { --tz-px: 0; --tz-py: 0; }
+.tz-living-bg {
+  transform: scale(1.14) translate(calc(var(--tz-px) * -7px), calc(var(--tz-py) * -5px));
+  filter: blur(14px) saturate(1.25) brightness(0.82);
+  opacity: 0.85;
+  transition: transform 700ms var(--ease-out-expo);
+  animation: tz-drift 11s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.tz-living-main {
+  transform-origin: 50% 78%;
+  animation: tz-breathe 4.6s ease-in-out infinite;
+  will-change: transform;
+}
+.tz-avatar-breathe { animation: tz-breathe-soft 5.2s ease-in-out infinite; }
+.tz-character-loop { pointer-events: none; }
+@keyframes tz-breathe {
+  0%, 100% { transform: scale(1.045) translate(calc(var(--tz-px) * 5px), 0) rotate(0deg); }
+  50% { transform: scale(1.062) translate(calc(var(--tz-px) * 5px), -0.7%) rotate(0.35deg); }
+}
+@keyframes tz-breathe-soft {
+  0%, 100% { transform: scale(1.03); }
+  50% { transform: scale(1.045) translateY(-0.5%); }
+}
+@keyframes tz-drift {
+  from { translate: -1.2% 0.6%; }
+  to { translate: 1.2% -0.8%; }
+}
+.tz-expression-out { animation: tz-expression-out 650ms var(--ease-out-expo) forwards; }
+@keyframes tz-expression-out { from { opacity: 1; } to { opacity: 0; } }
+.tz-glow-pulse { animation: tz-glow 3.8s ease-in-out infinite alternate; }
+@keyframes tz-glow { from { opacity: 0.45; } to { opacity: 1; } }
+/* Gold foil light sweep across portrait/card surfaces */
+.tz-foil-sweep {
+  background: linear-gradient(112deg, transparent 38%, rgba(246,226,168,0.16) 50%, transparent 62%);
+  transform: translateX(-130%);
+  animation: tz-foil 6.5s var(--ease-in-out-quart) infinite;
+}
+@keyframes tz-foil {
+  0%, 55% { transform: translateX(-130%); }
+  85%, 100% { transform: translateX(130%); }
+}
+/* Drifting gold dust (two layered dot fields, transform only) */
+.tz-sparkles {
+  background-image:
+    radial-gradient(circle, rgba(246,226,168,0.85) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(232,196,118,0.6) 1px, transparent 1.8px);
+  background-size: 92px 92px, 137px 137px;
+  background-position: 12px 30px, 58px 8px;
+  opacity: 0.5;
+  animation: tz-sparkle-rise 9s linear infinite;
+}
+@keyframes tz-sparkle-rise {
+  from { transform: translateY(3%) ; opacity: 0.25; }
+  50% { opacity: 0.6; }
+  to { transform: translateY(-4%); opacity: 0.25; }
+}
+/* Guide/poster tilt on hover-capable devices only */
+@media (hover: hover) and (pointer: fine) {
+  .tz-tilt { transition: transform 420ms var(--ease-out-expo); transform-style: preserve-3d; }
+  .tz-tilt:hover { transform: perspective(900px) rotateX(2.2deg) rotateY(-2.6deg) translateY(-4px); }
+}
+/* Press bounce-back for plain buttons (motion.button already springs) */
+.tz-press { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.tz-press:active { transform: scale(0.955); }
+/* Verdict reveal halo */
+.tz-verdict-halo { animation: tz-halo 2.6s ease-in-out infinite alternate; }
+@keyframes tz-halo {
+  from { box-shadow: 0 0 24px -8px rgba(232,196,118,0.35); }
+  to { box-shadow: 0 0 44px -6px rgba(232,196,118,0.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-living-bg, .tz-living-main, .tz-avatar-breathe, .tz-glow-pulse,
+  .tz-foil-sweep, .tz-sparkles, .tz-verdict-halo, .tz-expression-out {
+    animation: none !important;
+  }
+  .tz-living-main, .tz-living-bg { transform: scale(1.04); }
+  .tz-tilt:hover { transform: none; }
+  .tz-character-loop { display: none !important; }
+}
