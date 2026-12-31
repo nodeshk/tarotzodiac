@@ -278,8 +278,10 @@ export function TarotCardVisual({
               <div className="gold-foil-sheen pointer-events-none absolute inset-0" />
               <div className="absolute inset-x-0 top-0 z-10 flex items-start justify-between px-2 pt-1.5">
                 <span
-                  className={`rounded-full bg-[#0A1128]/72 font-[var(--font-display)] font-semibold tracking-[0.18em] text-[#F6E2A8] backdrop-blur-[2px] ${
-                    compact ? 'px-1.5 py-px text-[8px]' : 'px-2 py-0.5 text-[10px]'
+                  className={`shrink-0 rounded-full bg-[#0A1128]/72 font-[var(--font-display)] font-semibold whitespace-nowrap text-[#F6E2A8] backdrop-blur-[2px] ${
+                    compact
+                      ? 'px-1 py-px text-[8px] tracking-[0.08em]'
+                      : 'px-2 py-0.5 text-[10px] tracking-[0.18em]'
                   }`}
                 >
                   {displayCard.roman}
@@ -290,14 +292,14 @@ export function TarotCardVisual({
                   </span>
                 ) : (
                   <span
-                    className={`rounded-full bg-[#0A1128]/72 font-medium tracking-wider uppercase backdrop-blur-[2px] ${
-                      compact ? 'px-1.5 py-px text-[7px]' : 'px-2 py-0.5 text-[8px]'
+                    className={`shrink-0 rounded-full bg-[#0A1128]/72 font-medium whitespace-nowrap uppercase backdrop-blur-[2px] ${
+                      compact
+                        ? 'px-1 py-px text-[7px] tracking-[0.04em]'
+                        : 'px-2 py-0.5 text-[8px] tracking-wider'
                     }`}
                     style={{ color: palette.text }}
                   >
-                    {locale === 'en'
-                      ? displayCard.element.slice(0, 3)
-                      : copy.elements[displayCard.element]}
+                    {copy.elements[displayCard.element]}
                   </span>
                 )}
               </div>
